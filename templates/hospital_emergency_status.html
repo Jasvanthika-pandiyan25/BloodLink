@@ -1,0 +1,1761 @@
+﻿<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Emergency Request Status - BloodLink
+    </title>
+
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for(
+            'static',
+            filename='style.css'
+        ) }}"
+    >
+
+</head>
+
+
+<body class="hospital-emergency-status-page">
+
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
+<header class="rapid-dashboard-header">
+
+
+    <a
+        href="{{ url_for('home') }}"
+        class="dashboard-logo"
+    >
+
+        🩸 BloodLink
+
+    </a>
+
+
+    <nav class="dashboard-nav">
+
+
+        <a
+            href="{{ url_for(
+                'hospital_dashboard',
+                hospital_id=hospital_id
+            ) }}"
+        >
+
+            Dashboard
+
+        </a>
+
+
+        <a
+            href="{{ url_for(
+                'create_blood_request',
+                hospital_id=hospital_id
+            ) }}"
+        >
+
+            Create Request
+
+        </a>
+
+
+        <a
+            href="{{ url_for(
+                'hospital_emergency_request_status',
+                hospital_id=hospital_id
+            ) }}"
+            class="dashboard-active-link"
+        >
+
+            Request Status
+
+        </a>
+
+
+        <a
+            href="{{ url_for('hospital_login') }}"
+            class="dashboard-logout"
+        >
+
+            Logout
+
+        </a>
+
+
+    </nav>
+
+
+</header>
+
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="hospital-emergency-status-main">
+
+
+    <!-- =================================================
+         HERO
+    ================================================== -->
+
+    <section class="hospital-emergency-status-hero">
+
+
+        <div>
+
+
+            <p class="dashboard-small-title">
+
+                EMERGENCY REQUEST TRACKING
+
+            </p>
+
+
+            <h1>
+
+                Track Your
+
+                <span>
+
+                    Blood Requests
+
+                </span>
+
+            </h1>
+
+
+            <p>
+
+                Monitor donor responses and
+                blood-bank support for every
+                emergency request.
+
+            </p>
+
+
+        </div>
+
+
+        <div class="hospital-emergency-status-hero-icon">
+
+            🚑
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =================================================
+         FLASH MESSAGES
+    ================================================== -->
+
+    {% with messages = get_flashed_messages(
+        with_categories=true
+    ) %}
+
+
+        {% if messages %}
+
+
+            {% for category, message in messages %}
+
+
+                <div class="flash-message {{ category }}">
+
+                    {{ message }}
+
+                </div>
+
+
+            {% endfor %}
+
+
+        {% endif %}
+
+
+    {% endwith %}
+
+
+
+    <!-- =================================================
+         REQUEST LIST
+    ================================================== -->
+
+    {% if emergency_requests %}
+
+
+        <section class="hospital-emergency-status-grid">
+
+
+            {% for emergency in emergency_requests %}
+
+
+                <article
+                    class="hospital-emergency-status-card"
+                >
+
+
+                    <!-- =================================
+                         REQUEST HEADER
+                    ================================== -->
+
+                    <div
+                        class="hospital-emergency-status-top"
+                    >
+
+
+                        <div>
+
+
+                            <span>
+
+                                🚨 EMERGENCY REQUEST
+
+                            </span>
+
+
+                            <h2>
+
+                                {{
+                                    emergency["patient_name"]
+                                }}
+
+                            </h2>
+
+
+                        </div>
+
+
+                        <strong>
+
+                            {{
+                                emergency["urgency"]
+                            }}
+
+                        </strong>
+
+
+                    </div>
+
+
+
+                    <!-- =================================
+                         REQUEST DETAILS
+                    ================================== -->
+
+                    <div
+                        class="hospital-emergency-status-details"
+                    >
+
+
+                        <div>
+
+                            <small>
+
+                                🩸 Blood Group
+
+                            </small>
+
+
+                            <strong>
+
+                                {{
+                                    emergency["blood_group"]
+                                }}
+
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <small>
+
+                                📦 Units Required
+
+                            </small>
+
+
+                            <strong>
+
+                                {{
+                                    emergency["units_required"]
+                                }}
+
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <small>
+
+                                📍 Patient Location
+
+                            </small>
+
+
+                            <strong>
+
+                                {{
+                                    emergency["location"]
+                                }}
+
+                            </strong>
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- =================================================
+                         REQUEST CURRENT STATUS
+                    ================================================== -->
+
+                    <div class="hospital-request-current-status">
+
+
+                        <small>
+
+                            REQUEST STATUS
+
+                        </small>
+
+
+                        <strong>
+
+                            {{
+                                emergency["status"]
+                            }}
+
+                        </strong>
+
+
+                    </div>
+
+
+
+                    <!-- =================================================
+                         DONOR RESPONSE SECTION
+                    ================================================== -->
+
+                    <div class="hospital-donor-response-section">
+
+
+                        <div
+                            class="hospital-donor-response-header"
+                        >
+
+
+                            <div>
+
+
+                                <p class="dashboard-small-title">
+
+                                    DONOR MATCH
+
+                                </p>
+
+
+                                <h3>
+
+                                    👥 Donor Response
+
+                                </h3>
+
+
+                            </div>
+
+
+                        </div>
+
+
+
+                        <!-- =============================================
+                             DONOR ACCEPTED
+                        ============================================== -->
+
+                        {% if
+                            emergency["donor_response"]
+                            ==
+                            "Accepted"
+                        %}
+
+
+                            <div
+                                class="hospital-donor-accepted"
+                            >
+
+
+                                <div
+                                    class="hospital-donor-accepted-icon"
+                                >
+
+                                    ❤️
+
+                                </div>
+
+
+                                <div
+                                    class="hospital-donor-accepted-content"
+                                >
+
+
+                                    <span
+                                        class="donor-response-status"
+                                    >
+
+                                        ✓ DONOR ACCEPTED
+
+                                    </span>
+
+
+                                    <h3>
+
+                                        {{
+                                            emergency["donor_name"]
+                                        }}
+
+                                    </h3>
+
+
+                                    <p>
+
+                                        This donor has accepted
+                                        your emergency blood
+                                        donation request.
+
+                                    </p>
+
+
+
+                                    <div
+                                        class="hospital-donor-details"
+                                    >
+
+
+                                        <div>
+
+
+                                            <small>
+
+                                                🩸 Blood Group
+
+                                            </small>
+
+
+                                            <strong>
+
+                                                {{
+                                                    emergency[
+                                                        "donor_blood_group"
+                                                    ]
+                                                }}
+
+                                            </strong>
+
+
+                                        </div>
+
+
+                                        <div>
+
+
+                                            <small>
+
+                                                📞 Phone
+
+                                            </small>
+
+
+                                            <strong>
+
+                                                {{
+                                                    emergency[
+                                                        "donor_phone"
+                                                    ]
+                                                }}
+
+                                            </strong>
+
+
+                                        </div>
+
+
+                                        <div>
+
+
+                                            <small>
+
+                                                📍 Location
+
+                                            </small>
+
+
+                                            <strong>
+
+                                                {{
+                                                    emergency[
+                                                        "donor_location"
+                                                    ]
+                                                }}
+
+                                            </strong>
+
+
+                                        </div>
+
+
+                                    </div>
+
+
+
+                                                                    </div>
+
+
+                            </div>
+
+
+
+                        <!-- =============================================
+                             DONOR DECLINED
+                        ============================================== -->
+
+                        {% elif
+                            emergency["donor_response"]
+                            ==
+                            "Declined"
+                        %}
+
+
+                            <div
+                                class="hospital-donor-declined"
+                            >
+
+
+                                <div
+                                    class="hospital-donor-declined-icon"
+                                >
+
+                                    ❌
+
+                                </div>
+
+
+                                <div>
+
+
+                                    <h3>
+
+                                        Donor Declined
+
+                                    </h3>
+
+
+                                    <p>
+
+                                        {{
+                                            emergency["donor_name"]
+                                        }}
+
+                                        declined this
+                                        blood request.
+
+                                    </p>
+
+
+                                </div>
+
+
+                            </div>
+
+
+
+                        <!-- =============================================
+                             WAITING FOR DONOR
+                        ============================================== -->
+
+                        {% else %}
+
+
+                            <div
+                                class="hospital-donor-pending"
+                            >
+
+
+                                <div
+                                    class="hospital-donor-pending-icon"
+                                >
+
+                                    ⏳
+
+                                </div>
+
+
+                                <div>
+
+
+                                    <h3>
+
+                                        Waiting for Donor Response
+
+                                    </h3>
+
+
+                                    <p>
+
+                                        BloodLink has contacted
+                                        eligible donors. Waiting
+                                        for a donor to respond.
+
+                                    </p>
+
+
+                                </div>
+
+
+                            </div>
+
+
+                        {% endif %}
+
+
+                    </div>
+
+
+
+                    <!-- =================================================
+                         BLOOD BANK SECTION
+                    ================================================== -->
+
+                    <div class="hospital-blood-bank-section">
+
+
+                        <div class="hospital-donor-response-header">
+
+
+                            <div>
+
+
+                                <p class="dashboard-small-title">
+
+                                    BLOOD BANK NETWORK
+
+                                </p>
+
+
+                                <h3>
+
+                                    🏦 Blood Bank Support
+
+                                </h3>
+
+
+                            </div>
+
+
+                        </div>
+
+
+
+                        <!-- =============================================
+                             BLOOD BANK CONFIRMED
+                        ============================================== -->
+
+                        {% if
+                            emergency["status"]
+                            ==
+                            "Blood Bank Confirmed"
+                        %}
+
+
+                            <div
+                                class="hospital-bank-confirmed"
+                            >
+
+
+                                <h3>
+
+                                    ✅ Blood Bank Confirmed
+
+                                </h3>
+
+
+                                <p>
+
+                                    The hospital has confirmed
+                                    this blood bank support.
+
+                                </p>
+
+
+                                {% if emergency["blood_bank_name"] %}
+
+
+                                    <div
+                                        class="hospital-support-bank-details"
+                                    >
+
+
+                                        <div>
+
+
+                                            <small>
+
+                                                🏦 Blood Bank
+
+                                            </small>
+
+
+                                            <strong>
+
+                                                {{
+                                                    emergency[
+                                                        "blood_bank_name"
+                                                    ]
+                                                }}
+
+                                            </strong>
+
+
+                                        </div>
+
+
+                                        <div>
+
+
+                                            <small>
+
+                                                📞 Phone
+
+                                            </small>
+
+
+                                            <strong>
+
+                                                {{
+                                                    emergency[
+                                                        "blood_bank_phone"
+                                                    ]
+                                                }}
+
+                                            </strong>
+
+
+                                        </div>
+
+
+                                        <div>
+
+
+                                            <small>
+
+                                                📍 Location
+
+                                            </small>
+
+
+                                            <strong>
+
+                                                {{
+                                                    emergency[
+                                                        "blood_bank_location"
+                                                    ]
+                                                }}
+
+                                            </strong>
+
+
+                                        </div>
+
+
+                                    </div>
+
+
+                                {% endif %}
+
+
+                            </div>
+
+
+
+                        <!-- =============================================
+                             BLOOD BANK SUPPORTED
+                        ============================================== -->
+
+                        {% elif
+                            emergency["support_status"]
+                            ==
+                            "Supported"
+                        %}
+
+
+                            <div
+                                class="hospital-support-received"
+                            >
+
+
+                                <h3>
+
+                                    ✓ Blood Bank Support Received
+
+                                </h3>
+
+
+                                <p>
+
+                                    A blood bank has accepted
+                                    this emergency request.
+
+                                </p>
+
+
+                                <div
+                                    class="hospital-support-bank-details"
+                                >
+
+
+                                    <div>
+
+
+                                        <small>
+
+                                            🏦 Blood Bank
+
+                                        </small>
+
+
+                                        <strong>
+
+                                            {{
+                                                emergency[
+                                                    "blood_bank_name"
+                                                ]
+                                            }}
+
+                                        </strong>
+
+
+                                    </div>
+
+
+                                    <div>
+
+
+                                        <small>
+
+                                            📞 Phone
+
+                                        </small>
+
+
+                                        <strong>
+
+                                            {{
+                                                emergency[
+                                                    "blood_bank_phone"
+                                                ]
+                                            }}
+
+                                        </strong>
+
+
+                                    </div>
+
+
+                                    <div>
+
+
+                                        <small>
+
+                                            📍 Location
+
+                                        </small>
+
+
+                                        <strong>
+
+                                            {{
+                                                emergency[
+                                                    "blood_bank_location"
+                                                ]
+                                            }}
+
+                                        </strong>
+
+
+                                    </div>
+
+
+                                </div>
+
+
+
+                                <!-- =====================================
+                                     CONFIRM BLOOD BANK
+                                ====================================== -->
+
+                                {% if emergency["support_id"] %}
+
+
+                                    <form
+                                        method="POST"
+                                        action="{{ url_for(
+                                            'confirm_blood_bank_support',
+                                            hospital_id=hospital_id,
+                                            request_id=emergency['id'],
+                                            support_id=emergency['support_id']
+                                        ) }}"
+                                    >
+
+
+                                        <button
+                                            type="submit"
+                                            class="confirm-blood-bank-button"
+                                        >
+
+                                            ✅ Confirm Blood Bank
+
+                                        </button>
+
+
+                                    </form>
+
+
+                                {% endif %}
+
+
+                            </div>
+
+
+
+                        <!-- =============================================
+                             BLOOD BANK UNABLE TO SUPPORT
+                        ============================================== -->
+
+                        {% elif
+                            emergency["support_status"]
+                            ==
+                            "Unable to Support"
+                        %}
+
+
+                            <div
+                                class="hospital-support-unavailable"
+                            >
+
+
+                                ⚠️
+
+
+                                {% if emergency["blood_bank_name"] %}
+
+                                    {{
+                                        emergency[
+                                            "blood_bank_name"
+                                        ]
+                                    }}
+
+                                {% endif %}
+
+
+                                responded:
+
+                                <strong>
+
+                                    Unable to Support
+
+                                </strong>
+
+
+                            </div>
+
+
+
+                        <!-- =============================================
+                             WAITING
+                        ============================================== -->
+
+                        {% else %}
+
+
+                            <div
+                                class="hospital-support-pending"
+                            >
+
+                                ⏳ Waiting for blood bank
+                                responses.
+
+                            </div>
+
+
+                        {% endif %}
+
+
+                    </div>
+
+
+
+                
+<!-- ==========================================================
+     BLOODLINK - LIVE DELIVERY LOCATION
+========================================================== -->
+
+{% if emergency["support_id"] and emergency["status"] == "Blood Bank Confirmed" %}
+
+<div
+    class="hospital-live-location-card"
+    data-live-location
+    data-hospital-id="{{ hospital_id }}"
+    data-request-id="{{ emergency['id'] }}"
+>
+
+    <div class="hospital-live-location-header">
+
+        <h3>
+            🚚 Live Blood Delivery Location
+        </h3>
+
+        <span class="live-location-indicator">
+            ● LIVE
+        </span>
+
+    </div>
+
+    <div class="hospital-live-location-content">
+        <div class="bloodlink-live-map"></div>
+
+
+        <p>
+            Tracking the blood bank delivery for this emergency request.
+        </p>
+
+        <div class="live-location-data">
+
+            <div>
+                <small>Latitude</small>
+                <strong data-location-latitude>
+                    Waiting...
+                </strong>
+            </div>
+
+            <div>
+                <small>Longitude</small>
+                <strong data-location-longitude>
+                    Waiting...
+                </strong>
+            </div>
+
+            <div>
+                <small>Delivery Status</small>
+                <strong data-location-status>
+                    Waiting...
+                </strong>
+            </div>
+
+            <div>
+                <small>Blood Bank</small>
+                <strong data-location-bank>
+                    Waiting...
+                </strong>
+            </div>
+
+            <div>
+                <small>Last Updated</small>
+                <strong data-location-updated>
+                    Waiting...
+                </strong>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endif %}
+
+
+</article>
+
+
+            {% endfor %}
+
+
+        </section>
+
+
+
+    <!-- =================================================
+         NO REQUESTS
+    ================================================== -->
+
+    {% else %}
+
+
+        <section
+            class="hospital-emergency-status-empty"
+        >
+
+
+            <div>
+
+                🩸
+
+            </div>
+
+
+            <h2>
+
+                No Emergency Requests Yet
+
+            </h2>
+
+
+            <p>
+
+                You have not created any emergency
+                blood requests.
+
+            </p>
+
+
+            <a
+                href="{{ url_for(
+                    'create_blood_request',
+                    hospital_id=hospital_id
+                ) }}"
+            >
+
+                Create Emergency Request
+
+            </a>
+
+
+        </section>
+
+
+    {% endif %}
+
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="rapid-dashboard-footer">
+
+
+    <p>
+
+        © 2026 BloodLink · Connecting Hospitals
+        and Donors to Save Lives ❤️
+
+    </p>
+
+
+</footer>
+
+
+
+<script>
+/* ==========================================================
+   BLOODLINK - RAPIDO STYLE LIVE BLOOD DELIVERY TRACKING
+   ========================================================== */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const cards =
+        document.querySelectorAll("[data-live-location]");
+
+    if (!cards.length) {
+        return;
+    }
+
+    function loadLeaflet(callback) {
+
+        if (window.L) {
+            callback();
+            return;
+        }
+
+        if (!document.querySelector("[data-bloodlink-leaflet-css]")) {
+
+            const css =
+                document.createElement("link");
+
+            css.rel = "stylesheet";
+
+            css.href =
+                "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
+
+            css.dataset.bloodlinkLeafletCss = "true";
+
+            document.head.appendChild(css);
+        }
+
+        const existingScript =
+            document.querySelector("[data-bloodlink-leaflet-js]");
+
+        if (existingScript) {
+            existingScript.addEventListener("load", callback);
+            return;
+        }
+
+        const js =
+            document.createElement("script");
+
+        js.src =
+            "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+
+        js.dataset.bloodlinkLeafletJs = "true";
+
+        js.onload = callback;
+
+        document.head.appendChild(js);
+    }
+
+
+    cards.forEach(function (card) {
+
+        const hospitalId =
+            card.dataset.hospitalId;
+
+        const requestId =
+            card.dataset.requestId;
+
+
+        const mapElement =
+            card.querySelector(".bloodlink-live-map");
+
+        const bankElement =
+            card.querySelector("[data-location-bank]");
+
+        const bloodGroupElement =
+            card.querySelector("[data-location-blood-group]");
+
+        const statusElement =
+            card.querySelector("[data-location-status]");
+
+        const coordinatesElement =
+            card.querySelector("[data-location-coordinates]");
+
+        const updatedElement =
+            card.querySelector("[data-location-updated]");
+
+        const messageElement =
+            card.querySelector("[data-tracking-message]");
+
+
+        let map = null;
+
+        let deliveryMarker = null;
+
+        let hospitalMarker = null;
+
+        let bloodBankMarker = null;
+
+        let routeLine = null;
+
+
+        function validNumber(value) {
+
+            return Number.isFinite(
+                parseFloat(value)
+            );
+
+        }
+
+
+        function createMap(data) {
+
+            if (map) {
+                return;
+            }
+
+
+            const hospitalLat =
+                parseFloat(
+                    data.hospital_latitude
+                );
+
+            const hospitalLng =
+                parseFloat(
+                    data.hospital_longitude
+                );
+
+
+            const currentLat =
+                parseFloat(data.latitude);
+
+            const currentLng =
+                parseFloat(data.longitude);
+
+
+            let startLat =
+                validNumber(currentLat)
+                    ? currentLat
+                    : hospitalLat;
+
+            let startLng =
+                validNumber(currentLng)
+                    ? currentLng
+                    : hospitalLng;
+
+
+            if (
+                !validNumber(startLat) ||
+                !validNumber(startLng)
+            ) {
+
+                startLat = 20;
+                startLng = 78;
+
+            }
+
+
+            map =
+                L.map(mapElement, {
+                    zoomControl: true
+                }).setView(
+                    [startLat, startLng],
+                    13
+                );
+
+
+            L.tileLayer(
+                "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+                    maxZoom: 19,
+                    attribution:
+                        "&copy; OpenStreetMap contributors"
+                }
+            ).addTo(map);
+
+
+            /* =========================
+               HOSPITAL
+               ========================= */
+
+            if (
+                validNumber(hospitalLat) &&
+                validNumber(hospitalLng)
+            ) {
+
+                hospitalMarker =
+                    L.marker(
+                        [hospitalLat, hospitalLng]
+                    )
+                    .addTo(map)
+                    .bindPopup(
+                        "<b>🏥 Hospital</b><br>" +
+                        (
+                            data.hospital_location ||
+                            "Destination Hospital"
+                        )
+                    );
+
+            }
+
+
+            /* =========================
+               BLOOD BANK
+               ========================= */
+
+            const bankLat =
+                parseFloat(
+                    data.blood_bank_latitude
+                );
+
+            const bankLng =
+                parseFloat(
+                    data.blood_bank_longitude
+                );
+
+
+            if (
+                validNumber(bankLat) &&
+                validNumber(bankLng)
+            ) {
+
+                bloodBankMarker =
+                    L.marker(
+                        [bankLat, bankLng]
+                    )
+                    .addTo(map)
+                    .bindPopup(
+                        "<b>🩸 Blood Bank</b><br>" +
+                        (
+                            data.blood_bank_name ||
+                            "Blood Bank"
+                        )
+                    );
+
+            }
+
+
+            /* =========================
+               DELIVERY VEHICLE
+               ========================= */
+
+            if (
+                validNumber(currentLat) &&
+                validNumber(currentLng)
+            ) {
+
+                deliveryMarker =
+                    L.marker(
+                        [currentLat, currentLng]
+                    )
+                    .addTo(map)
+                    .bindPopup(
+                        "<b>🚚 Blood Delivery</b><br>" +
+                        "Live Location"
+                    );
+
+            }
+
+
+            drawRoute(data);
+
+
+            const points = [];
+
+
+            if (
+                validNumber(hospitalLat) &&
+                validNumber(hospitalLng)
+            ) {
+
+                points.push(
+                    [hospitalLat, hospitalLng]
+                );
+
+            }
+
+
+            if (
+                validNumber(bankLat) &&
+                validNumber(bankLng)
+            ) {
+
+                points.push(
+                    [bankLat, bankLng]
+                );
+
+            }
+
+
+            if (
+                validNumber(currentLat) &&
+                validNumber(currentLng)
+            ) {
+
+                points.push(
+                    [currentLat, currentLng]
+                );
+
+            }
+
+
+            if (points.length > 1) {
+
+                map.fitBounds(
+                    points,
+                    {
+                        padding: [40, 40]
+                    }
+                );
+
+            }
+
+        }
+
+
+        function drawRoute(data) {
+
+            if (!map) {
+                return;
+            }
+
+
+            const lat =
+                parseFloat(data.latitude);
+
+            const lng =
+                parseFloat(data.longitude);
+
+
+            const hospitalLat =
+                parseFloat(
+                    data.hospital_latitude
+                );
+
+            const hospitalLng =
+                parseFloat(
+                    data.hospital_longitude
+                );
+
+
+            if (
+                !validNumber(lat) ||
+                !validNumber(lng) ||
+                !validNumber(hospitalLat) ||
+                !validNumber(hospitalLng)
+            ) {
+
+                return;
+
+            }
+
+
+            if (routeLine) {
+                map.removeLayer(routeLine);
+            }
+
+
+            routeLine =
+                L.polyline(
+                    [
+                        [lat, lng],
+                        [hospitalLat, hospitalLng]
+                    ],
+                    {
+                        weight: 5,
+                        opacity: 0.75,
+                        dashArray: "10 8"
+                    }
+                ).addTo(map);
+
+        }
+
+
+        function updateMarker(data) {
+
+            const lat =
+                parseFloat(data.latitude);
+
+            const lng =
+                parseFloat(data.longitude);
+
+
+            if (
+                !validNumber(lat) ||
+                !validNumber(lng)
+            ) {
+
+                return;
+
+            }
+
+
+            if (!deliveryMarker) {
+
+                deliveryMarker =
+                    L.marker(
+                        [lat, lng]
+                    )
+                    .addTo(map)
+                    .bindPopup(
+                        "<b>🚚 Blood Delivery</b><br>" +
+                        "Live Location"
+                    );
+
+            }
+            else {
+
+                deliveryMarker.setLatLng(
+                    [lat, lng]
+                );
+
+            }
+
+
+            drawRoute(data);
+
+        }
+
+
+        async function updateLiveLocation() {
+
+            try {
+
+                const response =
+                    await fetch(
+                        `/hospital/${hospitalId}/emergency/${requestId}/live-location`,
+                        {
+                            method: "GET",
+                            headers: {
+                                "Accept":
+                                    "application/json"
+                            },
+                            cache: "no-store"
+                        }
+                    );
+
+
+                const data =
+                    await response.json();
+
+
+                if (!data.success) {
+
+                    messageElement.textContent =
+                        "Waiting for blood bank GPS...";
+
+                    return;
+
+                }
+
+
+                createMap(data);
+
+                updateMarker(data);
+
+
+                /* =========================
+                   INFORMATION PANEL
+                   ========================= */
+
+                if (bankElement) {
+
+                    bankElement.textContent =
+                        data.blood_bank_name ||
+                        "Blood Bank";
+
+                }
+
+
+                if (bloodGroupElement) {
+
+                    bloodGroupElement.textContent =
+                        data.blood_group ||
+                        "Unknown";
+
+                }
+
+
+                if (statusElement) {
+
+                    statusElement.textContent =
+                        data.delivery_status ||
+                        "Unknown";
+
+                }
+
+
+                if (coordinatesElement) {
+
+                    if (
+                        validNumber(data.latitude) &&
+                        validNumber(data.longitude)
+                    ) {
+
+                        coordinatesElement.textContent =
+                            `${Number(data.latitude).toFixed(5)}, ` +
+                            `${Number(data.longitude).toFixed(5)}`;
+
+                    }
+                    else {
+
+                        coordinatesElement.textContent =
+                            "GPS unavailable";
+
+                    }
+
+                }
+
+
+                if (updatedElement) {
+
+                    updatedElement.textContent =
+                        data.location_updated_at ||
+                        "Just now";
+
+                }
+
+
+                if (messageElement) {
+
+                    messageElement.textContent =
+                        "🚚 Blood delivery is being tracked live.";
+
+                }
+
+            }
+            catch (error) {
+
+                console.error(
+                    "BLOODLINK LIVE TRACKING ERROR:",
+                    error
+                );
+
+
+                if (messageElement) {
+
+                    messageElement.textContent =
+                        "Unable to connect to live delivery.";
+
+                }
+
+            }
+
+        }
+
+
+        loadLeaflet(function () {
+
+            updateLiveLocation();
+
+
+            /* Refresh every 5 seconds */
+
+            setInterval(
+                updateLiveLocation,
+                5000
+            );
+
+        });
+
+    });
+
+});
+</script>
+
+
+
+
+</body>
+
+</html>
+
+
+
+
+

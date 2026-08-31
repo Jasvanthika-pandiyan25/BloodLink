@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Blood Bank Dashboard - BloodLink
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for(
+            'static',
+            filename='style.css'
+        ) }}"
+    >
+
+</head>
+
+
+<body class="blood-bank-dashboard-page">
+
+
+<!-- =====================================================
+     BLOOD BANK DASHBOARD HEADER
+===================================================== -->
+
+<header class="rapid-dashboard-header">
+
+
+    <a
+        href="{{ url_for('home') }}"
+        class="dashboard-logo"
+    >
+
+        🩸 BloodLink
+
+    </a>
+
+
+    <nav class="dashboard-nav">
+
+
+        <a
+            href="{{ url_for(
+                'blood_bank_dashboard',
+                blood_bank_id=blood_bank['id']
+            ) }}"
+            class="dashboard-nav-active"
+        >
+
+            Dashboard
+
+        </a>
+
+
+        <a
+            href="{{ url_for(
+                'blood_bank_inventory',
+                blood_bank_id=blood_bank['id']
+            ) }}"
+        >
+
+            Blood Inventory
+
+        </a>
+
+
+        <a href="#profile">
+
+            My Profile
+
+        </a>
+
+
+        <a
+            href="{{ url_for('blood_bank_login') }}"
+            class="dashboard-logout"
+        >
+
+            Logout
+
+        </a>
+
+
+    </nav>
+
+
+</header>
+
+
+
+<!-- =====================================================
+     MAIN BLOOD BANK DASHBOARD
+===================================================== -->
+
+<main class="blood-bank-dashboard-main">
+
+
+    <!-- =================================================
+         WELCOME SECTION
+    ================================================== -->
+
+    <section class="blood-bank-welcome">
+
+
+        <div class="blood-bank-welcome-content">
+
+
+            <p class="dashboard-small-title">
+
+                BLOOD BANK CONTROL CENTER
+
+            </p>
+
+
+            <h1>
+
+                Welcome,
+
+                <span>
+
+                    {{ blood_bank["blood_bank_name"] }}
+
+                </span>
+
+                👋
+
+            </h1>
+
+
+            <p>
+
+                Manage blood availability, support
+                hospitals, and help emergency patients
+                through the BloodLink network.
+
+            </p>
+
+
+            <div class="blood-bank-welcome-actions">
+
+
+                <a
+                    href="{{ url_for(
+                        'blood_bank_inventory',
+                        blood_bank_id=blood_bank['id']
+                    ) }}"
+                    class="blood-bank-action-button"
+                >
+
+                    🩸 Manage Inventory
+
+                    <span>
+
+                        →
+
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="#profile"
+                    class="blood-bank-secondary-action"
+                >
+
+                    👤 View Profile
+
+                </a>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- BLOOD BANK ICON -->
+
+        <div class="blood-bank-welcome-icon">
+
+
+            <div class="blood-bank-icon-circle">
+
+                🏦
+
+            </div>
+
+
+            <span>
+
+                Verified Blood Bank
+
+            </span>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =================================================
+         STATUS CARDS
+    ================================================== -->
+
+    <section class="blood-bank-statistics">
+
+
+        <!-- INVENTORY -->
+
+        <article class="blood-bank-stat-card">
+
+
+            <div class="blood-bank-stat-icon">
+
+                🩸
+
+            </div>
+
+
+            <div>
+
+
+                <span>
+
+                    Blood Inventory
+
+                </span>
+
+
+                <strong>
+
+                    Manage Stock
+
+                </strong>
+
+
+                <small>
+
+                    Update available blood units
+
+                </small>
+
+
+            </div>
+
+
+        </article>
+
+
+
+        <!-- EMERGENCY SUPPORT -->
+
+        <article class="blood-bank-stat-card">
+
+
+            <div class="blood-bank-stat-icon">
+
+                🚑
+
+            </div>
+
+
+            <div>
+
+
+                <span>
+
+                    Emergency Support
+
+                </span>
+
+
+                <strong>
+
+                    Active
+
+                </strong>
+
+
+                <small>
+
+                    Ready to support hospitals
+
+                </small>
+
+
+            </div>
+
+
+        </article>
+
+
+
+        <!-- ACCOUNT STATUS -->
+
+        <article class="blood-bank-stat-card">
+
+
+            <div class="blood-bank-stat-icon">
+
+                🛡️
+
+            </div>
+
+
+            <div>
+
+
+                <span>
+
+                    Account Status
+
+                </span>
+
+
+                <strong>
+
+                    Verified
+
+                </strong>
+
+
+                <small>
+
+                    BloodLink network account
+
+                </small>
+
+
+            </div>
+
+
+        </article>
+
+
+    </section>
+
+
+
+    <!-- =================================================
+         QUICK ACTIONS HEADING
+    ================================================== -->
+
+    <section class="blood-bank-section-heading">
+
+
+        <div>
+
+
+            <p class="dashboard-small-title">
+
+                QUICK ACTIONS
+
+            </p>
+
+
+            <h2>
+
+                Manage Your
+
+                <span>
+
+                    Blood Bank
+
+                </span>
+
+            </h2>
+
+
+            <p>
+
+                Manage blood availability, respond
+                to emergency requirements, and view
+                your registered information.
+
+            </p>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =================================================
+         QUICK ACTION CARDS
+    ================================================== -->
+
+    <section class="blood-bank-action-grid">
+
+
+        <!-- BLOOD INVENTORY -->
+
+        <article class="blood-bank-action-card">
+
+
+            <div class="blood-bank-action-icon">
+
+                🩸
+
+            </div>
+
+
+            <h2>
+
+                Blood Inventory
+
+            </h2>
+
+
+            <p>
+
+                Add and update available blood units
+                for every blood group.
+
+            </p>
+
+
+            <a
+                href="{{ url_for(
+                    'blood_bank_inventory',
+                    blood_bank_id=blood_bank['id']
+                ) }}"
+                class="blood-bank-action-button"
+            >
+
+                Manage Inventory
+
+                <span>
+
+                    →
+
+                </span>
+
+            </a>
+
+
+        </article>
+
+
+
+        <!-- EMERGENCY SUPPORT -->
+
+        <article class="blood-bank-action-card">
+
+
+            <div class="blood-bank-action-icon">
+
+                🚑
+
+            </div>
+
+
+            <h2>
+
+                Emergency Support
+
+            </h2>
+
+
+            <p>
+
+                View emergency blood requirements
+                and support hospitals when blood
+                stock is available.
+
+            </p>
+
+
+            <a
+                href="{{ url_for(
+                    'blood_bank_emergency_support',
+                    blood_bank_id=blood_bank['id']
+                ) }}"
+                class="blood-bank-action-button"
+            >
+
+                View Emergency Support
+
+                <span>
+
+                    →
+
+                </span>
+
+            </a>
+
+
+        </article>
+
+
+
+        <!-- BLOOD BANK PROFILE -->
+
+        <article class="blood-bank-action-card">
+
+
+            <div class="blood-bank-action-icon">
+
+                👤
+
+            </div>
+
+
+            <h2>
+
+                Blood Bank Profile
+
+            </h2>
+
+
+            <p>
+
+                View your registered blood bank
+                information and contact details.
+
+            </p>
+
+
+            <a
+                href="#profile"
+                class="blood-bank-action-button"
+            >
+
+                View Profile
+
+                <span>
+
+                    →
+
+                </span>
+
+            </a>
+
+
+        </article>
+
+
+    </section>
+
+
+
+    <!-- =================================================
+         BLOOD BANK PROFILE
+    ================================================== -->
+
+    <section
+        id="profile"
+        class="blood-bank-profile-card"
+    >
+
+
+        <div class="blood-bank-profile-heading">
+
+
+            <div>
+
+
+                <p class="dashboard-small-title">
+
+                    REGISTERED INFORMATION
+
+                </p>
+
+
+                <h2>
+
+                    🏦 Blood Bank Profile
+
+                </h2>
+
+
+                <p>
+
+                    Your registered BloodLink account
+                    information.
+
+                </p>
+
+
+            </div>
+
+
+            <span class="blood-bank-verified-badge">
+
+                ✓ Verified
+
+            </span>
+
+
+        </div>
+
+
+
+        <div class="blood-bank-profile-grid">
+
+
+            <!-- BLOOD BANK NAME -->
+
+            <div class="blood-bank-profile-item">
+
+
+                <span>
+
+                    🏦 Blood Bank Name
+
+                </span>
+
+
+                <strong>
+
+                    {{ blood_bank["blood_bank_name"] }}
+
+                </strong>
+
+
+            </div>
+
+
+
+            <!-- EMAIL -->
+
+            <div class="blood-bank-profile-item">
+
+
+                <span>
+
+                    ✉️ Email Address
+
+                </span>
+
+
+                <strong>
+
+                    {{ blood_bank["email"] }}
+
+                </strong>
+
+
+            </div>
+
+
+
+            <!-- PHONE -->
+
+            <div class="blood-bank-profile-item">
+
+
+                <span>
+
+                    📞 Phone Number
+
+                </span>
+
+
+                <strong>
+
+                    {{ blood_bank["phone"] }}
+
+                </strong>
+
+
+            </div>
+
+
+
+            <!-- LOCATION -->
+
+            <div class="blood-bank-profile-item">
+
+
+                <span>
+
+                    📍 Location
+
+                </span>
+
+
+                <strong>
+
+                    {{ blood_bank["location"] }}
+
+                </strong>
+
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="rapid-dashboard-footer">
+
+
+    <p>
+
+        © 2026 BloodLink · Connecting Lives Through
+        Blood Donation ❤️
+
+    </p>
+
+
+</footer>
+
+
+</body>
+
+</html>

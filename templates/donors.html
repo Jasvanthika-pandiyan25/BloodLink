@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Registered Donors - BloodLink
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="logo">
+
+            🩸 BloodLink
+
+        </div>
+
+
+        <nav>
+
+            <a href="{{ url_for('home') }}">
+
+                Home
+
+            </a>
+
+
+            <a href="{{ url_for('about') }}">
+
+                About
+
+            </a>
+
+
+            <a href="{{ url_for('contact') }}">
+
+                Contact
+
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- REGISTERED DONORS PAGE -->
+
+    <main class="donors-page">
+
+
+        <div class="page-header">
+
+
+            <h1>
+
+                🩸 Registered Donors
+
+            </h1>
+
+
+            <p>
+
+                View registered BloodLink donors
+                and their eligibility status.
+
+            </p>
+
+
+        </div>
+
+
+        <div class="table-container">
+
+
+            <table>
+
+
+                <thead>
+
+
+                    <tr>
+
+
+                        <th>
+
+                            Name
+
+                        </th>
+
+
+                        <th>
+
+                            Age
+
+                        </th>
+
+
+                        <th>
+
+                            Blood Group
+
+                        </th>
+
+
+                        <th>
+
+                            Phone
+
+                        </th>
+
+
+                        <th>
+
+                            Email
+
+                        </th>
+
+
+                        <th>
+
+                            Location
+
+                        </th>
+
+
+                        <th>
+
+                            Eligibility
+
+                        </th>
+
+
+                        <th>
+
+                            Status
+
+                        </th>
+
+
+                        <th>
+
+                            Action
+
+                        </th>
+
+
+                    </tr>
+
+
+                </thead>
+
+
+                <tbody>
+
+
+                    {% if donors %}
+
+
+                        {% for donor in donors %}
+
+
+                        <tr>
+
+
+                            <td>
+
+                                {{ donor["name"] }}
+
+                            </td>
+
+
+                            <td>
+
+                                {{ donor["age"] }}
+
+                            </td>
+
+
+                            <td>
+
+
+                                <span class="blood-badge">
+
+                                    {{ donor["blood_group"] }}
+
+                                </span>
+
+
+                            </td>
+
+
+                            <td>
+
+                                {{ donor["phone"] }}
+
+                            </td>
+
+
+                            <td>
+
+                                {{ donor["email"] }}
+
+                            </td>
+
+
+                            <td>
+
+                                📍 {{ donor["location"] }}
+
+                            </td>
+
+
+                            <td>
+
+
+                                {% if donor["eligibility_status"] == "Eligible" %}
+
+
+                                    <span class="accepted">
+
+                                        ✅ Eligible
+
+                                    </span>
+
+
+                                {% else %}
+
+
+                                    <span class="critical">
+
+                                        ❌
+                                        {{ donor["eligibility_status"] }}
+
+                                    </span>
+
+
+                                {% endif %}
+
+
+                            </td>
+
+
+                            <td>
+
+
+                                {% if donor["verified"] == 1 %}
+
+
+                                    <span class="verified">
+
+                                        ✅ Verified
+
+                                    </span>
+
+
+                                {% else %}
+
+
+                                    <span class="not-verified">
+
+                                        ⏳ Waiting for Approval
+
+                                    </span>
+
+
+                                {% endif %}
+
+
+                            </td>
+
+
+                            <td>
+
+
+                                {% if donor["verified"] == 1 %}
+
+
+                                    <span class="verified">
+
+                                        ✔️ Approved
+
+                                    </span>
+
+
+                                {% else %}
+
+
+                                    <span class="not-verified">
+
+                                        ⏳ Pending
+
+                                    </span>
+
+
+                                {% endif %}
+
+
+                            </td>
+
+
+                        </tr>
+
+
+                        {% endfor %}
+
+
+                    {% else %}
+
+
+                        <tr>
+
+
+                            <td colspan="9">
+
+
+                                No registered donors found.
+
+
+                            </td>
+
+
+                        </tr>
+
+
+                    {% endif %}
+
+
+                </tbody>
+
+
+            </table>
+
+
+        </div>
+
+
+        <!-- BACK BUTTON -->
+
+        <div class="page-actions">
+
+
+            <a
+
+                href="{{ url_for('home') }}"
+
+                class="secondary-button"
+
+            >
+
+                ← Back to Home
+
+            </a>
+
+
+        </div>
+
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+
+        <p>
+
+            © 2026 BloodLink |
+            Emergency Blood Donor Mobilization System
+
+        </p>
+
+
+    </footer>
+
+
+</body>
+
+</html>

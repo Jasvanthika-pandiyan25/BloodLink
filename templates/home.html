@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>BloodLink | Emergency Blood Connection</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+
+<body class="bloodlink-home">
+
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
+<header class="home-header">
+
+    <a
+        href="{{ url_for('home') }}"
+        class="home-logo"
+    >
+
+        <span class="logo-icon">
+            🩸
+        </span>
+
+        <span>
+            BloodLink
+        </span>
+
+    </a>
+
+
+    <nav class="home-navigation">
+
+        <a href="{{ url_for('home') }}">
+            Home
+        </a>
+
+        <a href="/about">
+            About
+        </a>
+
+        <a href="/contact">
+            Contact
+        </a>
+
+    </nav>
+
+
+    <a
+        href="{{ url_for('hospital_login') }}"
+        class="header-login-button"
+    >
+
+        Login
+
+    </a>
+
+</header>
+
+
+
+<!-- =====================================================
+     HERO SECTION
+===================================================== -->
+
+<section class="bloodlink-hero">
+
+
+    <div class="hero-content">
+
+
+        <div class="hero-badge">
+
+            <span>
+                🩸
+            </span>
+
+            Emergency Blood Support
+
+        </div>
+
+
+        <h1>
+
+            Blood when it matters.
+
+            <span>
+
+                Donors when you need them.
+
+            </span>
+
+        </h1>
+
+
+        <p>
+
+            BloodLink quickly connects hospitals with
+            verified and eligible blood donors during
+            emergency situations.
+
+        </p>
+
+
+        <div class="hero-buttons">
+
+
+            <a
+                href="{{ url_for('hospital_login') }}"
+                class="hero-emergency-button"
+            >
+
+                <span>
+                    🚨
+                </span>
+
+                Request Emergency Blood
+
+            </a>
+
+
+            <a
+                href="{{ url_for('donor_register') }}"
+                class="hero-donor-button"
+            >
+
+                Become a Donor
+
+                <span>
+                    →
+                </span>
+
+            </a>
+
+
+        </div>
+
+
+        <div class="hero-information">
+
+
+            <div>
+
+                <strong>
+                    ✓
+                </strong>
+
+                Verified Donors
+
+            </div>
+
+
+            <div>
+
+                <strong>
+                    ⚡
+                </strong>
+
+                Quick Matching
+
+            </div>
+
+
+            <div>
+
+                <strong>
+                    📍
+                </strong>
+
+                Location Based
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- HERO VISUAL -->
+
+    <div class="hero-visual">
+
+
+        <div class="location-circle circle-one">
+
+        </div>
+
+
+        <div class="location-circle circle-two">
+
+        </div>
+
+
+        <div class="blood-map-card">
+
+
+            <div class="map-card-top">
+
+
+                <div class="map-hospital-icon">
+
+                    🏥
+
+                </div>
+
+
+                <div>
+
+                    <small>
+
+                        Emergency request
+
+                    </small>
+
+
+                    <h3>
+
+                        Finding donors...
+
+                    </h3>
+
+                </div>
+
+
+                <span class="search-pulse">
+
+                </span>
+
+
+            </div>
+
+
+            <div class="map-line">
+
+                <span class="map-start">
+
+                </span>
+
+                <span class="map-route">
+
+                </span>
+
+                <span class="map-end">
+
+                </span>
+
+            </div>
+
+
+            <div class="nearby-donor-card">
+
+
+                <div class="donor-avatar">
+
+                    👤
+
+                </div>
+
+
+                <div>
+
+                    <h4>
+
+                        Donor Available
+
+                    </h4>
+
+
+                    <p>
+
+                        O+ • 2.3 km away
+
+                    </p>
+
+                </div>
+
+
+                <span class="available-status">
+
+                    Available
+
+                </span>
+
+
+            </div>
+
+
+        </div>
+
+
+        <div class="floating-donor donor-one">
+
+            🩸
+
+        </div>
+
+
+        <div class="floating-donor donor-two">
+
+            📍
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =====================================================
+     QUICK ACTION SECTION
+===================================================== -->
+
+<section class="quick-actions-section">
+
+
+    <div class="section-heading">
+
+
+        <span>
+
+            GET STARTED
+
+        </span>
+
+
+        <h2>
+
+            How would you like to use BloodLink?
+
+        </h2>
+
+
+        <p>
+
+            Select your role to continue.
+
+        </p>
+
+
+    </div>
+
+
+
+    <div class="quick-action-grid">
+
+
+        <!-- DONOR -->
+
+        <article class="quick-action-card donor-card">
+
+
+            <div class="quick-card-icon">
+
+                👤
+
+            </div>
+
+
+            <div class="quick-card-content">
+
+
+                <span class="card-label">
+
+                    HELP SAVE LIVES
+
+                </span>
+
+
+                <h3>
+
+                    I am a Donor
+
+                </h3>
+
+
+                <p>
+
+                    Register, manage your availability,
+                    and respond to emergency blood requests.
+
+                </p>
+
+
+                <div class="quick-card-buttons">
+
+
+                    <a
+                        href="{{ url_for('donor_register') }}"
+                        class="card-main-button"
+                    >
+
+                        Register as Donor
+
+                        <span>
+                            →
+                        </span>
+
+                    </a>
+
+
+                    <a
+                        href="{{ url_for('donor_login') }}"
+                        class="card-text-link"
+                    >
+
+                        Donor Login
+
+                    </a>
+
+
+                </div>
+
+
+            </div>
+
+
+        </article>
+
+
+
+        <!-- HOSPITAL -->
+
+        <article class="quick-action-card hospital-card">
+
+
+            <div class="quick-card-icon">
+
+                🏥
+
+            </div>
+
+
+            <div class="quick-card-content">
+
+
+                <span class="card-label">
+
+                    EMERGENCY SUPPORT
+
+                </span>
+
+
+                <h3>
+
+                    I represent a Hospital
+
+                </h3>
+
+
+                <p>
+
+                    Create emergency blood requests
+                    and connect with eligible donors.
+
+                </p>
+
+
+                <div class="quick-card-buttons">
+
+
+                    <a
+                        href="{{ url_for('hospital_login') }}"
+                        class="card-main-button"
+                    >
+
+                        Hospital Login
+
+                        <span>
+                            →
+                        </span>
+
+                    </a>
+
+
+                    <a
+                        href="{{ url_for('hospital_register') }}"
+                        class="card-text-link"
+                    >
+
+                        Register Hospital
+
+                    </a>
+
+
+                </div>
+
+
+            </div>
+
+
+        </article>
+
+
+
+        <!-- BLOOD BANK -->
+
+        <article class="quick-action-card blood-bank-card">
+
+
+            <div class="quick-card-icon">
+
+                🩸
+
+            </div>
+
+
+            <div class="quick-card-content">
+
+
+                <span class="card-label">
+
+                    BLOOD INVENTORY
+
+                </span>
+
+
+                <h3>
+
+                    I represent a Blood Bank
+
+                </h3>
+
+
+                <p>
+
+                    Manage blood availability and support
+                    hospitals during emergencies.
+
+                </p>
+
+
+                <div class="quick-card-buttons">
+
+
+                    <a
+                        href="{{ url_for('blood_bank_login') }}"
+                        class="card-main-button"
+                    >
+
+                        Blood Bank Login
+
+                        <span>
+                            →
+                        </span>
+
+                    </a>
+
+
+                    <a
+                        href="{{ url_for('blood_bank_register') }}"
+                        class="card-text-link"
+                    >
+
+                        Register Blood Bank
+
+                    </a>
+
+
+                </div>
+
+
+            </div>
+
+
+        </article>
+
+
+
+        <!-- ADMIN -->
+
+        <article class="quick-action-card admin-card">
+
+
+            <div class="quick-card-icon">
+
+                🛡️
+
+            </div>
+
+
+            <div class="quick-card-content">
+
+
+                <span class="card-label">
+
+                    SYSTEM MANAGEMENT
+
+                </span>
+
+
+                <h3>
+
+                    BloodLink Administration
+
+                </h3>
+
+
+                <p>
+
+                    Verify users, manage registrations,
+                    and monitor the BloodLink network.
+
+                </p>
+
+
+                <div class="quick-card-buttons">
+
+
+                    <a
+                        href="{{ url_for('admin_login') }}"
+                        class="card-main-button"
+                    >
+
+                        Admin Login
+
+                        <span>
+                            →
+                        </span>
+
+                    </a>
+
+
+                    <a
+                        href="{{ url_for('donors') }}"
+                        class="card-text-link"
+                    >
+
+                        View Donors
+
+                    </a>
+
+
+                </div>
+
+
+            </div>
+
+
+        </article>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =====================================================
+     HOW IT WORKS
+===================================================== -->
+
+<section class="how-it-works">
+
+
+    <div class="section-heading">
+
+
+        <span>
+
+            SIMPLE AND FAST
+
+        </span>
+
+
+        <h2>
+
+            How BloodLink works
+
+        </h2>
+
+
+        <p>
+
+            From an emergency request to donor response
+            in a few simple steps.
+
+        </p>
+
+
+    </div>
+
+
+
+    <div class="steps-container">
+
+
+        <div class="process-step">
+
+
+            <div class="step-number">
+
+                01
+
+            </div>
+
+
+            <div class="step-icon">
+
+                🚨
+
+            </div>
+
+
+            <h3>
+
+                Create Request
+
+            </h3>
+
+
+            <p>
+
+                The hospital enters the required
+                blood group and emergency details.
+
+            </p>
+
+
+        </div>
+
+
+
+        <div class="step-connector">
+
+        </div>
+
+
+
+        <div class="process-step">
+
+
+            <div class="step-number">
+
+                02
+
+            </div>
+
+
+            <div class="step-icon">
+
+                📍
+
+            </div>
+
+
+            <h3>
+
+                Find Donors
+
+            </h3>
+
+
+            <p>
+
+                BloodLink finds verified and eligible
+                donors based on blood group and location.
+
+            </p>
+
+
+        </div>
+
+
+
+        <div class="step-connector">
+
+        </div>
+
+
+
+        <div class="process-step">
+
+
+            <div class="step-number">
+
+                03
+
+            </div>
+
+
+            <div class="step-icon">
+
+                📲
+
+            </div>
+
+
+            <h3>
+
+                Donor Responds
+
+            </h3>
+
+
+            <p>
+
+                The donor receives the request
+                and accepts when available.
+
+            </p>
+
+
+        </div>
+
+
+
+        <div class="step-connector">
+
+        </div>
+
+
+
+        <div class="process-step">
+
+
+            <div class="step-number">
+
+                04
+
+            </div>
+
+
+            <div class="step-icon">
+
+                ❤️
+
+            </div>
+
+
+            <h3>
+
+                Save a Life
+
+            </h3>
+
+
+            <p>
+
+                The hospital tracks the request
+                until the donation is completed.
+
+            </p>
+
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =====================================================
+     EMERGENCY CALL TO ACTION
+===================================================== -->
+
+<section class="home-emergency-section">
+
+
+    <div>
+
+
+        <span>
+
+            🚨 EMERGENCY BLOOD SUPPORT
+
+        </span>
+
+
+        <h2>
+
+            Need blood urgently?
+
+        </h2>
+
+
+        <p>
+
+            Login to your hospital account and
+            create an emergency blood request.
+
+        </p>
+
+
+    </div>
+
+
+    <a
+        href="{{ url_for('hospital_login') }}"
+        class="emergency-cta-button"
+    >
+
+        Create Emergency Request
+
+        <span>
+            →
+        </span>
+
+    </a>
+
+
+</section>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="home-footer">
+
+
+    <div class="footer-brand">
+
+
+        <h2>
+
+            🩸 BloodLink
+
+        </h2>
+
+
+        <p>
+
+            Connecting lives through faster
+            emergency blood support.
+
+        </p>
+
+
+    </div>
+
+
+    <div class="footer-links">
+
+
+        <a href="{{ url_for('home') }}">
+
+            Home
+
+        </a>
+
+
+        <a href="/about">
+
+            About
+
+        </a>
+
+
+        <a href="/contact">
+
+            Contact
+
+        </a>
+
+
+        <a href="{{ url_for('admin_login') }}">
+
+            Admin
+
+        </a>
+
+
+    </div>
+
+
+    <p class="copyright">
+
+        © 2026 BloodLink.
+        All rights reserved.
+
+    </p>
+
+
+</footer>
+
+
+</body>
+
+</html>

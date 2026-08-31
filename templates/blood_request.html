@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Emergency Blood Request - BloodLink
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="logo">
+
+            🩸 BloodLink
+
+        </div>
+
+
+        <nav>
+
+            <a href="{{ url_for(
+                'hospital_dashboard',
+                hospital_id=hospital_id
+            ) }}">
+
+                Dashboard
+
+            </a>
+
+
+            <a href="{{ url_for('home') }}">
+
+                Home
+
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- MAIN REQUEST PAGE -->
+
+    <main class="request-page">
+
+
+        <div class="request-form-card">
+
+
+            <!-- REQUEST HEADER -->
+
+            <div class="request-header">
+
+
+                <div class="emergency-icon">
+
+                    🚨
+
+                </div>
+
+
+                <h1>
+
+                    Emergency Blood Request
+
+                </h1>
+
+
+                <p>
+
+                    Submit a request to find matching
+                    blood donors quickly.
+
+                </p>
+
+
+            </div>
+
+
+            <!-- REQUEST FORM -->
+
+            <form method="POST">
+
+
+                <!-- HOSPITAL ID -->
+
+                <input
+
+                    type="hidden"
+
+                    name="hospital_id"
+
+                    value="{{ hospital_id }}"
+
+                >
+
+
+                <!-- PATIENT NAME -->
+
+                <div class="form-group">
+
+
+                    <label for="patient_name">
+
+                        👤 Patient Name
+
+                    </label>
+
+
+                    <input
+
+                        type="text"
+
+                        id="patient_name"
+
+                        name="patient_name"
+
+                        placeholder="Enter patient's full name"
+
+                        required
+
+                    >
+
+                </div>
+
+
+                <!-- BLOOD GROUP -->
+
+                <div class="form-group">
+
+
+                    <label for="blood_group">
+
+                        🩸 Required Blood Group
+
+                    </label>
+
+
+                    <select
+
+                        id="blood_group"
+
+                        name="blood_group"
+
+                        required
+
+                    >
+
+                        <option value="">
+
+                            Select Blood Group
+
+                        </option>
+
+
+                        <option value="A+">
+
+                            A+
+
+                        </option>
+
+
+                        <option value="A-">
+
+                            A-
+
+                        </option>
+
+
+                        <option value="B+">
+
+                            B+
+
+                        </option>
+
+
+                        <option value="B-">
+
+                            B-
+
+                        </option>
+
+
+                        <option value="AB+">
+
+                            AB+
+
+                        </option>
+
+
+                        <option value="AB-">
+
+                            AB-
+
+                        </option>
+
+
+                        <option value="O+">
+
+                            O+
+
+                        </option>
+
+
+                        <option value="O-">
+
+                            O-
+
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- UNITS -->
+
+                <div class="form-group">
+
+
+                    <label for="units">
+
+                        🧪 Units Required
+
+                    </label>
+
+
+                    <input
+
+                        type="number"
+
+                        id="units"
+
+                        name="units"
+
+                        min="1"
+
+                        max="20"
+
+                        placeholder="Enter number of units"
+
+                        required
+
+                    >
+
+                </div>
+
+
+                <!-- URGENCY -->
+
+                <div class="form-group">
+
+
+                    <label for="urgency">
+
+                        🚨 Urgency Level
+
+                    </label>
+
+
+                    <select
+
+                        id="urgency"
+
+                        name="urgency"
+
+                        required
+
+                    >
+
+                        <option value="">
+
+                            Select Urgency
+
+                        </option>
+
+
+                        <option value="Critical">
+
+                            🔴 Critical - Required Immediately
+
+                        </option>
+
+
+                        <option value="Urgent">
+
+                            🟠 Urgent - Required Within 24 Hours
+
+                        </option>
+
+
+                        <option value="Normal">
+
+                            🟢 Normal - Required Soon
+
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- REQUIRED DATE -->
+
+                <div class="form-group">
+
+
+                    <label for="required_date">
+
+                        📅 Required Date
+
+                    </label>
+
+
+                    <input
+
+                        type="date"
+
+                        id="required_date"
+
+                        name="required_date"
+
+                        required
+
+                    >
+
+                </div>
+
+
+                <!-- SUBMIT BUTTON -->
+
+                <button
+
+                    type="submit"
+
+                    class="emergency-submit-button"
+
+                >
+
+                    🚨 Find Matching Blood Donors
+
+                </button>
+
+
+            </form>
+
+
+            <!-- BACK BUTTON -->
+
+            <a
+
+                href="{{ url_for(
+                    'hospital_dashboard',
+                    hospital_id=hospital_id
+                ) }}"
+
+                class="back-button"
+
+            >
+
+                ← Back to Dashboard
+
+            </a>
+
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+
+            © 2026 BloodLink |
+            Connecting Lives Through Blood Donation
+
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>

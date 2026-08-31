@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        BloodLink | Emergency Support
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+
+<body class="rapid-emergency-page">
+
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
+<header class="rapid-dashboard-header">
+
+    <a
+        href="{{ url_for('home') }}"
+        class="dashboard-logo"
+    >
+        🩸 BloodLink
+    </a>
+
+
+    <nav class="dashboard-nav">
+
+        <a
+            href="{{ url_for(
+                'blood_bank_dashboard',
+                blood_bank_id=blood_bank_id
+            ) }}"
+        >
+            Dashboard
+        </a>
+
+
+        <a
+            href="{{ url_for(
+                'blood_bank_inventory',
+                blood_bank_id=blood_bank_id
+            ) }}"
+        >
+            Inventory
+        </a>
+
+
+        <a
+            href="{{ url_for(
+                'blood_bank_emergency_support',
+                blood_bank_id=blood_bank_id
+            ) }}"
+            class="dashboard-active-link"
+        >
+            Emergency Support
+        </a>
+
+
+        <a
+            href="{{ url_for('blood_bank_login') }}"
+            class="dashboard-logout"
+        >
+            Logout
+        </a>
+
+    </nav>
+
+</header>
+
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="rapid-emergency-main">
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="rapid-emergency-hero">
+
+    <div class="rapid-emergency-hero-content">
+
+        <p class="rapid-emergency-label">
+            EMERGENCY BLOOD SUPPORT
+        </p>
+
+
+        <h1>
+            Help Hospitals
+            <span>Save Lives</span>
+        </h1>
+
+
+        <p class="rapid-emergency-description">
+
+            Support hospitals by supplying blood units
+            whenever emergency requests are received.
+
+        </p>
+
+    </div>
+
+
+    <div class="rapid-emergency-hero-card">
+
+        <div class="rapid-emergency-ambulance">
+            🚑
+        </div>
+
+
+        <h3>
+            Live Emergency Support
+        </h3>
+
+
+        <small>
+            Respond Faster. Save Lives.
+        </small>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     SUMMARY
+===================================================== -->
+
+<section class="rapid-emergency-summary-grid">
+
+
+    <article class="rapid-emergency-summary-card">
+
+        <div class="rapid-emergency-summary-icon">
+            🚑
+        </div>
+
+        <div>
+
+            <span>
+                Emergency Requests
+            </span>
+
+            <strong>
+                {{ emergency_requests|length }}
+            </strong>
+
+        </div>
+
+    </article>
+
+
+    <article class="rapid-emergency-summary-card">
+
+        <div class="rapid-emergency-summary-icon">
+            🩸
+        </div>
+
+        <div>
+
+            <span>
+                Blood Inventory
+            </span>
+
+            <strong>
+                Available
+            </strong>
+
+        </div>
+
+    </article>
+
+
+    <article class="rapid-emergency-summary-card">
+
+        <div class="rapid-emergency-summary-icon">
+            ❤️
+        </div>
+
+        <div>
+
+            <span>
+                BloodLink Network
+            </span>
+
+            <strong>
+                Active
+            </strong>
+
+        </div>
+
+    </article>
+
+
+</section>
+
+
+
+<!-- =====================================================
+     EMERGENCY REQUESTS
+===================================================== -->
+
+<section
+    id="emergency-requests"
+    class="rapid-emergency-requests-section"
+>
+
+
+    <div class="rapid-emergency-section-header">
+
+        <div>
+
+            <p class="rapid-emergency-label">
+                LIVE BLOOD REQUESTS
+            </p>
+
+            <h2>
+                Emergency Requests
+            </h2>
+
+        </div>
+
+
+        <div class="rapid-emergency-request-count">
+
+            🚑
+
+            {{ emergency_requests|length }}
+
+            Requests
+
+        </div>
+
+    </div>
+
+
+
+    {% if emergency_requests %}
+
+
+    <div class="rapid-emergency-request-grid">
+
+
+        {% for emergency in emergency_requests %}
+
+
+        <article
+            class="rapid-emergency-request-card"
+        >
+
+
+            <!-- =========================================
+                 REQUEST HEADER
+            ========================================== -->
+
+            <div class="rapid-request-card-header">
+
+
+                <div>
+
+                    <span class="rapid-request-live">
+                        🚨 EMERGENCY REQUEST
+                    </span>
+
+
+                    <h3>
+                        {{ emergency["hospital_name"] }}
+                    </h3>
+
+
+                    <p>
+                        🏥 Requesting Hospital
+                    </p>
+
+                </div>
+
+
+                <span
+                    class="
+                        rapid-urgency
+                        {{ emergency['urgency']|lower }}
+                    "
+                >
+
+                    {% if emergency["urgency"] == "Critical" %}
+
+                        🔴
+
+                    {% elif emergency["urgency"] == "Urgent" %}
+
+                        🟠
+
+                    {% elif emergency["urgency"] == "High" %}
+
+                        🟠
+
+                    {% else %}
+
+                        🟢
+
+                    {% endif %}
+
+                    {{ emergency["urgency"] }}
+
+                </span>
+
+            </div>
+
+
+
+            <!-- =========================================
+                 BLOOD REQUIREMENT
+            ========================================== -->
+
+            <div class="rapid-blood-requirement">
+
+
+                <div class="rapid-blood-detail">
+
+                    <span>
+                        🩸 Blood Group
+                    </span>
+
+                    <strong>
+                        {{ emergency["blood_group"] }}
+                    </strong>
+
+                </div>
+
+
+                <div class="rapid-blood-detail">
+
+                    <span>
+                        📦 Units Required
+                    </span>
+
+                    <strong>
+                        {{ emergency["units_required"] }}
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =========================================
+                 PATIENT INFORMATION
+            ========================================== -->
+
+            <div class="rapid-patient-information">
+
+
+                <div>
+
+                    <span>👤</span>
+
+                    <p>
+                        Patient
+                    </p>
+
+                    <strong>
+                        {{ emergency["patient_name"] }}
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>📍</span>
+
+                    <p>
+                        Location
+                    </p>
+
+                    <strong>
+                        {{ emergency["location"] }}
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>📞</span>
+
+                    <p>
+                        Hospital Phone
+                    </p>
+
+                    <strong>
+                        {{ emergency["hospital_phone"] }}
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =========================================
+                 AVAILABLE INVENTORY
+            ========================================== -->
+
+            <div class="rapid-request-status">
+
+                <span>
+                    🩸
+                </span>
+
+
+                <div>
+
+                    <small>
+                        Available Blood Units
+                    </small>
+
+
+                    <strong>
+
+                        {{ emergency["available_units"] }}
+
+                        Unit{% if emergency["available_units"] != 1 %}s{% endif %}
+
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 STATUS / ACTION WORKFLOW
+            ================================================= -->
+
+            <div class="rapid-support-workflow">
+
+
+                <!-- =================================================
+                     CASE 1
+                     NO RESPONSE / PENDING
+                ================================================= -->
+
+                {% if emergency["support_status"] == "No Response"
+                      or emergency["support_status"] == "Pending" %}
+
+
+                    <div class="rapid-action-box">
+
+                        <h4>
+                            🩸 Blood Bank Response
+                        </h4>
+
+
+                        <p>
+                            Review the available blood stock
+                            and respond to this emergency request.
+                        </p>
+
+
+                        <div class="rapid-action-buttons">
+
+
+                            <!-- PROVIDE SUPPORT -->
+
+                            <form
+                                method="POST"
+                                action="{{ url_for(
+                                    'respond_to_emergency_request',
+                                    blood_bank_id=blood_bank_id,
+                                    request_id=emergency['id']
+                                ) }}"
+                            >
+
+                                <input
+                                    type="hidden"
+                                    name="response"
+                                    value="accepted"
+                                >
+
+
+                                <button
+                                    type="submit"
+                                    class="rapid-btn rapid-btn-success"
+                                >
+
+                                    ❤️ Provide Support
+
+                                </button>
+
+                            </form>
+
+
+
+                            <!-- UNABLE TO SUPPORT -->
+
+                            <form
+                                method="POST"
+                                action="{{ url_for(
+                                    'respond_to_emergency_request',
+                                    blood_bank_id=blood_bank_id,
+                                    request_id=emergency['id']
+                                ) }}"
+                            >
+
+                                <input
+                                    type="hidden"
+                                    name="response"
+                                    value="rejected"
+                                >
+
+
+                                <button
+                                    type="submit"
+                                    class="rapid-btn rapid-btn-danger"
+                                >
+
+                                    ⚠️ Unable To Support
+
+                                </button>
+
+                            </form>
+
+
+                        </div>
+
+                    </div>
+
+
+
+                <!-- =================================================
+                     CASE 2
+                     BLOOD BEING PREPARED
+                ================================================== -->
+
+                {% elif emergency["delivery_status"] == "Blood Being Prepared" %}
+
+                    <div class="rapid-status-box warning">
+
+                        <div class="rapid-status-icon">
+                            ??
+                        </div>
+
+                        <div>
+
+                            <h4>
+                                Blood Being Prepared
+                            </h4>
+
+                            <p>
+                                The required blood units are
+                                currently being prepared
+                                for delivery.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <form
+                        method="POST"
+                        action="{{ url_for(
+                            'ready_for_delivery',
+                            blood_bank_id=blood_bank_id,
+                            request_id=emergency['id']
+                        ) }}"
+                    >
+
+                        <button
+                            type="submit"
+                            class="rapid-btn rapid-btn-success"
+                        >
+
+                            ?? Ready For Delivery
+
+                        </button>
+
+                    </form>
+
+
+                <!-- =================================================
+                     CASE 4
+                     READY FOR DELIVERY
+                ================================================== -->
+
+                {% elif emergency["delivery_status"] == "Ready For Delivery"
+                      or emergency["delivery_status"] == "Ready for Delivery" %}
+
+
+                    <div class="rapid-status-box success">
+
+                        <div class="rapid-status-icon">
+                            🚑
+                        </div>
+
+
+                        <div>
+
+                            <h4>
+                                Blood Ready For Delivery
+                            </h4>
+
+
+                            <p>
+                                Blood units have been prepared
+                                and are ready to dispatch.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <form
+                        method="POST"
+                        action="{{ url_for(
+                            'start_blood_delivery',
+                            blood_bank_id=blood_bank_id,
+                            request_id=emergency['id']
+                        ) }}"
+                    >
+
+                        <button
+                            type="submit"
+                            class="rapid-btn rapid-btn-primary"
+                        >
+
+                            🚚 Start Delivery
+
+                        </button>
+
+                    </form>
+
+
+
+                <!-- =================================================
+                     CASE 5
+                     OUT FOR DELIVERY
+                ================================================== -->
+
+                {% elif emergency["delivery_status"] == "Out For Delivery"
+                      or emergency["delivery_status"] == "Out for Delivery" %}
+
+
+                    <div class="rapid-status-box info">
+
+                        <div class="rapid-status-icon">
+                            🚚
+                        </div>
+
+
+                        <div>
+
+                            <h4>
+                                Blood Out For Delivery
+                            </h4>
+
+
+                            <p>
+                                The blood is currently being
+                                transported to the hospital.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="rapid-delivery-tracking">
+
+                        <div>
+
+                            📍
+
+                            <span>
+                                Blood Bank
+                            </span>
+
+                        </div>
+
+
+                        <div class="delivery-line"></div>
+
+
+                        <div>
+
+                            🏥
+
+                            <span>
+                                Hospital
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <form
+                        method="POST"
+                        action="{{ url_for(
+                            'mark_delivered',
+                            blood_bank_id=blood_bank_id,
+                            request_id=emergency['id']
+                        ) }}"
+                    >
+
+                        <button
+                            type="submit"
+                            class="rapid-btn rapid-btn-success"
+                        >
+
+                            ✅ Mark As Delivered
+
+                        </button>
+
+                    </form>
+
+
+
+                <!-- =================================================
+                     CASE 6
+                     DELIVERED
+                ================================================== -->
+
+                {% elif emergency["delivery_status"] == "Delivered" %}
+
+
+                    <div
+                        class="
+                            rapid-status-box
+                            success
+                            delivered-box
+                        "
+                    >
+
+                        <div class="rapid-status-icon">
+                            🎉
+                        </div>
+
+
+                        <div>
+
+                            <h4>
+                                Blood Successfully Delivered
+                            </h4>
+
+
+                            <p>
+                                Emergency request completed
+                                successfully.
+                                Thank you for saving a life.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="rapid-completed-details">
+
+
+                        <div>
+
+                            <span>
+                                🩸 Blood Group
+                            </span>
+
+                            <strong>
+                                {{ emergency["blood_group"] }}
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <span>
+                                📦 Units Delivered
+                            </span>
+
+                            <strong>
+                                {{ emergency["units_required"] }}
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <span>
+                                🏥 Hospital
+                            </span>
+
+                            <strong>
+                                {{ emergency["hospital_name"] }}
+                            </strong>
+
+                        </div>
+
+
+                    </div>
+
+
+
+                <!-- =================================================
+                     CASE 7
+                     SUPPORT PROVIDED
+                     WAITING FOR HOSPITAL
+                ================================================== -->
+
+                {% elif emergency["support_status"] == "Supported" %}
+
+
+                    <div class="rapid-status-box success">
+
+                        <div class="rapid-status-icon">
+                            ✅
+                        </div>
+
+
+                        <div>
+
+                            <h4>
+                                Support Provided
+                            </h4>
+
+
+                            <p>
+                                Blood bank support has been
+                                provided and blood preparation
+                                is now in progress.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <span class="rapid-supported-badge">
+
+                        ❤️ Support Provided
+
+                    </span>
+
+
+
+                <!-- =================================================
+                     CASE 8
+                     UNABLE TO SUPPORT
+                ================================================== -->
+
+                {% elif emergency["support_status"] == "Unable to Support" %}
+
+
+                    <div class="rapid-status-box danger">
+
+                        <div class="rapid-status-icon">
+                            ❌
+                        </div>
+
+
+                        <div>
+
+                            <h4>
+                                Unable To Support
+                            </h4>
+
+
+                            <p>
+                                This blood bank is currently
+                                unable to support this request.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                <!-- =================================================
+                     CASE 9
+                     REJECTED
+                ================================================== -->
+
+                {% elif emergency["support_status"] == "Rejected" %}
+
+
+                    <div class="rapid-status-box danger">
+
+                        <div class="rapid-status-icon">
+                            ❌
+                        </div>
+
+
+                        <div>
+
+                            <h4>
+                                Unable To Support
+                            </h4>
+
+
+                            <p>
+                                Blood units are currently
+                                unavailable.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                <!-- =================================================
+                     CASE 10
+                     FALLBACK
+                ================================================== -->
+
+                {% else %}
+
+
+                    <div class="rapid-status-box">
+
+                        <div class="rapid-status-icon">
+                            ℹ️
+                        </div>
+
+
+                        <div>
+
+                            <h4>
+                                Request Status
+                            </h4>
+
+
+                            <p>
+
+                                Support:
+                                {{ emergency["support_status"] }}
+
+                                <br>
+
+                                Delivery:
+                                {{ emergency["delivery_status"] }}
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                {% endif %}
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                 STATUS INFORMATION
+            ================================================= -->
+
+            <div class="rapid-request-debug"
+                 style="
+                    margin-top:20px;
+                    padding:12px;
+                    border-radius:8px;
+                    background:#f5f5f5;
+                    font-size:12px;
+                 "
+            >
+
+                <strong>
+                    Request #{{ emergency["id"] }}
+                </strong>
+
+                <br>
+
+                Request Status:
+                {{ emergency["request_status"] }}
+
+                <br>
+
+                Support Status:
+                {{ emergency["support_status"] }}
+
+                <br>
+
+                Delivery Status:
+                {{ emergency["delivery_status"] }}
+
+                <br>
+
+                Available Units:
+                {{ emergency["available_units"] }}
+
+            </div>
+
+
+        </article>
+
+
+        {% endfor %}
+
+
+    </div>
+
+
+    {% else %}
+
+
+        <!-- =================================================
+             NO REQUESTS
+        ================================================== -->
+
+        <div class="rapid-empty-state">
+
+            <div class="rapid-empty-icon">
+                🩸
+            </div>
+
+
+            <h3>
+                No Emergency Requests
+            </h3>
+
+
+            <p>
+                There are currently no emergency
+                blood requests.
+            </p>
+
+        </div>
+
+
+    {% endif %}
+
+
+</section>
+
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="rapid-footer">
+
+    <div class="rapid-footer-content">
+
+
+        <div class="rapid-footer-brand">
+
+            <h3>
+                🩸 BloodLink
+            </h3>
+
+
+            <p>
+                Connecting blood banks and hospitals
+                during critical emergencies.
+            </p>
+
+        </div>
+
+
+        <div class="rapid-footer-links">
+
+            <a href="{{ url_for('home') }}">
+                Home
+            </a>
+
+
+            <a href="{{ url_for('blood_bank_login') }}">
+                Blood Bank Login
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="rapid-footer-bottom">
+
+        <p>
+            © 2026 BloodLink · Emergency Blood
+            Support Network ❤️
+        </p>
+
+    </div>
+
+</footer>
+
+
+
+<!-- =====================================================
+     BUTTON SCRIPT
+===================================================== -->
+
+<script>
+
+const buttons = document.querySelectorAll(".rapid-btn");
+
+buttons.forEach(function(button) {
+
+    button.addEventListener("click", function() {
+
+        this.disabled = true;
+
+        this.style.opacity = "0.7";
+
+    });
+
+});
+
+</script>
+
+
+
+<script>
+/* ==========================================================
+   BLOODLINK - BLOOD BANK LIVE DELIVERY GPS
+========================================================== */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    {% for emergency in emergency_requests %}
+
+    {% if emergency["delivery_status"] == "Out For Delivery" %}
+
+    const bloodBankId_{{ emergency["id"] }} = {{ blood_bank_id }};
+    const requestId_{{ emergency["id"] }} = {{ emergency["id"] }};
+
+    function sendBloodBankLocation_{{ emergency["id"] }}() {
+
+        if (!navigator.geolocation) {
+            console.warn("Geolocation is not supported by this browser.");
+            return;
+        }
+
+        navigator.geolocation.getCurrentPosition(
+
+            function (position) {
+
+                fetch(
+                    `/blood-bank/${bloodBankId_{{ emergency["id"] }}}/emergency/${requestId_{{ emergency["id"] }}}/location`,
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            latitude: position.coords.latitude,
+                            longitude: position.coords.longitude
+                        })
+                    }
+                )
+                .then(function (response) {
+                    return response.json();
+                })
+                .then(function (data) {
+
+                    if (!data.success) {
+                        console.warn(
+                            "Blood Bank GPS update failed:",
+                            data.message
+                        );
+                    }
+
+                })
+                .catch(function (error) {
+                    console.error(
+                        "Blood Bank GPS error:",
+                        error
+                    );
+                });
+
+            },
+
+            function (error) {
+
+                console.warn(
+                    "Blood Bank location permission/error:",
+                    error.message
+                );
+
+            },
+
+            {
+                enableHighAccuracy: true,
+                maximumAge: 5000,
+                timeout: 10000
+            }
+
+        );
+    }
+
+
+    /* Send location immediately */
+    sendBloodBankLocation_{{ emergency["id"] }}();
+
+
+    /* Refresh location every 5 seconds */
+    setInterval(
+        sendBloodBankLocation_{{ emergency["id"] }},
+        5000
+    );
+
+    {% endif %}
+
+    {% endfor %}
+
+});
+</script>
+
+</body>
+
+</html>

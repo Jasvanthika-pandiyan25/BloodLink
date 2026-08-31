@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Donor Login - BloodLink
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for(
+            'static',
+            filename='style.css'
+        ) }}"
+    >
+
+</head>
+
+
+<body class="rapid-login-page">
+
+
+<!-- =====================================================
+     TOP NAVIGATION
+===================================================== -->
+
+<header class="rapid-login-header">
+
+
+    <a
+        href="{{ url_for('home') }}"
+        class="rapid-login-logo"
+    >
+
+        <span class="rapid-logo-icon">
+
+            🩸
+
+        </span>
+
+
+        <span>
+
+            BloodLink
+
+        </span>
+
+    </a>
+
+
+    <nav class="rapid-login-nav">
+
+
+        <a
+            href="{{ url_for('home') }}"
+        >
+
+            Home
+
+        </a>
+
+
+        <a
+            href="{{ url_for('donor_register') }}"
+        >
+
+            Become a Donor
+
+        </a>
+
+
+    </nav>
+
+
+</header>
+
+
+
+<!-- =====================================================
+     LOGIN PAGE
+===================================================== -->
+
+<main class="rapid-login-main">
+
+
+    <!-- =================================================
+         LEFT INFORMATION SECTION
+    ================================================== -->
+
+    <section class="rapid-login-information">
+
+
+        <div class="rapid-login-tag">
+
+            <span>
+
+                ❤️
+
+            </span>
+
+
+            BLOODLINK DONOR NETWORK
+
+        </div>
+
+
+        <h1>
+
+            Your Donation
+
+            <span>
+
+                Can Save a Life.
+
+            </span>
+
+        </h1>
+
+
+        <p>
+
+            Log in to view matching emergency blood
+            requests, receive notifications, and respond
+            when your blood group is needed.
+
+        </p>
+
+
+        <div class="rapid-login-benefits">
+
+
+            <div class="rapid-login-benefit">
+
+
+                <div>
+
+                    🔔
+
+                </div>
+
+
+                <div>
+
+
+                    <h3>
+
+                        Emergency Notifications
+
+                    </h3>
+
+
+                    <p>
+
+                        Receive alerts for emergency
+                        requests matching your blood group.
+
+                    </p>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="rapid-login-benefit">
+
+
+                <div>
+
+                    🩸
+
+                </div>
+
+
+                <div>
+
+
+                    <h3>
+
+                        Match With Patients
+
+                    </h3>
+
+
+                    <p>
+
+                        View blood requests that match
+                        your registered blood group.
+
+                    </p>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="rapid-login-benefit">
+
+
+                <div>
+
+                    ❤️
+
+                </div>
+
+
+                <div>
+
+
+                    <h3>
+
+                        Make a Difference
+
+                    </h3>
+
+
+                    <p>
+
+                        Your response may help a patient
+                        receive blood at the right time.
+
+                    </p>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+        <div class="rapid-login-quote">
+
+
+            <span>
+
+                “
+
+            </span>
+
+
+            Every blood donor is a potential lifesaver.
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =================================================
+         LOGIN CARD
+    ================================================== -->
+
+    <section class="rapid-login-card-area">
+
+
+        <div class="rapid-login-card">
+
+
+            <!-- LOGIN ICON -->
+
+            <div class="rapid-login-card-icon">
+
+                👤
+
+            </div>
+
+
+            <!-- HEADING -->
+
+            <p class="rapid-form-small-title">
+
+                DONOR ACCOUNT
+
+            </p>
+
+
+            <h2>
+
+                Welcome Back
+
+            </h2>
+
+
+            <p class="rapid-login-subtitle">
+
+                Enter your account details to access
+                your donor dashboard.
+
+            </p>
+
+
+            <!-- ERROR MESSAGE -->
+
+            {% if error %}
+
+
+                <div class="rapid-login-error">
+
+
+                    <span>
+
+                        ⚠️
+
+                    </span>
+
+
+                    <p>
+
+                        {{ error }}
+
+                    </p>
+
+
+                </div>
+
+
+            {% endif %}
+
+
+            <!-- FLASH MESSAGES -->
+
+            {% with messages = get_flashed_messages(
+                with_categories=true
+            ) %}
+
+
+                {% if messages %}
+
+
+                    {% for category, message in messages %}
+
+
+                        <div
+                            class="rapid-login-flash
+                            {{ category }}"
+                        >
+
+
+                            {{ message }}
+
+
+                        </div>
+
+
+                    {% endfor %}
+
+
+                {% endif %}
+
+
+            {% endwith %}
+
+
+            <!-- LOGIN FORM -->
+
+            <form
+                method="POST"
+                class="rapid-login-form"
+            >
+
+
+                <!-- EMAIL -->
+
+                <div class="rapid-form-group">
+
+
+                    <label for="email">
+
+
+                        <span>
+
+                            ✉️
+
+                        </span>
+
+
+                        Email Address
+
+
+                    </label>
+
+
+                    <input
+
+                        type="email"
+
+                        id="email"
+
+                        name="email"
+
+                        placeholder="Enter your registered email"
+
+                        autocomplete="email"
+
+                        required
+
+                    >
+
+
+                </div>
+
+
+
+                <!-- PASSWORD -->
+
+                <div class="rapid-form-group">
+
+
+                    <label for="password">
+
+
+                        <span>
+
+                            🔒
+
+                        </span>
+
+
+                        Password
+
+
+                    </label>
+
+
+                    <div class="rapid-password-wrapper">
+
+
+                        <input
+
+                            type="password"
+
+                            id="password"
+
+                            name="password"
+
+                            placeholder="Enter your password"
+
+                            autocomplete="current-password"
+
+                            required
+
+                        >
+
+
+                        <button
+
+                            type="button"
+
+                            class="rapid-show-password"
+
+                            onclick="toggleDonorPassword()"
+
+                            aria-label="Show or hide password"
+
+                        >
+
+                            👁️
+
+                        </button>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- LOGIN BUTTON -->
+
+                <button
+
+                    type="submit"
+
+                    class="rapid-login-submit"
+
+                >
+
+
+                    <span>
+
+                        👤
+
+                    </span>
+
+
+                    Login to Donor Dashboard
+
+
+                    <strong>
+
+                        →
+
+                    </strong>
+
+
+                </button>
+
+
+            </form>
+
+
+            <!-- REGISTER LINK -->
+
+            <div class="rapid-login-register">
+
+
+                <p>
+
+                    New to BloodLink?
+
+                </p>
+
+
+                <a
+                    href="{{ url_for(
+                        'donor_register'
+                    ) }}"
+                >
+
+                    🩸 Register as a Donor
+
+                </a>
+
+
+            </div>
+
+
+        </div>
+
+
+        <!-- SECURITY TEXT -->
+
+        <p class="rapid-login-security">
+
+
+            🔐 Your login information is securely
+            protected by BloodLink.
+
+
+        </p>
+
+
+    </section>
+
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="rapid-login-footer">
+
+
+    <p>
+
+        © 2026 BloodLink · Connecting Donors
+        With Patients ❤️
+
+    </p>
+
+
+</footer>
+
+
+
+<!-- =====================================================
+     SHOW / HIDE PASSWORD
+===================================================== -->
+
+<script>
+
+
+function toggleDonorPassword() {
+
+
+    const passwordInput = document.getElementById(
+        "password"
+    );
+
+
+    const passwordButton = document.querySelector(
+        ".rapid-show-password"
+    );
+
+
+    if (
+        passwordInput.type === "password"
+    ) {
+
+
+        passwordInput.type = "text";
+
+
+        passwordButton.textContent = "🙈";
+
+
+    }
+
+
+    else {
+
+
+        passwordInput.type = "password";
+
+
+        passwordButton.textContent = "👁️";
+
+
+    }
+
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>

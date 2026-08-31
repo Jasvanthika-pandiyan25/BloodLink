@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+```
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>
+    Registration Error - BloodLink
+</title>
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}">
+```
+
+</head>
+
+<body>
+
+```
+<div class="success-container">
+
+    <div class="success-icon">
+        ⚠️
+    </div>
+
+    <h1>
+        Email Already Registered
+    </h1>
+
+    <p>
+        {{ message }}
+    </p>
+
+    <p>
+        Please use a different email address.
+    </p>
+
+    <a href="{{ url_for('donor_register') }}"
+       class="primary-button">
+
+        🩸 Try Again
+
+    </a>
+
+    <br>
+
+    <a href="{{ url_for('home') }}"
+       class="secondary-button">
+
+        ← Back to Home
+
+    </a>
+
+</div>
+```
+
+</body>
+
+</html>

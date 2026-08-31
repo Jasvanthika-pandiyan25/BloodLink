@@ -1,0 +1,496 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        My Blood Requests - BloodLink
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+
+<body class="my-requests-page">
+
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
+<header class="rapid-dashboard-header">
+
+    <a
+        href="{{ url_for('home') }}"
+        class="dashboard-logo"
+    >
+
+        🩸 BloodLink
+
+    </a>
+
+
+    <nav class="dashboard-nav">
+
+        <a
+            href="{{ url_for(
+                'hospital_dashboard',
+                hospital_id=hospital['id']
+            ) }}"
+        >
+
+            Dashboard
+
+        </a>
+
+
+        <a
+            href="{{ url_for(
+                'create_blood_request',
+                hospital_id=hospital['id']
+            ) }}"
+        >
+
+            Create Request
+
+        </a>
+
+
+        <a
+            href="{{ url_for('hospital_login') }}"
+            class="dashboard-logout"
+        >
+
+            Logout
+
+        </a>
+
+    </nav>
+
+</header>
+
+
+
+<!-- =====================================================
+     MAIN CONTENT
+===================================================== -->
+
+<main class="my-requests-main">
+
+
+    <!-- BACK BUTTON -->
+
+    <a
+        href="{{ url_for(
+            'hospital_dashboard',
+            hospital_id=hospital['id']
+        ) }}"
+        class="back-dashboard-link"
+    >
+
+        ← Back to Dashboard
+
+    </a>
+
+
+
+    <!-- PAGE HEADING -->
+
+    <section class="my-requests-heading">
+
+
+        <div>
+
+            <p class="dashboard-small-title">
+
+                HOSPITAL REQUEST HISTORY
+
+            </p>
+
+
+            <h1>
+
+                My Blood
+
+                <span>
+
+                    Requests
+
+                </span>
+
+            </h1>
+
+
+            <p>
+
+                View and manage all emergency blood
+                requests created by your hospital.
+
+            </p>
+
+        </div>
+
+
+
+        <!-- CREATE REQUEST BUTTON -->
+
+        <a
+            href="{{ url_for(
+                'create_blood_request',
+                hospital_id=hospital['id']
+            ) }}"
+            class="create-request-button"
+        >
+
+            ＋ Create New Blood Request
+
+        </a>
+
+
+    </section>
+
+
+
+    <!-- =================================================
+         REQUEST LIST
+    ================================================== -->
+
+    {% if requests %}
+
+
+        <section class="request-list">
+
+
+            {% for request in requests %}
+
+
+                <article class="blood-request-card">
+
+
+                    <!-- CARD TOP -->
+
+                    <div class="request-card-top">
+
+
+                        <div class="request-id-section">
+
+
+                            <span class="request-id">
+
+                                REQUEST #{{ request["id"] }}
+
+                            </span>
+
+
+                            <h2>
+
+                                {{ request["patient_name"] }}
+
+                            </h2>
+
+
+                        </div>
+
+
+
+                        <!-- STATUS -->
+
+                        <span
+                            class="request-status
+                            {% if request['status'] == 'Pending' %}
+                                status-pending
+                            {% elif request['status'] == 'Accepted' %}
+                                status-accepted
+                            {% else %}
+                                status-completed
+                            {% endif %}"
+                        >
+
+                            {% if request["status"] == "Pending" %}
+
+                                ⏳ Pending
+
+                            {% elif request["status"] == "Accepted" %}
+
+                                ✓ Accepted
+
+                            {% else %}
+
+                                ✓ {{ request["status"] }}
+
+                            {% endif %}
+
+                        </span>
+
+
+                    </div>
+
+
+
+                    <!-- REQUEST DETAILS -->
+
+                    <div class="request-details-grid">
+
+
+                        <!-- BLOOD GROUP -->
+
+                        <div class="request-detail">
+
+
+                            <span class="detail-label">
+
+                                🩸 Blood Group
+
+                            </span>
+
+
+                            <strong class="blood-group-badge">
+
+                                {{ request["blood_group"] }}
+
+                            </strong>
+
+
+                        </div>
+
+
+
+                        <!-- UNITS -->
+
+                        <div class="request-detail">
+
+
+                            <span class="detail-label">
+
+                                🧪 Required Units
+
+                            </span>
+
+
+                            <strong>
+
+                                {{ request["units_required"] }}
+
+                                Unit{% if request["units_required"] != 1 %}s{% endif %}
+
+                            </strong>
+
+
+                        </div>
+
+
+
+                        <!-- PRIORITY -->
+
+                        <div class="request-detail">
+
+
+                            <span class="detail-label">
+
+                                🚨 Priority
+
+                            </span>
+
+
+                            <strong
+                                class="
+                                {% if request['urgency'] == 'Urgent'
+                                   or request['urgency'] == 'Critical' %}
+                                    urgent-text
+                                {% endif %}
+                                "
+                            >
+
+                                {{ request["urgency"] }}
+
+                            </strong>
+
+
+                        </div>
+
+
+
+                        <!-- LOCATION -->
+
+                        <div class="request-detail">
+
+
+                            <span class="detail-label">
+
+                                📍 Location
+
+                            </span>
+
+
+                            <strong>
+
+                                {{ request["location"] }}
+
+                            </strong>
+
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- ADDITIONAL DETAILS -->
+
+                    {% if request["reason"] %}
+
+
+                        <div class="request-additional-details">
+
+
+                            <span>
+
+                                📝 Additional Details
+
+                            </span>
+
+
+                            <p>
+
+                                {{ request["reason"] }}
+
+                            </p>
+
+
+                        </div>
+
+
+                    {% endif %}
+
+
+
+                    <!-- CARD FOOTER -->
+
+                    <div class="request-card-footer">
+
+
+                        <span class="request-created-date">
+
+                            🕒 Created:
+
+                            {{ request["created_at"] }}
+
+                        </span>
+
+
+
+                        <a
+                            href="{{ url_for(
+                                'matching_donors',
+                                hospital_id=hospital_id,
+                                request_id=request['id']
+                            ) }}"
+                            class="view-donors-button"
+                        >
+
+                            👥 View Matching Donors
+
+                            →
+
+                        </a>
+
+
+                    </div>
+
+
+                </article>
+
+
+            {% endfor %}
+
+
+        </section>
+
+
+
+    {% else %}
+
+
+        <!-- =================================================
+             EMPTY STATE
+        ================================================== -->
+
+        <section class="no-requests-card">
+
+
+            <div class="no-requests-icon">
+
+                🩸
+
+            </div>
+
+
+            <h2>
+
+                No Blood Requests Yet
+
+            </h2>
+
+
+            <p>
+
+                You have not created any emergency blood
+                requests. Create your first request to find
+                eligible blood donors.
+
+            </p>
+
+
+            <a
+                href="{{ url_for(
+                    'create_blood_request',
+                    hospital_id=hospital['id']
+                ) }}"
+                class="create-request-button"
+            >
+
+                🚨 Create Emergency Blood Request
+
+            </a>
+
+
+        </section>
+
+
+    {% endif %}
+
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="rapid-dashboard-footer">
+
+    <p>
+
+        © 2026 BloodLink · Connecting Lives Through Blood Donation
+
+    </p>
+
+</footer>
+
+
+</body>
+
+</html>

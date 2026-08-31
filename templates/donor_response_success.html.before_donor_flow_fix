@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Response Submitted - BloodLink
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for(
+            'static',
+            filename='style.css'
+        ) }}"
+    >
+
+</head>
+
+
+<body class="donor-response-page">
+
+
+<main class="donor-response-main">
+
+
+    <section class="donor-response-card">
+
+
+        {% if response == "Accepted" %}
+
+
+            <div class="donor-response-icon">
+                ❤️
+            </div>
+
+
+            <h1>
+
+                Thank You
+
+                <span>
+                    {{ donor["name"] }}
+                </span>
+
+            </h1>
+
+
+            <p class="response-introduction">
+
+                Your donation response has been accepted.
+
+                The hospital can now see that you are
+                available to donate.
+
+            </p>
+
+
+            <div class="response-success-box">
+
+                ✓ You accepted the blood donation request.
+
+            </div>
+            {% if active_donation %}
+
+              <div style="margin-top: 25px;">
+
+        <a
+            href="{{ url_for(
+                'start_donation',
+                donation_id=active_donation['id'],
+                donor_id=donor['id']
+            ) }}"
+            style="
+                display: inline-block;
+                padding: 14px 24px;
+                background: #dc2626;
+                color: white;
+                text-decoration: none;
+                border-radius: 10px;
+                font-weight: 700;
+            "
+        >
+            🚗 Start Donation & Live Tracking
+        </a>
+
+    </div>
+
+{% endif %}
+
+            <!-- START DONATION -->
+
+            <div style="
+                margin-top: 25px;
+                text-align: center;
+            ">
+
+                <p style="
+                    margin-bottom: 15px;
+                    font-weight: 600;
+                ">
+
+                    Ready to donate?
+
+                </p>
+
+
+                <a
+                    href="{{ url_for(
+                        'start_donation',
+                        donation_id=donation_id,
+                        donor_id=donor['id']
+                    ) }}"
+                    style="
+                        display: inline-block;
+                        padding: 14px 24px;
+                        border-radius: 12px;
+                        text-decoration: none;
+                        font-weight: 700;
+                        background: #dc2626;
+                        color: white;
+                    "
+                >
+
+                    🚗 Start Donation & Share Live Location
+
+                </a>
+
+            </div>
+
+
+        {% else %}
+
+
+            <div class="donor-response-icon">
+                🙏
+            </div>
+
+
+            <h1>
+
+                Response
+
+                <span>
+                    Submitted
+                </span>
+
+            </h1>
+
+
+            <p class="response-introduction">
+
+                Your response has been recorded.
+
+                Thank you for responding to the
+                emergency blood request.
+
+            </p>
+
+
+            <div class="response-success-box">
+
+                Your donation response was declined.
+
+            </div>
+
+
+        {% endif %}
+
+
+    </section>
+
+
+</main>
+
+
+</body>
+
+</html>

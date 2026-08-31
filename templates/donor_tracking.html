@@ -1,0 +1,638 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BloodLink - Live Donation Tracking</title>
+
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+
+    <style>
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f7fa;
+            color: #222;
+        }
+
+        .header {
+            background: #b71c1c;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        .header p {
+            margin: 8px 0 0;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 25px auto;
+            padding: 0 15px;
+        }
+
+        .status-card {
+            background: white;
+            padding: 20px;
+            border-radius: 14px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+        }
+
+        .status {
+            color: #188038;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .live {
+            color: #188038;
+            margin-top: 8px;
+        }
+
+        .details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 14px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        .card h2 {
+            margin-top: 0;
+            color: #b71c1c;
+        }
+
+        .row {
+            margin: 10px 0;
+        }
+
+        .label {
+            font-weight: bold;
+        }
+
+        #map {
+            height: 500px;
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.15);
+        }
+
+        .location-info {
+            background: white;
+            padding: 18px;
+            margin-top: 20px;
+            border-radius: 14px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        .location-info strong {
+            color: #b71c1c;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            background: #b71c1c;
+            color: white;
+            padding: 12px 18px;
+            border-radius: 8px;
+        }
+
+        @media(max-width: 700px) {
+            .details {
+                grid-template-columns: 1fr;
+            }
+
+            #map {
+                height: 400px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+
+    <h1>🩸 BloodLink Live Donation Tracking</h1>
+
+    <p>
+        Your journey to save a life is being tracked in real time.
+    </p>
+
+</div>
+
+
+<div class="container">
+
+    <!-- STATUS -->
+
+    <div class="status-card">
+
+        <h2>CURRENT DONATION STATUS</h2>
+
+        <div class="status">
+            {{ donation["status"] }}
+        </div>
+
+        <div class="live">
+            🟢 Live location is being shared
+        </div>
+
+    </div>
+
+
+    <!-- DETAILS -->
+
+    <div class="details">
+
+        <div class="card">
+
+            <h2>🩸 Donation Details</h2>
+
+            <div class="row">
+                <span class="label">Patient:</span>
+                {{ donation["patient_name"] }}
+            </div>
+
+            <div class="row">
+                <span class="label">Blood Group:</span>
+                {{ donation["blood_group"] }}
+            </div>
+
+            <div class="row">
+                <span class="label">Units Required:</span>
+                {{ donation["units_required"] }}
+            </div>
+
+            <div class="row">
+                <span class="label">Urgency:</span>
+                {{ donation["urgency"] }}
+            </div>
+
+            <div class="row">
+                <span class="label">Donation ID:</span>
+                #{{ donation["id"] }}
+            </div>
+
+            <div class="row">
+                <span class="label">Request ID:</span>
+                #{{ donation["request_id"] }}
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <h2>🏥 Hospital Details</h2>
+
+            <div class="row">
+                <span class="label">Hospital:</span>
+                {{ donation["hospital_name"] }}
+            </div>
+
+            <div class="row">
+                <span class="label">Location:</span>
+                {{ donation["hospital_location"] }}
+            </div>
+
+            <div class="row">
+                <span class="label">Hospital Latitude:</span>
+                {{ donation["hospital_latitude"] }}
+            </div>
+
+            <div class="row">
+                <span class="label">Hospital Longitude:</span>
+                {{ donation["hospital_longitude"] }}
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- MAP -->
+
+    <div class="card">
+
+        <h2>📍 Live Donor → Hospital Tracking</h2>
+
+        <p>
+            BloodLink continuously updates your location while you are
+            travelling to the hospital.
+        </p>
+
+        <div id="map"></div>
+
+    </div>
+
+
+    <!-- LOCATION -->
+
+    <div class="location-info">
+
+        <div>
+            <strong>Current Donor Latitude:</strong>
+            <span id="latitude">
+                {{ donation["current_latitude"] }}
+            </span>
+        </div>
+
+        <div>
+            <strong>Current Donor Longitude:</strong>
+            <span id="longitude">
+                {{ donation["current_longitude"] }}
+            </span>
+        </div>
+
+        <div>
+            <strong>Last Updated:</strong>
+            <span id="lastUpdated">
+                {{ donation["last_updated"] or "Waiting..." }}
+            </span>
+        </div>
+
+    </div>
+
+
+    <a
+        class="back"
+        href="{{ url_for('donor_responses', donor_id=donor_id) }}"
+    >
+        ← Back to My Responses
+    </a>
+
+</div>
+
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+
+<script>
+
+const donationId = {{ donation["id"] }};
+const donorId = {{ donor_id }};
+
+
+/* -------------------------------------------------------
+   INITIAL COORDINATES
+------------------------------------------------------- */
+
+let donorLat = {{ donation["current_latitude"] or "null" }};
+let donorLng = {{ donation["current_longitude"] or "null" }};
+
+const hospitalLat = {{ donation["hospital_latitude"] or "null" }};
+const hospitalLng = {{ donation["hospital_longitude"] or "null" }};
+
+
+/* -------------------------------------------------------
+   MAP
+------------------------------------------------------- */
+
+let map;
+
+let donorMarker;
+let hospitalMarker;
+let routeLine;
+
+
+function initializeMap() {
+
+    if (
+        donorLat === null ||
+        donorLng === null ||
+        hospitalLat === null ||
+        hospitalLng === null
+    ) {
+
+        document.getElementById("map").innerHTML =
+            "<p style='padding:20px'>Waiting for location data...</p>";
+
+        return;
+    }
+
+
+    map = L.map("map").setView(
+        [donorLat, donorLng],
+        12
+    );
+
+
+    L.tileLayer(
+        "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+        {
+            maxZoom: 19,
+            attribution: "&copy; OpenStreetMap contributors"
+        }
+    ).addTo(map);
+
+
+    /* DONOR */
+
+    donorMarker = L.marker(
+        [donorLat, donorLng]
+    ).addTo(map);
+
+    donorMarker.bindPopup(
+        "<b>🩸 Live Donor Location</b><br>" +
+        donorLat.toFixed(6) +
+        ", " +
+        donorLng.toFixed(6)
+    );
+
+
+    /* HOSPITAL */
+
+    hospitalMarker = L.marker(
+        [hospitalLat, hospitalLng]
+    ).addTo(map);
+
+    hospitalMarker.bindPopup(
+        "<b>🏥 Hospital</b><br>" +
+        "{{ donation['hospital_name'] }}"
+    );
+
+
+    /* DRAW ROUTE */
+
+    drawRoute();
+
+
+    /* FIT BOTH LOCATIONS */
+
+    const bounds = L.latLngBounds(
+        [
+            [donorLat, donorLng],
+            [hospitalLat, hospitalLng]
+        ]
+    );
+
+    map.fitBounds(bounds, {
+        padding: [50, 50]
+    });
+
+}
+
+
+/* -------------------------------------------------------
+   ROUTE
+------------------------------------------------------- */
+
+function drawRoute() {
+
+    if (
+        donorLat === null ||
+        donorLng === null ||
+        hospitalLat === null ||
+        hospitalLng === null
+    ) {
+        return;
+    }
+
+
+    const url =
+        "https://router.project-osrm.org/route/v1/driving/" +
+        donorLng + "," + donorLat +
+        ";" +
+        hospitalLng + "," + hospitalLat +
+        "?overview=full&geometries=geojson";
+
+
+    fetch(url)
+
+        .then(response => response.json())
+
+        .then(data => {
+
+            if (
+                !data.routes ||
+                data.routes.length === 0
+            ) {
+                return;
+            }
+
+
+            const coordinates =
+                data.routes[0].geometry.coordinates.map(
+                    point => [
+                        point[1],
+                        point[0]
+                    ]
+                );
+
+
+            if (routeLine) {
+                map.removeLayer(routeLine);
+            }
+
+
+            routeLine = L.polyline(
+                coordinates,
+                {
+                    weight: 6
+                }
+            ).addTo(map);
+
+        })
+
+        .catch(error => {
+
+            console.log(
+                "Route error:",
+                error
+            );
+
+        });
+
+}
+
+
+/* -------------------------------------------------------
+   UPDATE DONOR LOCATION
+------------------------------------------------------- */
+
+function sendLocation() {
+
+    if (!navigator.geolocation) {
+        console.log(
+            "Geolocation not supported."
+        );
+        return;
+    }
+
+
+    navigator.geolocation.getCurrentPosition(
+
+        function(position) {
+
+            const latitude =
+                position.coords.latitude;
+
+            const longitude =
+                position.coords.longitude;
+
+
+            const form =
+                new FormData();
+
+            form.append(
+                "donor_id",
+                donorId
+            );
+
+            form.append(
+                "donation_id",
+                donationId
+            );
+
+            form.append(
+                "latitude",
+                latitude
+            );
+
+            form.append(
+                "longitude",
+                longitude
+            );
+
+
+            fetch(
+                "/update-location",
+                {
+                    method: "POST",
+                    body: form
+                }
+            )
+
+            .then(response => response.json())
+
+            .then(data => {
+
+                console.log(
+                    "Location update:",
+                    data
+                );
+
+
+                if (!data.success) {
+                    return;
+                }
+
+
+                donorLat = latitude;
+                donorLng = longitude;
+
+
+                document.getElementById(
+                    "latitude"
+                ).textContent =
+                    latitude.toFixed(6);
+
+
+                document.getElementById(
+                    "longitude"
+                ).textContent =
+                    longitude.toFixed(6);
+
+
+                document.getElementById(
+                    "lastUpdated"
+                ).textContent =
+                    new Date().toLocaleTimeString();
+
+
+                if (donorMarker) {
+
+                    donorMarker.setLatLng(
+                        [donorLat, donorLng]
+                    );
+
+                    donorMarker.setPopupContent(
+                        "<b>🩸 Live Donor Location</b><br>" +
+                        donorLat.toFixed(6) +
+                        ", " +
+                        donorLng.toFixed(6)
+                    );
+
+                }
+
+
+                drawRoute();
+
+            })
+
+            .catch(error => {
+
+                console.log(
+                    "Location update error:",
+                    error
+                );
+
+            });
+
+        },
+
+        function(error) {
+
+            console.log(
+                "GPS error:",
+                error
+            );
+
+        },
+
+        {
+            enableHighAccuracy: true,
+            maximumAge: 0,
+            timeout: 10000
+        }
+
+    );
+
+}
+
+
+/* -------------------------------------------------------
+   START
+------------------------------------------------------- */
+
+initializeMap();
+
+
+/*
+   Send GPS location every 5 seconds
+*/
+
+sendLocation();
+
+setInterval(
+    sendLocation,
+    5000
+);
+
+</script>
+
+</body>
+</html>

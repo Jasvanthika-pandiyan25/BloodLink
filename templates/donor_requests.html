@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+
+        Emergency Requests - BloodLink
+
+    </title>
+
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+
+<body class="donor-requests-page">
+
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
+<header class="rapid-dashboard-header">
+
+
+    <a
+        href="{{ url_for('home') }}"
+        class="dashboard-logo"
+    >
+
+        🩸 BloodLink
+
+    </a>
+
+
+    <nav class="dashboard-nav">
+
+
+        <a
+            href="{{ url_for(
+                'donor_dashboard',
+                donor_id=donor_id
+            ) }}"
+        >
+
+            Dashboard
+
+        </a>
+
+
+        <a
+            href="{{ url_for('home') }}"
+            class="dashboard-logout"
+        >
+
+            Logout
+
+        </a>
+
+
+    </nav>
+
+
+</header>
+
+
+
+<!-- =====================================================
+     MAIN CONTENT
+===================================================== -->
+
+<main class="donor-emergency-main">
+
+
+    <!-- BACK BUTTON -->
+
+    <a
+        href="{{ url_for(
+            'donor_dashboard',
+            donor_id=donor_id
+        ) }}"
+        class="back-dashboard-link"
+    >
+
+        ← Back to Dashboard
+
+    </a>
+
+
+
+    <!-- =================================================
+         PAGE HEADING
+    ================================================== -->
+
+    <section class="donor-emergency-heading">
+
+
+        <div>
+
+
+            <p class="dashboard-small-title">
+
+                DONOR EMERGENCY CENTER
+
+            </p>
+
+
+            <h1>
+
+                Matching Emergency
+
+                <span>
+
+                    Requests
+
+                </span>
+
+            </h1>
+
+
+            <p>
+
+                Review emergency blood requests that match
+                your registered blood group and respond quickly.
+
+            </p>
+
+
+        </div>
+
+
+        <div class="emergency-heading-icon">
+
+            🚨
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =================================================
+         REQUEST LIST
+    ================================================== -->
+
+    {% if requests %}
+
+
+        <section class="donor-request-grid">
+
+
+            {% for request in requests %}
+
+
+                <article class="donor-emergency-card">
+
+
+                    <!-- CARD HEADER -->
+
+                    <div class="donor-emergency-card-top">
+
+
+                        <div>
+
+
+                            <span class="emergency-request-label">
+
+                                EMERGENCY REQUEST
+                                #{{ request["id"] }}
+
+                            </span>
+
+
+                            <h2>
+
+                                {{ request["patient_name"] }}
+
+                            </h2>
+
+
+                        </div>
+
+
+                        <span
+                            class="donor-request-urgency
+                            {% if request['urgency'] == 'Urgent'
+                               or request['urgency'] == 'Critical' %}
+
+                                urgency-critical
+
+                            {% else %}
+
+                                urgency-normal
+
+                            {% endif %}"
+                        >
+
+                            🚨 {{ request["urgency"] }}
+
+                        </span>
+
+
+                    </div>
+
+
+
+                    <!-- REQUEST INFORMATION -->
+
+                    <div class="donor-request-details-grid">
+
+
+                        <!-- BLOOD GROUP -->
+
+                        <div class="donor-request-detail">
+
+
+                            <span>
+
+                                🩸 Blood Group
+
+                            </span>
+
+
+                            <strong class="donor-blood-badge">
+
+                                {{ request["blood_group"] }}
+
+                            </strong>
+
+
+                        </div>
+
+
+
+                        <!-- UNITS -->
+
+                        <div class="donor-request-detail">
+
+
+                            <span>
+
+                                🧪 Required Units
+
+                            </span>
+
+
+                            <strong>
+
+                                {{ request["units"] }}
+
+                                Unit{% if request["units"] != 1 %}s{% endif %}
+
+                            </strong>
+
+
+                        </div>
+
+
+
+                        <!-- REQUIRED DATE -->
+
+                        <div class="donor-request-detail">
+
+
+                            <span>
+
+                                📅 Required Date
+
+                            </span>
+
+
+                            <strong>
+
+                                {{ request["required_date"] }}
+
+                            </strong>
+
+
+                        </div>
+
+
+
+                        <!-- STATUS -->
+
+                        <div class="donor-request-detail">
+
+
+                            <span>
+
+                                📌 Request Status
+
+                            </span>
+
+
+                            <strong
+                                class="donor-status-pending"
+                            >
+
+                                ⏳ {{ request["status"] }}
+
+                            </strong>
+
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- RESPONSE SECTION -->
+
+                    <div class="donor-response-section">
+
+
+                        <div>
+
+
+                            <h3>
+
+                                Can you donate?
+
+                            </h3>
+
+
+                            <p>
+
+                                Select your response to help
+                                the hospital arrange blood support.
+
+                            </p>
+
+
+                        </div>
+
+
+                        <div class="donor-response-buttons">
+
+
+                            <!-- ACCEPT -->
+
+                            <a
+
+                                href="{{ url_for(
+
+                                    'respond_request',
+
+                                    request_id=request['id'],
+
+                                    donor_id=donor_id,
+
+                                    response='Accepted'
+
+                                ) }}"
+
+                                class="donor-accept-button"
+
+                            >
+
+                                ❤️ Accept Request
+
+                            </a>
+
+
+
+                            <!-- REJECT -->
+
+                            <a
+
+                                href="{{ url_for(
+
+                                    'respond_request',
+
+                                    request_id=request['id'],
+
+                                    donor_id=donor_id,
+
+                                    response='Rejected'
+
+                                ) }}"
+
+                                class="donor-reject-button"
+
+                            >
+
+                                ✕ Not Available
+
+                            </a>
+
+
+                        </div>
+
+
+                    </div>
+
+
+                </article>
+
+
+            {% endfor %}
+
+
+        </section>
+
+
+
+    {% else %}
+
+
+        <!-- =============================================
+             EMPTY STATE
+        ============================================== -->
+
+        <section class="donor-no-requests-card">
+
+
+            <div class="donor-no-requests-icon">
+
+                ✓
+
+            </div>
+
+
+            <h2>
+
+                No Matching Emergency Requests
+
+            </h2>
+
+
+            <p>
+
+                There are currently no pending emergency
+                blood requests matching your blood group.
+
+            </p>
+
+
+            <a
+
+                href="{{ url_for(
+
+                    'donor_dashboard',
+
+                    donor_id=donor_id
+
+                ) }}"
+
+                class="donor-back-dashboard-button"
+
+            >
+
+                ← Back to Dashboard
+
+            </a>
+
+
+        </section>
+
+
+    {% endif %}
+
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="rapid-dashboard-footer">
+
+
+    <p>
+
+        © 2026 BloodLink · Connecting Donors with Patients
+
+    </p>
+
+
+</footer>
+
+
+</body>
+
+</html>

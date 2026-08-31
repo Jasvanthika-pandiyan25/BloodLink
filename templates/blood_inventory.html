@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Blood Inventory - BloodLink
+    </title>
+
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for(
+            'static',
+            filename='style.css'
+        ) }}"
+    >
+
+</head>
+
+
+<body class="rapid-inventory-page">
+
+
+<!-- =====================================================
+     RAPIDO STYLE HEADER
+===================================================== -->
+
+<header class="rapid-dashboard-header">
+
+
+    <a
+        href="{{ url_for('home') }}"
+        class="dashboard-logo"
+    >
+
+        🩸 BloodLink
+
+    </a>
+
+
+    <nav class="dashboard-nav">
+
+
+        <a
+            href="{{ url_for(
+                'blood_bank_dashboard',
+                blood_bank_id=blood_bank['id']
+            ) }}"
+        >
+
+            Dashboard
+
+        </a>
+
+
+        <a
+            href="{{ url_for(
+                'blood_bank_inventory',
+                blood_bank_id=blood_bank['id']
+            ) }}"
+            class="dashboard-active-link"
+        >
+
+            Blood Inventory
+
+        </a>
+
+
+        <a
+            href="{{ url_for(
+                'blood_bank_emergency_support',
+                blood_bank_id=blood_bank['id']
+            ) }}"
+        >
+
+            Emergency Support
+
+        </a>
+
+
+        <a
+            href="{{ url_for('blood_bank_login') }}"
+            class="dashboard-logout"
+        >
+
+            Logout
+
+        </a>
+
+
+    </nav>
+
+
+</header>
+
+
+
+<!-- =====================================================
+     MAIN INVENTORY PAGE
+===================================================== -->
+
+<main class="rapid-inventory-main">
+
+
+    <!-- =================================================
+         PAGE HERO
+    ================================================== -->
+
+    <section class="rapid-inventory-hero">
+
+
+        <div class="rapid-inventory-hero-content">
+
+
+            <p class="dashboard-small-title">
+
+                BLOOD INVENTORY MANAGEMENT
+
+            </p>
+
+
+            <h1>
+
+                Manage Blood
+
+                <span>
+
+                    Availability
+
+                </span>
+
+            </h1>
+
+
+            <p>
+
+                Update available blood units and keep
+                your blood bank inventory ready to
+                support hospitals during emergencies.
+
+            </p>
+
+
+            <div class="rapid-inventory-hero-actions">
+
+
+                <a
+                    href="#inventory-table"
+                    class="rapid-primary-button"
+                >
+
+                    🩸 View Inventory
+
+                </a>
+
+
+                <a
+                    href="{{ url_for(
+                        'blood_bank_dashboard',
+                        blood_bank_id=blood_bank['id']
+                    ) }}"
+                    class="rapid-outline-button"
+                >
+
+                    ← Back to Dashboard
+
+                </a>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- INVENTORY HERO CARD -->
+
+        <div class="rapid-inventory-hero-card">
+
+
+            <div class="rapid-inventory-icon-circle">
+
+                🩸
+
+            </div>
+
+
+            <span>
+
+                Blood Bank Inventory
+
+            </span>
+
+
+            <strong>
+
+                Keep Stock Updated
+
+            </strong>
+
+
+            <small>
+
+                Every unit can help save a life.
+
+            </small>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =================================================
+         FLASH MESSAGES
+    ================================================== -->
+
+    {% with messages = get_flashed_messages(
+        with_categories=true
+    ) %}
+
+
+        {% if messages %}
+
+
+            <section class="rapid-inventory-messages">
+
+
+                {% for category, message in messages %}
+
+
+                    <div
+                        class="rapid-inventory-message {{ category }}"
+                    >
+
+
+                        {% if category == "success" %}
+
+                            ✓
+
+                        {% else %}
+
+                            ⚠️
+
+                        {% endif %}
+
+
+                        {{ message }}
+
+
+                    </div>
+
+
+                {% endfor %}
+
+
+            </section>
+
+
+        {% endif %}
+
+
+    {% endwith %}
+
+
+
+    <!-- =================================================
+         INVENTORY STATISTICS
+    ================================================== -->
+
+    <section class="rapid-inventory-statistics">
+
+
+        <!-- BLOOD GROUPS -->
+
+        <article class="rapid-inventory-stat-card">
+
+
+            <div class="rapid-inventory-stat-icon">
+
+                🩸
+
+            </div>
+
+
+            <div>
+
+
+                <span>
+
+                    Blood Groups
+
+                </span>
+
+
+                <strong>
+
+                    8
+
+                </strong>
+
+
+                <small>
+
+                    All blood groups supported
+
+                </small>
+
+
+            </div>
+
+
+        </article>
+
+
+
+        <!-- INVENTORY STATUS -->
+
+        <article class="rapid-inventory-stat-card">
+
+
+            <div class="rapid-inventory-stat-icon">
+
+                📦
+
+            </div>
+
+
+            <div>
+
+
+                <span>
+
+                    Inventory Status
+
+                </span>
+
+
+                <strong>
+
+                    Active
+
+                </strong>
+
+
+                <small>
+
+                    Blood stock can be updated
+
+                </small>
+
+
+            </div>
+
+
+        </article>
+
+
+
+        <!-- EMERGENCY SUPPORT -->
+
+        <article class="rapid-inventory-stat-card">
+
+
+            <div class="rapid-inventory-stat-icon">
+
+                🚑
+
+            </div>
+
+
+            <div>
+
+
+                <span>
+
+                    Emergency Support
+
+                </span>
+
+
+                <strong>
+
+                    Ready
+
+                </strong>
+
+
+                <small>
+
+                    Support hospitals quickly
+
+                </small>
+
+
+            </div>
+
+
+        </article>
+
+
+    </section>
+
+
+
+    <!-- =================================================
+         INVENTORY FORM SECTION
+    ================================================== -->
+
+    <section
+        id="inventory-table"
+        class="rapid-inventory-section"
+    >
+
+
+        <!-- SECTION HEADING -->
+
+        <div class="rapid-inventory-heading">
+
+
+            <div>
+
+
+                <p class="dashboard-small-title">
+
+                    CURRENT BLOOD STOCK
+
+                </p>
+
+
+                <h2>
+
+                    Available Blood
+
+                    <span>
+
+                        Inventory
+
+                    </span>
+
+                </h2>
+
+
+                <p>
+
+                    Enter the available units for every
+                    blood group and save the updated
+                    inventory information.
+
+                </p>
+
+
+            </div>
+
+
+            <div class="rapid-inventory-heading-badge">
+
+                🩸
+
+                8 Blood Groups
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             INVENTORY FORM
+        ================================================== -->
+
+        <form
+
+            method="POST"
+
+            action="{{ url_for(
+                'blood_bank_inventory',
+                blood_bank_id=blood_bank['id']
+            ) }}"
+
+            class="rapid-inventory-form"
+
+        >
+
+
+            <div class="rapid-inventory-table-wrapper">
+
+
+                <table class="rapid-inventory-table">
+
+
+                    <thead>
+
+
+                        <tr>
+
+
+                            <th>
+
+                                Blood Group
+
+                            </th>
+
+
+                            <th>
+
+                                Available Units
+
+                            </th>
+
+
+                            <th>
+
+                                Stock Status
+
+                            </th>
+
+
+                        </tr>
+
+
+                    </thead>
+
+
+                    <tbody>
+
+
+                        <!-- =================================
+                             A POSITIVE
+                        ================================== -->
+
+                        <tr>
+
+
+                            <td>
+
+
+                                <div class="rapid-blood-group-cell">
+
+
+                                    <span class="rapid-inventory-blood-badge">
+
+                                        A+
+
+                                    </span>
+
+
+                                    <div>
+
+
+                                        <strong>
+
+                                            A Positive
+
+                                        </strong>
+
+
+                                        <small>
+
+                                            Blood Group A+
+
+                                        </small>
+
+
+                                    </div>
+
+
+                                </div>
+
+
+                            </td>
+
+
+                            <td>
+
+
+                                <input
+
+                                    type="number"
+
+                                    name="units_A+"
+
+                                    min="0"
+
+                                    value="{{ inventory.get('A+', 0) }}"
+
+                                    class="rapid-inventory-input"
+
+                                    required
+
+                                >
+
+
+                            </td>
+
+
+                            <td>
+
+
+                                <span class="rapid-stock-status">
+
+                                    Available
+
+                                </span>
+
+
+                            </td>
+
+
+                        </tr>
+
+
+
+                        <!-- =================================
+                             A NEGATIVE
+                        ================================== -->
+
+                        <tr>
+
+
+                            <td>
+
+
+                                <div class="rapid-blood-group-cell">
+
+
+                                    <span class="rapid-inventory-blood-badge">
+
+                                        A-
+
+                                    </span>
+
+
+                                    <div>
+
+
+                                        <strong>
+
+                                            A Negative
+
+                                        </strong>
+
+
+                                        <small>
+
+                                            Blood Group A-
+
+                                        </small>
+
+
+                                    </div>
+
+
+                                </div>
+
+
+                            </td>
+
+
+                            <td>
+
+
+                                <input
+
+                                    type="number"
+
+                                    name="units_A-"
+
+                                    min="0"
+
+                                    value="{{ inventory.get('A-', 0) }}"
+
+                                    class="rapid-inventory-input"
+
+                                    required
+
+                                >
+
+
+                            </td>
+
+
+                            <td>
+
+
+                                <span class="rapid-stock-status">
+
+                                    Available
+
+                                </span>
+
+
+                            </td>
+
+
+                        </tr>
+
+
+
+                        <!-- =================================
+                             B POSITIVE
+                        ================================== -->
+
+                        <tr>
+
+
+                            <td>
+
+
+                                <div class="rapid-blood-group-cell">
+
+
+                                    <span class="rapid-inventory-blood-badge">
+
+                                        B+
+
+                                    </span>
+
+
+                                    <div>
+
+
+                                        <strong>
+
+                                            B Positive
+
+                                        </strong>
+
+
+                                        <small>
+
+                                            Blood Group B+
+
+                                        </small>
+
+
+                                    </div>
+
+
+                                </div>
+
+
+                            </td>
+
+
+                            <td>
+
+
+                                <input
+
+                                    type="number"
+
+                                    name="units_B+"
+
+                                    min="0"
+
+                                    value="{{ inventory.get('B+', 0) }}"
+
+                                    class="rapid-inventory-input"
+
+                                    required
+
+                                >
+
+
+                            </td>
+
+
+                            <td>
+
+
+                                <span class="rapid-stock-status">
+
+                                    Available
+
+                                </span>
+
+
+                            </td>
+
+
+                        </tr>
+
+
+
+                        <!-- =================================
+                             B NEGATIVE
+                        ================================== -->
+
+                        <tr>
+
+
+                            <td>
+
+
+                                <div class="rapid-blood-group-cell">
+
+
+                                    <span class="rapid-inventory-blood-badge">
+
+                                        B-
+
+                                    </span>
+
+
+                                    <div>
+
+
+                                        <strong>
+
+                                            B Negative
+
+                                        </strong>
+
+
+                                        <small>
+
+                                            Blood Group B-
+
+                                        </small>
+
+
+                                    </div>
+
+
+                                </div>
+
+
+                            </td>
+
+
+                            <td>
+
+
+                                <input
+
+                                    type="number"
+
+                                    name="units_B-"
+
+                                    min="0"
+
+                                    value="{{ inventory.get('B-', 0) }}"
+
+                                    class="rapid-inventory-input"
+
+                                    required
+
+                                >
+
+
+                            </td>
+
+
+                            <td>
+
+
+                                <span class="rapid-stock-status">
+
+                                    Available
+
+                                </span>
+
+
+                            </td>
+
+
+                        </tr>
+
+
+
+                        <!-- =================================
+                             AB POSITIVE
+                        ================================== -->
+
+                        <tr>
+
+
+                            <td>
+
+
+                                <div class="rapid-blood-group-cell">
+
+
+                                    <span class="rapid-inventory-blood-badge">
+
+                                        AB+
+
+                                    </span>
+
+
+                                    <div>
+
+
+                                        <strong>
+
+                                            AB Positive
+
+                                        </strong>
+
+
+                                        <small>
+
+                                            Blood Group AB+
+
+                                        </small>
+
+
+                                    </div>
+
+
+                                </div>
+
+
+                            </td>
+
+
+                            <td>
+
+
+                                <input
+
+                                    type="number"
+
+                                    name="units_AB+"
+
+                                    min="0"
+
+                                    value="{{ inventory.get('AB+', 0) }}"
+
+                                    class="rapid-inventory-input"
+
+                                    required
+
+                                >
+
+
+                            </td>
+
+
+                            <td>
+
+
+                                <span class="rapid-stock-status">
+
+                                    Available
+
+                                </span>
+
+
+                            </td>
+
+
+                        </tr>
+
+
+
+                        <!-- =================================
+                             AB NEGATIVE
+                        ================================== -->
+
+                        <tr>
+
+
+                            <td>
+
+
+                                <div class="rapid-blood-group-cell">
+
+
+                                    <span class="rapid-inventory-blood-badge">
+
+                                        AB-
+
+                                    </span>
+
+
+                                    <div>
+
+
+                                        <strong>
+
+                                            AB Negative
+
+                                        </strong>
+
+
+                                        <small>
+
+                                            Blood Group AB-
+
+                                        </small>
+
+
+                                    </div>
+
+
+                                </div>
+
+
+                            </td>
+
+
+                            <td>
+
+
+                                <input
+
+                                    type="number"
+
+                                    name="units_AB-"
+
+                                    min="0"
+
+                                    value="{{ inventory.get('AB-', 0) }}"
+
+                                    class="rapid-inventory-input"
+
+                                    required
+
+                                >
+
+
+                            </td>
+
+
+                            <td>
+
+
+                                <span class="rapid-stock-status">
+
+                                    Available
+
+                                </span>
+
+
+                            </td>
+
+
+                        </tr>
+
+
+
+                        <!-- =================================
+                             O POSITIVE
+                        ================================== -->
+
+                        <tr>
+
+
+                            <td>
+
+
+                                <div class="rapid-blood-group-cell">
+
+
+                                    <span class="rapid-inventory-blood-badge">
+
+                                        O+
+
+                                    </span>
+
+
+                                    <div>
+
+
+                                        <strong>
+
+                                            O Positive
+
+                                        </strong>
+
+
+                                        <small>
+
+                                            Blood Group O+
+
+                                        </small>
+
+
+                                    </div>
+
+
+                                </div>
+
+
+                            </td>
+
+
+                            <td>
+
+
+                                <input
+
+                                    type="number"
+
+                                    name="units_O+"
+
+                                    min="0"
+
+                                    value="{{ inventory.get('O+', 0) }}"
+
+                                    class="rapid-inventory-input"
+
+                                    required
+
+                                >
+
+
+                            </td>
+
+
+                            <td>
+
+
+                                <span class="rapid-stock-status">
+
+                                    Available
+
+                                </span>
+
+
+                            </td>
+
+
+                        </tr>
+
+
+
+                        <!-- =================================
+                             O NEGATIVE
+                        ================================== -->
+
+                        <tr>
+
+
+                            <td>
+
+
+                                <div class="rapid-blood-group-cell">
+
+
+                                    <span class="rapid-inventory-blood-badge">
+
+                                        O-
+
+                                    </span>
+
+
+                                    <div>
+
+
+                                        <strong>
+
+                                            O Negative
+
+                                        </strong>
+
+
+                                        <small>
+
+                                            Blood Group O-
+
+                                        </small>
+
+
+                                    </div>
+
+
+                                </div>
+
+
+                            </td>
+
+
+                            <td>
+
+
+                                <input
+
+                                    type="number"
+
+                                    name="units_O-"
+
+                                    min="0"
+
+                                    value="{{ inventory.get('O-', 0) }}"
+
+                                    class="rapid-inventory-input"
+
+                                    required
+
+                                >
+
+
+                            </td>
+
+
+                            <td>
+
+
+                                <span class="rapid-stock-status">
+
+                                    Available
+
+                                </span>
+
+
+                            </td>
+
+
+                        </tr>
+
+
+                    </tbody>
+
+
+                </table>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                 FORM FOOTER
+            ================================================== -->
+
+            <div class="rapid-inventory-form-footer">
+
+
+                <div class="rapid-inventory-info">
+
+
+                    <span>
+
+                        ℹ️
+
+                    </span>
+
+
+                    <p>
+
+                        Enter <strong>0</strong> when a
+                        blood group is currently unavailable.
+
+                    </p>
+
+
+                </div>
+
+
+                <button
+
+                    type="submit"
+
+                    class="rapid-inventory-save-button"
+
+                >
+
+                    💾 Save Inventory
+
+                    <span>
+
+                        →
+
+                    </span>
+
+                </button>
+
+
+            </div>
+
+
+        </form>
+
+
+    </section>
+
+
+
+    <!-- =================================================
+         INVENTORY HELP CARDS
+    ================================================== -->
+
+    <section class="rapid-inventory-help-grid">
+
+
+        <article class="rapid-inventory-help-card">
+
+
+            <div>
+
+                🩸
+
+            </div>
+
+
+            <h3>
+
+                Keep Stock Updated
+
+            </h3>
+
+
+            <p>
+
+                Update the available blood units
+                whenever new blood is collected
+                or supplied to a hospital.
+
+            </p>
+
+
+        </article>
+
+
+
+        <article class="rapid-inventory-help-card">
+
+
+            <div>
+
+                🚑
+
+            </div>
+
+
+            <h3>
+
+                Support Emergencies
+
+            </h3>
+
+
+            <p>
+
+                Accurate inventory information helps
+                hospitals find available blood during
+                urgent situations.
+
+            </p>
+
+
+        </article>
+
+
+
+        <article class="rapid-inventory-help-card">
+
+
+            <div>
+
+                🛡️
+
+            </div>
+
+
+            <h3>
+
+                Verified Blood Bank
+
+            </h3>
+
+
+            <p>
+
+                Your inventory is part of the
+                verified BloodLink blood bank
+                network.
+
+            </p>
+
+
+        </article>
+
+
+    </section>
+
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="rapid-dashboard-footer">
+
+
+    <p>
+
+        © 2026 BloodLink · Connecting Lives Through
+        Blood Donation ❤️
+
+    </p>
+
+
+</footer>
+
+
+</body>
+
+</html>

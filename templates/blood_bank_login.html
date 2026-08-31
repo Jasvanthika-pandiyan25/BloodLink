@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Blood Bank Login - BloodLink
+    </title>
+
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for(
+            'static',
+            filename='style.css'
+        ) }}"
+    >
+
+</head>
+
+
+<body class="blood-bank-login-page">
+
+
+<!-- =====================================================
+     RAPIDO STYLE HEADER
+===================================================== -->
+
+<header class="rapid-login-header">
+
+
+    <!-- BLOODLINK LOGO -->
+
+    <a
+        href="{{ url_for('home') }}"
+        class="rapid-login-logo"
+    >
+
+
+        <span class="rapid-login-logo-icon">
+
+            🩸
+
+        </span>
+
+
+        <span>
+
+            BloodLink
+
+        </span>
+
+
+    </a>
+
+
+
+    <!-- NAVIGATION -->
+
+    <nav class="rapid-login-navigation">
+
+
+        <a
+            href="{{ url_for('home') }}"
+        >
+
+            Home
+
+        </a>
+
+
+        <a
+            href="{{ url_for('blood_bank_login') }}"
+            class="rapid-login-active-link"
+        >
+
+            Blood Bank Login
+
+        </a>
+
+
+    </nav>
+
+
+</header>
+
+
+
+<!-- =====================================================
+     MAIN LOGIN SECTION
+===================================================== -->
+
+<main class="blood-bank-login-main">
+
+
+    <section class="blood-bank-login-container">
+
+
+        <!-- =================================================
+             LEFT SIDE INFORMATION
+        ================================================== -->
+
+        <div class="blood-bank-login-content">
+
+
+            <p class="dashboard-small-title">
+
+                BLOOD BANK PORTAL
+
+            </p>
+
+
+            <h1>
+
+                Welcome Back,
+
+                <span>
+
+                    Blood Bank
+
+                </span>
+
+            </h1>
+
+
+            <p class="blood-bank-login-description">
+
+                Log in to manage your blood inventory,
+                review emergency blood requirements,
+                and support hospitals through the
+                BloodLink network.
+
+            </p>
+
+
+
+            <!-- =============================================
+                 FEATURE LIST
+            ============================================== -->
+
+            <div class="blood-bank-login-features">
+
+
+                <!-- FEATURE 1 -->
+
+                <div class="blood-bank-login-feature">
+
+
+                    <span class="blood-bank-login-feature-icon">
+
+                        🩸
+
+                    </span>
+
+
+                    <div>
+
+
+                        <strong>
+
+                            Manage Blood Inventory
+
+                        </strong>
+
+
+                        <small>
+
+                            Keep available blood stock updated
+
+                        </small>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- FEATURE 2 -->
+
+                <div class="blood-bank-login-feature">
+
+
+                    <span class="blood-bank-login-feature-icon">
+
+                        🚑
+
+                    </span>
+
+
+                    <div>
+
+
+                        <strong>
+
+                            Support Emergencies
+
+                        </strong>
+
+
+                        <small>
+
+                            Respond to urgent hospital requests
+
+                        </small>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- FEATURE 3 -->
+
+                <div class="blood-bank-login-feature">
+
+
+                    <span class="blood-bank-login-feature-icon">
+
+                        ❤️
+
+                    </span>
+
+
+                    <div>
+
+
+                        <strong>
+
+                            Save Lives
+
+                        </strong>
+
+
+                        <small>
+
+                            Help patients during emergencies
+
+                        </small>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =============================================
+                 RAPIDO STYLE INFORMATION CARD
+            ============================================== -->
+
+            <div class="blood-bank-login-network-card">
+
+
+                <div class="blood-bank-login-network-icon">
+
+                    🏥
+
+                </div>
+
+
+                <div>
+
+
+                    <strong>
+
+                        BloodLink Emergency Network
+
+                    </strong>
+
+
+                    <small>
+
+                        Connecting hospitals and blood banks
+                        for faster emergency support.
+
+                    </small>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             RIGHT SIDE LOGIN CARD
+        ================================================== -->
+
+        <div class="blood-bank-login-card">
+
+
+            <!-- LOGIN ICON -->
+
+            <div class="blood-bank-login-icon">
+
+                🏦
+
+            </div>
+
+
+            <p class="dashboard-small-title">
+
+                SECURE LOGIN
+
+            </p>
+
+
+            <h2>
+
+                Blood Bank Login
+
+            </h2>
+
+
+            <p class="blood-bank-login-subtitle">
+
+                Enter your registered email address
+                and password to access your
+                BloodLink account.
+
+            </p>
+
+
+
+            <!-- =============================================
+                 FLASH MESSAGES
+            ============================================== -->
+
+            {% with messages = get_flashed_messages(
+                with_categories=true
+            ) %}
+
+
+                {% if messages %}
+
+
+                    <div class="blood-bank-login-messages">
+
+
+                        {% for category, message in messages %}
+
+
+                            <div
+                                class="
+                                blood-bank-login-message
+                                {{ category }}
+                                "
+                            >
+
+
+                                {% if category == "success" %}
+
+
+                                    <span>
+
+                                        ✓
+
+                                    </span>
+
+
+                                {% else %}
+
+
+                                    <span>
+
+                                        ⚠️
+
+                                    </span>
+
+
+                                {% endif %}
+
+
+                                <p>
+
+                                    {{ message }}
+
+                                </p>
+
+
+                            </div>
+
+
+                        {% endfor %}
+
+
+                    </div>
+
+
+                {% endif %}
+
+
+            {% endwith %}
+
+
+
+            <!-- =============================================
+                 LOGIN FORM
+            ============================================== -->
+
+            <form
+                method="POST"
+                class="blood-bank-login-form"
+            >
+
+
+                <!-- EMAIL FIELD -->
+
+                <div class="blood-bank-login-field">
+
+
+                    <label
+                        for="email"
+                    >
+
+                        Email Address
+
+                    </label>
+
+
+                    <div class="blood-bank-login-input-box">
+
+
+                        <span class="blood-bank-login-input-icon">
+
+                            ✉️
+
+                        </span>
+
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email address"
+                            autocomplete="email"
+                            required
+                        >
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- PASSWORD FIELD -->
+
+                <div class="blood-bank-login-field">
+
+
+                    <label
+                        for="password"
+                    >
+
+                        Password
+
+                    </label>
+
+
+                    <div class="blood-bank-login-input-box">
+
+
+                        <span class="blood-bank-login-input-icon">
+
+                            🔒
+
+                        </span>
+
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- LOGIN BUTTON -->
+
+                <button
+                    type="submit"
+                    class="blood-bank-login-button"
+                >
+
+
+                    <span>
+
+                        Login to Blood Bank
+
+                    </span>
+
+
+                    <span class="blood-bank-login-button-arrow">
+
+                        →
+
+                    </span>
+
+
+                </button>
+
+
+            </form>
+
+
+
+            <!-- =============================================
+                 REGISTER SECTION
+            ============================================== -->
+
+            <div class="blood-bank-login-footer">
+
+
+                <p>
+
+                    New blood bank on BloodLink?
+
+                </p>
+
+
+                <a
+                    href="{{ url_for(
+                        'blood_bank_register'
+                    ) }}"
+                >
+
+                    Register your blood bank
+
+                    <span>
+
+                        →
+
+                    </span>
+
+                </a>
+
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="rapid-dashboard-footer">
+
+
+    <p>
+
+        © 2026 BloodLink · Connecting Hospitals
+        and Blood Banks to Save Lives ❤️
+
+    </p>
+
+
+</footer>
+
+
+</body>
+
+</html>

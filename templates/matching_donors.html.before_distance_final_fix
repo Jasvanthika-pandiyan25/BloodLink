@@ -1,0 +1,818 @@
+﻿<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Matching Donors - BloodLink
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for(
+            'static',
+            filename='style.css'
+        ) }}"
+    >
+
+</head>
+
+
+<body class="matching-donors-page">
+
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
+<header class="rapid-dashboard-header">
+
+
+    <a
+        href="{{ url_for('home') }}"
+        class="dashboard-logo"
+    >
+
+        🩸 BloodLink
+
+    </a>
+
+
+    <nav class="dashboard-nav">
+
+
+        <a
+            href="{{ url_for(
+                'hospital_dashboard',
+                hospital_id=hospital['id']
+            ) }}"
+        >
+
+            Dashboard
+
+        </a>
+
+
+        <a
+            href="{{ url_for(
+                'my_requests',
+                hospital_id=hospital['id']
+            ) }}"
+        >
+
+            My Requests
+
+        </a>
+
+
+        <a
+            href="{{ url_for(
+                'create_blood_request',
+                hospital_id=hospital['id']
+            ) }}"
+        >
+
+            Create Request
+
+        </a>
+
+
+        <a
+            href="{{ url_for('hospital_login') }}"
+            class="dashboard-logout"
+        >
+
+            Logout
+
+        </a>
+
+
+    </nav>
+
+
+</header>
+
+
+
+<!-- =====================================================
+     MAIN CONTENT
+===================================================== -->
+
+<main class="matching-donors-main">
+
+
+    <!-- BACK LINK -->
+
+    <a
+        href="{{ url_for(
+            'my_requests',
+            hospital_id=hospital['id']
+        ) }}"
+        class="back-dashboard-link"
+    >
+
+        ← Back to My Requests
+
+    </a>
+
+
+
+    <!-- =================================================
+         PAGE HEADING
+    ================================================== -->
+
+    <section class="matching-page-heading">
+
+
+        <div>
+
+
+            <p class="dashboard-small-title">
+
+                BLOODLINK DONOR MATCHING
+
+            </p>
+
+
+            <h1>
+
+                Find
+
+                <span>
+
+                    Matching Donors
+
+                </span>
+
+            </h1>
+
+
+            <p>
+
+                BloodLink has searched for eligible
+                donors matching this emergency blood
+                requirement.
+
+            </p>
+
+
+        </div>
+
+
+
+        <div class="matching-count-box">
+
+
+            <span>
+
+                👥
+
+            </span>
+
+
+            <strong>
+
+                {{ donors | length }}
+
+            </strong>
+
+
+            <small>
+
+                Matching Donor{% if donors | length != 1 %}s{% endif %}
+
+            </small>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =================================================
+         BLOOD REQUEST SUMMARY
+    ================================================== -->
+
+    <section class="matching-request-summary">
+
+
+        <div class="matching-summary-header">
+
+
+            <div>
+
+
+                <p>
+
+                    ACTIVE BLOOD REQUEST
+
+                </p>
+
+
+                <h2>
+
+                    {{ blood_request["patient_name"] }}
+
+                </h2>
+
+
+            </div>
+
+
+
+            <span
+                class="matching-status-badge
+                {% if blood_request['status'] == 'Pending' %}
+                    status-pending
+                {% elif blood_request['status'] == 'Accepted' %}
+                    status-accepted
+                {% else %}
+                    status-completed
+                {% endif %}"
+            >
+
+
+                {% if blood_request["status"] == "Pending" %}
+
+                    ⏳ Pending
+
+                {% elif blood_request["status"] == "Accepted" %}
+
+                    ✓ Accepted
+
+                {% else %}
+
+                    ✓ {{ blood_request["status"] }}
+
+                {% endif %}
+
+
+            </span>
+
+
+        </div>
+
+
+
+        <div class="matching-request-grid">
+
+
+            <!-- BLOOD GROUP -->
+
+            <div class="matching-request-item">
+
+
+                <span>
+
+                    🩸 Required Blood Group
+
+                </span>
+
+
+                <strong class="matching-blood-badge">
+
+                    {{ blood_request["blood_group"] }}
+
+                </strong>
+
+
+            </div>
+
+
+
+            <!-- UNITS -->
+
+            <div class="matching-request-item">
+
+
+                <span>
+
+                    🧪 Required Units
+
+                </span>
+
+
+                <strong>
+
+                    {{ blood_request["units_required"] }}
+
+                    Unit{% if blood_request["units_required"] != 1 %}s{% endif %}
+
+                </strong>
+
+
+            </div>
+
+
+
+            <!-- PRIORITY -->
+
+            <div class="matching-request-item">
+
+
+                <span>
+
+                    🚨 Priority
+
+                </span>
+
+
+                <strong
+                    class="
+                    {% if blood_request['urgency'] == 'Urgent'
+                       or blood_request['urgency'] == 'Critical' %}
+                        matching-urgent-text
+                    {% endif %}
+                    "
+                >
+
+                    {{ blood_request["urgency"] }}
+
+                </strong>
+
+
+            </div>
+
+
+
+            <!-- LOCATION -->
+
+            <div class="matching-request-item">
+
+
+                <span>
+
+                    📍 Patient Location
+
+                </span>
+
+
+                <strong>
+
+                    {{ blood_request["location"] }}
+
+                </strong>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        {% if blood_request["reason"] %}
+
+
+            <div class="matching-additional-details">
+
+
+                <strong>
+
+                    📝 Additional Details
+
+                </strong>
+
+
+                <p>
+
+                    {{ blood_request["reason"] }}
+
+                </p>
+
+
+            </div>
+
+
+        {% endif %}
+
+
+    </section>
+
+
+
+    <!-- =================================================
+         DONOR SECTION
+    ================================================== -->
+
+    <section class="matching-donor-section">
+
+
+        <div class="matching-section-heading">
+
+
+            <div>
+
+
+                <p class="dashboard-small-title">
+
+                    ELIGIBLE DONORS
+
+                </p>
+
+
+                <h2>
+
+                    Available
+
+                    <span>
+
+                        Matching Donors
+
+                    </span>
+
+                </h2>
+
+
+                <p>
+
+                    Contact a donor through WhatsApp
+                    or make a direct phone call.
+
+                </p>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        {% if donors %}
+
+
+            <!-- =========================================
+                 DONOR CARDS
+            ========================================== -->
+
+            <div class="matching-donor-grid">
+
+
+                {% for donor in donors %}
+
+
+                    <article class="matching-donor-card">
+
+
+                        <!-- DONOR HEADER -->
+
+                        <div class="matching-donor-card-top">
+
+
+                            <div class="donor-avatar">
+
+
+                                {{ donor["name"][0] | upper }}
+
+                            </div>
+
+
+
+                            <div class="donor-basic-info">
+
+
+                                <h3>
+
+                                    {{ donor["name"] }}
+
+                                </h3>
+
+
+                                <p>
+
+                                    📍
+
+                                    {{ donor["location"] }}
+
+                                </p>
+
+
+                            </div>
+
+
+
+                            <span class="donor-eligible-badge">
+
+                                ✓ Eligible
+
+                            </span>
+
+
+                        </div>
+
+
+
+                        <!-- DONOR DETAILS -->
+
+                        <div class="matching-donor-details">
+
+
+                            <div class="matching-donor-detail">
+
+
+                                <span>
+
+                                    🩸 Blood Group
+
+                                </span>
+
+
+                                <strong
+                                    class="matching-blood-badge"
+                                >
+
+                                    {{ donor["blood_group"] }}
+
+                                </strong>
+
+
+                            </div>
+
+
+
+                            <div class="matching-donor-detail">
+
+
+                                <span>
+
+                                    🎂 Age
+
+                                </span>
+
+
+                                <strong>
+
+                                    {{ donor["age"] }}
+
+                                    Years
+
+                                </strong>
+
+
+                            </div>
+
+
+
+                            <div class="matching-donor-detail">
+
+
+                                <span>
+
+                                    📅 Last Donation
+
+                                </span>
+
+
+                                <strong>
+
+
+                                    {% if donor["last_donation"] %}
+
+                                        {{ donor["last_donation"] }}
+
+                                    {% else %}
+
+                                        Not Provided
+
+                                    {% endif %}
+
+
+                                </strong>
+
+
+                            </div>
+
+
+
+                            <div class="matching-donor-detail">
+
+
+                                <span>
+
+                                    📍 Distance
+
+                                </span>
+
+
+                                <strong>
+
+
+                                    {% if donor.get("distance") is not none %}
+
+                                        {{ "%.1f" | format(
+                                            donor.get("distance")
+                                        ) }}
+
+                                        km away
+
+                                    {% else %}
+
+                                        Distance unavailable
+
+                                    {% endif %}
+
+
+                                </strong>
+
+
+                            </div>
+
+
+                        </div>
+
+
+
+                        <!-- CONTACT INFORMATION -->
+
+                        <div class="matching-contact-information">
+
+
+                            <p>
+
+                                📞
+
+                                {{ donor["phone"] }}
+
+                            </p>
+
+
+                            <p>
+
+                                ✉️
+
+                                {{ donor["email"] }}
+
+                            </p>
+
+
+                        </div>
+
+
+
+                        <!-- CONTACT BUTTONS -->
+
+                        <div class="matching-contact-actions">
+
+
+                            <!-- WHATSAPP -->
+
+                            <a
+
+                                href="https://wa.me/91{{ donor['phone'] | replace('+91', '') | replace('+', '') | replace(' ', '') }}?text={{
+                                    (
+                                        '🩸 Emergency Blood Request\n\n'
+                                        ~ 'Blood Group: '
+                                        ~ blood_request['blood_group']
+                                        ~ '\n'
+                                        ~ 'Hospital: '
+                                        ~ hospital['hospital_name']
+                                        ~ '\n'
+                                        ~ 'Patient: '
+                                        ~ blood_request['patient_name']
+                                        ~ '\n'
+                                        ~ 'Patient Location: '
+                                        ~ blood_request['location']
+                                        ~ '\n\n'
+                                        ~ 'Please open the BloodLink '
+                                        ~ 'link below and respond.\n\n'
+                                        ~ request.host_url
+                                        ~ 'donor-request/'
+                                        ~ blood_request['id']
+                                        ~ '/'
+                                        ~ donor['id']
+                                    ) | urlencode
+                                }}"
+
+                                target="_blank"
+
+                                class="matching-whatsapp-button"
+
+                            >
+
+                                💬 WhatsApp
+
+                            </a>
+
+
+
+                            <!-- PHONE CALL -->
+
+                            <a
+
+                                href="tel:{{ donor['phone'] }}"
+
+                                class="matching-call-button"
+
+                            >
+
+                                📞 Call
+
+                            </a>
+
+
+                        </div>
+
+
+                    </article>
+
+
+                {% endfor %}
+
+
+            </div>
+
+
+
+        {% else %}
+
+
+            <!-- =========================================
+                 EMPTY STATE
+            ========================================== -->
+
+            <section class="matching-empty-state">
+
+
+                <div class="matching-empty-icon">
+
+                    🔍
+
+                </div>
+
+
+                <h2>
+
+                    No Matching Donors Found
+
+                </h2>
+
+
+                <p>
+
+                    There are currently no eligible
+                    registered donors with the required
+                    blood group.
+
+                </p>
+
+
+                <a
+
+                    href="{{ url_for(
+                        'create_blood_request',
+                        hospital_id=hospital['id']
+                    ) }}"
+
+                    class="create-request-button"
+
+                >
+
+                    ＋ Create Another Blood Request
+
+                </a>
+
+
+            </section>
+
+
+        {% endif %}
+
+
+    </section>
+
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="rapid-dashboard-footer">
+
+
+    <p>
+
+        © 2026 BloodLink · Connecting Lives Through Blood Donation
+
+    </p>
+
+
+</footer>
+
+
+</body>
+
+</html>

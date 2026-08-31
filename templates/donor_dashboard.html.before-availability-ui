@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Donor Dashboard - BloodLink
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+
+<body class="rapid-donor-dashboard-page">
+
+
+<!-- =====================================================
+     RAPIDO STYLE HEADER
+===================================================== -->
+
+<header class="rapid-dashboard-header">
+
+
+    <a
+        href="{{ url_for('home') }}"
+        class="dashboard-logo"
+    >
+
+        🩸 BloodLink
+
+    </a>
+
+
+    <nav class="dashboard-nav">
+
+
+        <a
+            href="{{ url_for('home') }}"
+        >
+
+            Home
+
+        </a>
+
+
+        <a
+            href="{{ url_for(
+                'donor_requests',
+                donor_id=donor['id']
+            ) }}"
+        >
+
+            Emergency Requests
+
+        </a>
+
+
+        <a
+            href="{{ url_for(
+                'donor_responses',
+                donor_id=donor['id']
+            ) }}"
+        >
+
+            My Responses
+
+        </a>
+
+
+        <a
+            href="{{ url_for(
+                'donor_notifications',
+                donor_id=donor['id']
+            ) }}"
+            class="donor-notification-link"
+        >
+
+            🔔 Notifications
+
+            {% if unread_notifications|default(0) > 0 %}
+
+                <span class="notification-badge">
+
+                    {{ unread_notifications|default(0) }}
+
+                </span>
+
+            {% endif %}
+
+        </a>
+
+
+        <a
+            href="{{ url_for('home') }}"
+            class="dashboard-logout"
+        >
+
+            Logout
+
+        </a>
+
+
+    </nav>
+
+
+</header>
+
+
+
+<!-- =====================================================
+     MAIN DASHBOARD
+===================================================== -->
+
+<main class="rapid-donor-dashboard-main">
+
+
+    <!-- =================================================
+         WELCOME HERO
+    ================================================== -->
+
+    <section class="rapid-donor-hero">
+
+
+        <div class="rapid-donor-hero-content">
+
+
+            <p class="dashboard-small-title">
+
+                DONOR DASHBOARD
+
+            </p>
+
+
+            <h1>
+
+                Hello,
+
+                <span>
+
+                    {{ donor["name"] }}
+
+                </span>
+
+                👋
+
+            </h1>
+
+
+            <p class="rapid-hero-description">
+
+                Your willingness to donate blood can make
+                a life-saving difference. Stay connected
+                and respond to emergency requests.
+
+            </p>
+
+
+            <div class="donor-hero-buttons">
+
+
+                <a
+                    href="{{ url_for(
+                        'donor_requests',
+                        donor_id=donor['id']
+                    ) }}"
+                    class="rapid-primary-button"
+                >
+
+                    🚨 View Emergency Requests
+
+                </a>
+
+
+                <a
+                    href="{{ url_for(
+                        'donor_responses',
+                        donor_id=donor['id']
+                    ) }}"
+                    class="rapid-outline-button"
+                >
+
+                    📋 My Responses
+
+                </a>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- BLOOD GROUP CARD -->
+
+        <div class="rapid-blood-group-card">
+
+
+            <span class="blood-group-card-label">
+
+                Your Blood Group
+
+            </span>
+
+
+            <strong>
+
+                {{ donor["blood_group"] }}
+
+            </strong>
+
+
+            <p>
+
+                {% if eligibility == "Eligible" %}
+
+                    You are ready to help patients
+                    who need your blood group.
+
+                {% else %}
+
+                    ⚠️ You are not currently eligible to donate.
+                    <br>
+                    {{ eligibility }}
+
+                {% endif %}
+
+            </p>
+
+
+            <div class="blood-drop-decoration">
+
+                🩸
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =================================================
+         STATISTICS
+    ================================================== -->
+
+    <section class="rapid-donor-statistics">
+
+
+        <article class="rapid-donor-stat-card">
+
+
+            <div class="rapid-stat-icon">
+
+                🚨
+
+            </div>
+
+
+            <div>
+
+
+                <span>
+
+                    Matching Requests
+
+                </span>
+
+
+                <h2>
+
+                    {{ matching_requests }}
+
+                </h2>
+
+
+                <small>
+
+                    Requests matching your blood group
+
+                </small>
+
+
+            </div>
+
+
+        </article>
+
+
+
+        <article class="rapid-donor-stat-card">
+
+
+            <div class="rapid-stat-icon">
+
+                📩
+
+            </div>
+
+
+            <div>
+
+
+                <span>
+
+                    My Responses
+
+                </span>
+
+
+                <h2>
+
+                    {{ total_responses }}
+
+                </h2>
+
+
+                <small>
+
+                    Total requests you responded to
+
+                </small>
+
+
+            </div>
+
+
+        </article>
+
+
+
+        <article class="rapid-donor-stat-card">
+
+
+            <div class="rapid-stat-icon">
+
+                ❤️
+
+            </div>
+
+
+            <div>
+
+
+                <span>
+
+                    Accepted Requests
+
+                </span>
+
+
+                <h2>
+
+                    {{ accepted_requests }}
+
+                </h2>
+
+
+                <small>
+
+                    Requests you accepted to help
+
+                </small>
+
+
+            </div>
+
+
+        </article>
+
+
+    </section>
+
+
+
+    <!-- =================================================
+         EMERGENCY REQUESTS
+    ================================================== -->
+
+    <section class="rapid-emergency-section">
+
+
+        <div class="rapid-section-heading">
+
+
+            <div>
+
+
+                <p class="dashboard-small-title">
+
+                    LIVE EMERGENCY ALERTS
+
+                </p>
+
+
+                <h2>
+
+                    Matching Blood Requests
+
+                </h2>
+
+
+                <p>
+
+                    These requests match your registered
+                    blood group.
+
+                </p>
+
+
+            </div>
+
+
+            <a
+                href="{{ url_for(
+                    'donor_requests',
+                    donor_id=donor['id']
+                ) }}"
+                class="rapid-view-all-link"
+            >
+
+                View All Requests →
+
+            </a>
+
+
+        </div>
+
+
+
+        {% if emergency_requests %}
+
+
+            <div class="rapid-emergency-request-grid">
+
+
+                {% for emergency in emergency_requests %}
+
+
+                    <article class="rapid-emergency-request-card">
+
+
+                        <!-- CARD HEADER -->
+
+                        <div class="rapid-emergency-card-top">
+
+
+                            <div>
+
+
+                                <span class="emergency-request-label">
+
+                                    🚨 EMERGENCY REQUEST
+
+                                </span>
+
+
+                                <h3>
+
+                                    {{ emergency["patient_name"] }}
+
+                                </h3>
+
+
+                            </div>
+
+
+                            <span class="rapid-urgency-badge">
+
+                                {{ emergency["urgency"] }}
+
+                            </span>
+
+
+                        </div>
+
+
+
+                        <!-- DETAILS -->
+
+                        <div class="rapid-emergency-details">
+
+
+                            <div class="rapid-emergency-detail">
+
+
+                                <span>
+
+                                    🩸 Blood Group
+
+                                </span>
+
+
+                                <strong class="rapid-blood-badge">
+
+                                    {{ emergency["blood_group"] }}
+
+                                </strong>
+
+
+                            </div>
+
+
+
+                            <div class="rapid-emergency-detail">
+
+
+                                <span>
+
+                                    🧪 Required Units
+
+                                </span>
+
+
+                                <strong>
+
+                                    {{ emergency["units_required"] }}
+
+                                    Unit{% if emergency["units_required"] != 1 %}s{% endif %}
+
+                                </strong>
+
+
+                            </div>
+
+
+
+                            <div class="rapid-emergency-detail full-detail">
+
+
+                                <span>
+
+                                    📍 Patient Location
+
+                                </span>
+
+
+                                <strong>
+
+                                    {{ emergency["location"] }}
+
+                                </strong>
+
+
+                            </div>
+
+
+                        </div>
+
+
+
+                        <!-- ACTION BUTTONS -->
+
+                        <div class="rapid-emergency-actions">
+
+
+                            <a
+                                href="{{ url_for(
+                                    'respond_request',
+                                    request_id=emergency['id'],
+                                    donor_id=donor['id'],
+                                    response='Accepted'
+                                ) }}"
+                                class="rapid-accept-button"
+                            >
+
+                                ❤️ Accept
+
+                            </a>
+
+
+                            <a
+                                href="{{ url_for(
+                                    'respond_request',
+                                    request_id=emergency['id'],
+                                    donor_id=donor['id'],
+                                    response='Rejected'
+                                ) }}"
+                                class="rapid-reject-button"
+                            >
+
+                                ✕ Reject
+
+                            </a>
+
+
+                            <a
+                                href="https://www.google.com/maps/dir/?api=1&destination={{ emergency['location'] | urlencode }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="rapid-navigate-button"
+                            >
+
+                                🗺️ Navigate
+
+                            </a>
+
+
+                        </div>
+
+
+                    </article>
+
+
+                {% endfor %}
+
+
+            </div>
+
+
+
+        {% else %}
+
+
+            <!-- EMPTY STATE -->
+
+            <div class="rapid-no-emergency-card">
+
+
+                <div class="rapid-empty-icon">
+
+                    🩸
+
+                </div>
+
+
+                <h3>
+
+                    No Active Emergency Requests
+
+                </h3>
+
+
+                <p>
+
+                    There are currently no pending emergency
+                    blood requests matching your blood group.
+
+                </p>
+
+
+                <a
+                    href="{{ url_for(
+                        'donor_requests',
+                        donor_id=donor['id']
+                    ) }}"
+                    class="rapid-primary-button"
+                >
+
+                    Check Emergency Requests
+
+                </a>
+
+
+            </div>
+
+
+        {% endif %}
+
+
+    </section>
+
+
+
+    <!-- =================================================
+         PROFILE AND QUICK ACTIONS
+    ================================================== -->
+
+    <section class="rapid-donor-bottom-grid">
+
+
+        <!-- DONOR PROFILE -->
+
+        <article class="rapid-donor-profile-card">
+
+
+            <div class="rapid-card-heading">
+
+
+                <div>
+
+
+                    <p class="dashboard-small-title">
+
+                        DONOR INFORMATION
+
+                    </p>
+
+
+                    <h2>
+
+                        My Profile
+
+                    </h2>
+
+
+                </div>
+
+
+                <div class="profile-heading-icon">
+
+                    👤
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="rapid-profile-grid">
+
+
+                <div class="rapid-profile-item">
+
+
+                    <span>
+
+                        Full Name
+
+                    </span>
+
+
+                    <strong>
+
+                        {{ donor["name"] }}
+
+                    </strong>
+
+
+                </div>
+
+
+
+                <div class="rapid-profile-item">
+
+
+                    <span>
+
+                        Age
+
+                    </span>
+
+
+                    <strong>
+
+                        {% if donor["age"] is not none and donor["age"] != "" %}{% if donor["age"] is not none and donor["age"] != "" %}{{ donor["age"] }} years{% else %}Not provided{% endif %}{% else %}Not provided{% endif %}
+
+                    </strong>
+
+
+                </div>
+
+
+
+                <div class="rapid-profile-item">
+
+
+                    <span>
+
+                        Blood Group
+
+                    </span>
+
+
+                    <strong class="rapid-blood-badge">
+
+                        {{ donor["blood_group"] }}
+
+                    </strong>
+
+
+                </div>
+
+
+
+                <div class="rapid-profile-item">
+
+
+                    <span>
+
+                        Phone Number
+
+                    </span>
+
+
+                    <strong>
+
+                        {{ donor["phone"] }}
+
+                    </strong>
+
+
+                </div>
+
+
+
+                <div class="rapid-profile-item full-profile-item">
+
+
+                    <span>
+
+                        Email Address
+
+                    </span>
+
+
+                    <strong>
+
+                        {{ donor["email"] }}
+
+                    </strong>
+
+
+                </div>
+
+
+
+                <div class="rapid-profile-item full-profile-item">
+
+
+                    <span>
+
+                        Location
+
+                    </span>
+
+
+                    <strong>
+
+                        📍 {{ donor["location"] }}
+
+                    </strong>
+
+
+                </div>
+
+
+            </div>
+
+
+        </article>
+
+
+
+        <!-- QUICK ACTIONS -->
+
+        <article class="rapid-donor-quick-actions">
+
+
+            <p class="dashboard-small-title">
+
+                QUICK ACTIONS
+
+            </p>
+
+
+            <h2>
+
+                Manage Your Donations
+
+            </h2>
+
+
+            <p>
+
+                Quickly access your emergency requests,
+                responses and notifications.
+
+            </p>
+
+
+
+            <a
+                href="{{ url_for(
+                    'donor_requests',
+                    donor_id=donor['id']
+                ) }}"
+                class="rapid-quick-action"
+            >
+
+
+                <span class="quick-action-icon">
+
+                    🚨
+
+                </span>
+
+
+                <span>
+
+
+                    <strong>
+
+                        Emergency Requests
+
+                    </strong>
+
+
+                    <small>
+
+                        View matching blood requests
+
+                    </small>
+
+
+                </span>
+
+
+                <b>
+
+                    →
+
+                </b>
+
+
+            </a>
+
+
+
+            <a
+                href="{{ url_for(
+                    'donor_responses',
+                    donor_id=donor['id']
+                ) }}"
+                class="rapid-quick-action"
+            >
+
+
+                <span class="quick-action-icon">
+
+                    📋
+
+                </span>
+
+
+                <span>
+
+
+                    <strong>
+
+                        My Responses
+
+                    </strong>
+
+
+                    <small>
+
+                        Check accepted and rejected requests
+
+                    </small>
+
+
+                </span>
+
+
+                <b>
+
+                    →
+
+                </b>
+
+
+            </a>
+
+
+
+            <a
+                href="{{ url_for(
+                    'donor_notifications',
+                    donor_id=donor['id']
+                ) }}"
+                class="rapid-quick-action"
+            >
+
+
+                <span class="quick-action-icon">
+
+                    🔔
+
+                </span>
+
+
+                <span>
+
+
+                    <strong>
+
+                        Notifications
+
+                    </strong>
+
+
+                    <small>
+
+                        View your latest emergency alerts
+
+                    </small>
+
+
+                </span>
+
+
+                <b>
+
+                    →
+
+                </b>
+
+
+            </a>
+
+
+        </article>
+
+
+    </section>
+
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="rapid-dashboard-footer">
+
+
+    <p>
+
+        © 2026 BloodLink · Connecting Donors with Patients
+
+    </p>
+
+
+</footer>
+
+
+</body>
+
+</html>
+

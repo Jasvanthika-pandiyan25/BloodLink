@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Hospital Registration - BloodLink
+    </title>
+
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for(
+            'static',
+            filename='style.css'
+        ) }}"
+    >
+
+
+</head>
+
+
+
+<body class="rapid-auth-page">
+
+
+
+<!-- =====================================================
+     RAPIDO STYLE HOSPITAL REGISTRATION
+===================================================== -->
+
+<main class="rapid-auth-layout">
+
+
+
+    <!-- =================================================
+         LEFT INFORMATION SECTION
+    ================================================== -->
+
+    <section class="rapid-auth-information">
+
+
+        <!-- LOGO -->
+
+        <a
+            href="{{ url_for('home') }}"
+            class="rapid-auth-logo"
+        >
+
+            <span>
+
+                🩸
+
+            </span>
+
+
+            BloodLink
+
+        </a>
+
+
+
+        <!-- MAIN CONTENT -->
+
+        <div class="rapid-auth-information-content">
+
+
+            <p class="rapid-auth-small-title">
+
+                HOSPITAL NETWORK
+
+            </p>
+
+
+            <h1>
+
+                Connect Your Hospital
+
+                <span>
+
+                    With Blood Donors
+
+                </span>
+
+            </h1>
+
+
+            <p class="rapid-auth-description">
+
+                Join the BloodLink emergency network
+                and quickly connect with eligible blood
+                donors during critical situations.
+
+            </p>
+
+
+
+            <!-- FEATURES -->
+
+            <div class="rapid-auth-features">
+
+
+                <!-- FEATURE 1 -->
+
+                <div class="rapid-auth-feature">
+
+
+                    <div class="rapid-feature-icon">
+
+                        🚑
+
+                    </div>
+
+
+                    <div>
+
+
+                        <h3>
+
+                            Emergency Blood Support
+
+                        </h3>
+
+
+                        <p>
+
+                            Create emergency blood requests
+                            and find matching donors quickly.
+
+                        </p>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- FEATURE 2 -->
+
+                <div class="rapid-auth-feature">
+
+
+                    <div class="rapid-feature-icon">
+
+                        🛡️
+
+                    </div>
+
+
+                    <div>
+
+
+                        <h3>
+
+                            Verified Network
+
+                        </h3>
+
+
+                        <p>
+
+                            Connect through a secure and
+                            verified BloodLink network.
+
+                        </p>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- FEATURE 3 -->
+
+                <div class="rapid-auth-feature">
+
+
+                    <div class="rapid-feature-icon">
+
+                        ⚡
+
+                    </div>
+
+
+                    <div>
+
+
+                        <h3>
+
+                            Faster Emergency Response
+
+                        </h3>
+
+
+                        <p>
+
+                            Reach eligible donors and manage
+                            emergency requests efficiently.
+
+                        </p>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- BOTTOM MESSAGE -->
+
+        <div class="rapid-auth-information-footer">
+
+
+            <span>
+
+                ❤️
+
+            </span>
+
+
+            Connecting hospitals and donors
+            to help save lives.
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =================================================
+         RIGHT REGISTRATION SECTION
+    ================================================== -->
+
+    <section class="rapid-auth-form-section">
+
+
+        <div class="rapid-registration-card">
+
+
+
+            <!-- MOBILE LOGO -->
+
+            <a
+                href="{{ url_for('home') }}"
+                class="rapid-mobile-logo"
+            >
+
+                🩸 BloodLink
+
+            </a>
+
+
+
+            <!-- BACK BUTTON -->
+
+            <a
+                href="{{ url_for('home') }}"
+                class="rapid-back-link"
+            >
+
+                ← Back to Home
+
+            </a>
+
+
+
+            <!-- FORM HEADING -->
+
+            <div class="rapid-form-header">
+
+
+                <div class="rapid-form-main-icon">
+
+                    🏥
+
+                </div>
+
+
+                <div>
+
+
+                    <p class="rapid-form-small-title">
+
+                        HOSPITAL ACCOUNT
+
+                    </p>
+
+
+                    <h2>
+
+                        Register Your Hospital
+
+                    </h2>
+
+
+                    <p>
+
+                        Enter your hospital information
+                        to create a BloodLink account.
+
+                    </p>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- ERROR MESSAGE -->
+
+            {% if error %}
+
+
+                <div class="rapid-auth-error">
+
+
+                    ⚠️
+
+                    {{ error }}
+
+
+                </div>
+
+
+            {% endif %}
+
+
+
+            <!-- SUCCESS MESSAGE -->
+
+            {% if success %}
+
+
+                <div class="rapid-auth-success">
+
+
+                    ✅
+
+                    {{ success }}
+
+
+                </div>
+
+
+            {% endif %}
+
+
+
+            <!-- =================================================
+                 REGISTRATION FORM
+            ================================================== -->
+
+            <form
+                method="POST"
+                class="rapid-registration-form"
+            >
+
+
+
+                <!-- HOSPITAL NAME -->
+
+                <div class="rapid-auth-form-group">
+
+
+                    <label for="hospital_name">
+
+
+                        🏥
+
+                        Hospital Name
+
+
+                    </label>
+
+
+                    <input
+
+                        type="text"
+
+                        id="hospital_name"
+
+                        name="hospital_name"
+
+                        placeholder="Enter hospital name"
+
+                        required
+
+                    >
+
+
+                </div>
+
+
+
+                <!-- EMAIL -->
+
+                <div class="rapid-auth-form-group">
+
+
+                    <label for="email">
+
+
+                        ✉️
+
+                        Hospital Email
+
+
+                    </label>
+
+
+                    <input
+
+                        type="email"
+
+                        id="email"
+
+                        name="email"
+
+                        placeholder="Enter hospital email"
+
+                        required
+
+                    >
+
+
+                </div>
+
+
+
+                <!-- PHONE AND LOCATION -->
+
+                <div class="rapid-auth-two-column">
+
+
+
+                    <!-- PHONE -->
+
+                    <div class="rapid-auth-form-group">
+
+
+                        <label for="phone">
+
+
+                            📞
+
+                            Phone Number
+
+
+                        </label>
+
+
+                        <input
+
+                            type="tel"
+
+                            id="phone"
+
+                            name="phone"
+
+                            placeholder="10-digit number"
+
+                            pattern="[0-9]{10}"
+
+                            maxlength="10"
+
+                            required
+
+                        >
+
+
+                    </div>
+
+
+
+                    <!-- LOCATION -->
+
+                    <div class="rapid-auth-form-group">
+
+
+                        <label for="location">
+
+
+                            📍
+
+                            Location
+
+
+                        </label>
+
+
+                        <input
+
+                            type="text"
+
+                            id="location"
+
+                            name="location"
+
+                            placeholder="City or location"
+
+                            required
+
+                        >
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- PASSWORD -->
+
+                <div class="rapid-auth-form-group">
+
+
+                    <label for="password">
+
+
+                        🔐
+
+                        Create Password
+
+
+                    </label>
+
+
+                    <div class="rapid-password-box">
+
+
+                        <input
+
+                            type="password"
+
+                            id="password"
+
+                            name="password"
+
+                            placeholder="Create a strong password"
+
+                            required
+
+                        >
+
+
+                        <button
+
+                            type="button"
+
+                            id="password-toggle"
+
+                            class="rapid-password-toggle"
+
+                            aria-label="Show password"
+
+                        >
+
+                            👁️
+
+                        </button>
+
+
+                    </div>
+
+
+
+                    <!-- PASSWORD STRENGTH -->
+
+                    <small
+                        id="password-strength"
+                        class="rapid-password-help"
+                    >
+
+                        Use at least 8 characters
+                        for a strong password.
+
+                    </small>
+
+
+                </div>
+
+
+
+                <!-- REGISTER BUTTON -->
+
+                <button
+
+                    type="submit"
+
+                    class="rapid-auth-submit-button"
+
+                >
+
+
+                    <span>
+
+                        🏥
+
+                    </span>
+
+
+                    Register Hospital
+
+
+                    <strong>
+
+                        →
+
+                    </strong>
+
+
+                </button>
+
+
+
+            </form>
+
+
+
+            <!-- LOGIN LINK -->
+
+            <div class="rapid-auth-login-link">
+
+
+                <p>
+
+                    Already have a hospital account?
+
+                </p>
+
+
+                <a
+                    href="{{ url_for('hospital_login') }}"
+                >
+
+                    Login Here →
+
+                </a>
+
+
+            </div>
+
+
+
+            <!-- ADMIN APPROVAL MESSAGE -->
+
+            <div class="rapid-registration-note">
+
+
+                <span>
+
+                    🛡️
+
+                </span>
+
+
+                <p>
+
+                    Your hospital account may require
+                    administrator verification before
+                    you can access the hospital dashboard.
+
+                </p>
+
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+</main>
+
+
+
+<!-- =====================================================
+     PASSWORD JAVASCRIPT
+===================================================== -->
+
+<script>
+
+
+const passwordInput =
+
+    document.getElementById(
+        "password"
+    );
+
+
+const passwordToggle =
+
+    document.getElementById(
+        "password-toggle"
+    );
+
+
+const passwordStrength =
+
+    document.getElementById(
+        "password-strength"
+    );
+
+
+
+/* SHOW OR HIDE PASSWORD */
+
+
+passwordToggle.addEventListener(
+
+    "click",
+
+    function () {
+
+
+        if (
+
+            passwordInput.type ===
+            "password"
+
+        ) {
+
+
+            passwordInput.type =
+
+                "text";
+
+
+            passwordToggle.textContent =
+
+                "🙈";
+
+
+        }
+
+
+        else {
+
+
+            passwordInput.type =
+
+                "password";
+
+
+            passwordToggle.textContent =
+
+                "👁️";
+
+
+        }
+
+
+    }
+
+);
+
+
+
+/* PASSWORD STRENGTH */
+
+
+passwordInput.addEventListener(
+
+    "input",
+
+    function () {
+
+
+        const password =
+
+            passwordInput.value;
+
+
+
+        if (
+
+            password.length === 0
+
+        ) {
+
+
+            passwordStrength.textContent =
+
+                "Use at least 8 characters "
+                + "for a strong password.";
+
+
+            passwordStrength.className =
+
+                "rapid-password-help";
+
+
+        }
+
+
+        else if (
+
+            password.length < 6
+
+        ) {
+
+
+            passwordStrength.textContent =
+
+                "Weak password";
+
+
+            passwordStrength.className =
+
+                "rapid-password-help "
+                + "rapid-password-weak";
+
+
+        }
+
+
+        else if (
+
+            password.length >= 8
+
+            &&
+
+            /[A-Z]/.test(
+                password
+            )
+
+            &&
+
+            /[0-9]/.test(
+                password
+            )
+
+            &&
+
+            /[^A-Za-z0-9]/.test(
+                password
+            )
+
+        ) {
+
+
+            passwordStrength.textContent =
+
+                "Strong password ✓";
+
+
+            passwordStrength.className =
+
+                "rapid-password-help "
+                + "rapid-password-strong";
+
+
+        }
+
+
+        else {
+
+
+            passwordStrength.textContent =
+
+                "Medium password";
+
+
+            passwordStrength.className =
+
+                "rapid-password-help "
+                + "rapid-password-medium";
+
+
+        }
+
+
+    }
+
+);
+
+
+</script>
+
+
+</body>
+
+</html>

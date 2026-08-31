@@ -1,0 +1,828 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Emergency Blood Request - BloodLink
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body class="emergency-page-body">
+
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
+<header class="rapid-dashboard-header">
+
+
+    <a href="{{ url_for('home') }}"
+       class="dashboard-logo">
+
+        🩸 BloodLink
+
+    </a>
+
+
+    <nav class="dashboard-nav">
+
+
+        <a href="{{ url_for(
+            'hospital_dashboard',
+            hospital_id=hospital['id']
+        ) }}">
+
+            Dashboard
+
+        </a>
+
+
+        <a href="{{ url_for(
+            'my_requests',
+            hospital_id=hospital['id']
+        ) }}">
+
+            My Requests
+
+        </a>
+
+
+        <a href="{{ url_for('donors') }}">
+
+            Donors
+
+        </a>
+
+
+        <a href="{{ url_for('hospital_login') }}"
+           class="dashboard-logout">
+
+            Logout
+
+        </a>
+
+
+    </nav>
+
+
+</header>
+
+
+
+<!-- =====================================================
+     MAIN PAGE
+===================================================== -->
+
+<main class="emergency-request-main">
+
+
+    <!-- PAGE TITLE -->
+
+    <section class="emergency-page-title">
+
+
+        <a href="{{ url_for(
+            'hospital_dashboard',
+            hospital_id=hospital['id']
+        ) }}"
+           class="back-dashboard-link">
+
+            ← Back to Dashboard
+
+        </a>
+
+
+        <p class="dashboard-small-title">
+
+            EMERGENCY BLOOD SUPPORT
+
+        </p>
+
+
+        <h1>
+
+            Create an Emergency
+
+            <span>
+
+                Blood Request
+
+            </span>
+
+        </h1>
+
+
+        <p>
+
+            Enter the patient and blood requirement details.
+            BloodLink will help you find eligible matching donors.
+
+        </p>
+
+
+    </section>
+
+
+
+    <!-- =================================================
+         REQUEST FORM
+    ================================================== -->
+
+    <section class="emergency-form-layout">
+
+
+        <!-- FORM -->
+
+        <form method="POST"
+              class="rapid-request-form">
+
+
+            <!-- FORM HEADER -->
+
+            <div class="request-form-heading">
+
+
+                <div class="request-heading-icon">
+
+                    🩸
+
+                </div>
+
+
+                <div>
+
+
+                    <h2>
+
+                        Blood Requirement Details
+
+                    </h2>
+
+
+                    <p>
+
+                        Fill in the required information.
+
+                    </p>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- PATIENT NAME -->
+
+            <div class="rapid-form-group">
+
+
+                <label for="patient_name">
+
+                    👤 Patient Name
+
+                </label>
+
+
+                <input
+
+                    type="text"
+
+                    id="patient_name"
+
+                    name="patient_name"
+
+                    placeholder="Enter patient's full name"
+
+                    required
+
+                >
+
+
+            </div>
+
+
+
+            <!-- BLOOD GROUP -->
+
+            <div class="rapid-form-group">
+
+
+                <label>
+
+                    🩸 Required Blood Group
+
+                </label>
+
+
+                <div class="blood-group-grid">
+
+
+                    <label class="blood-option">
+
+                        <input
+                            type="radio"
+                            name="blood_group"
+                            value="A+"
+                            required
+                        >
+
+                        <span>
+
+                            A+
+
+                        </span>
+
+                    </label>
+
+
+
+                    <label class="blood-option">
+
+                        <input
+                            type="radio"
+                            name="blood_group"
+                            value="A-"
+                        >
+
+                        <span>
+
+                            A-
+
+                        </span>
+
+                    </label>
+
+
+
+                    <label class="blood-option">
+
+                        <input
+                            type="radio"
+                            name="blood_group"
+                            value="B+"
+                        >
+
+                        <span>
+
+                            B+
+
+                        </span>
+
+                    </label>
+
+
+
+                    <label class="blood-option">
+
+                        <input
+                            type="radio"
+                            name="blood_group"
+                            value="B-"
+                        >
+
+                        <span>
+
+                            B-
+
+                        </span>
+
+                    </label>
+
+
+
+                    <label class="blood-option">
+
+                        <input
+                            type="radio"
+                            name="blood_group"
+                            value="AB+"
+                        >
+
+                        <span>
+
+                            AB+
+
+                        </span>
+
+                    </label>
+
+
+
+                    <label class="blood-option">
+
+                        <input
+                            type="radio"
+                            name="blood_group"
+                            value="AB-"
+                        >
+
+                        <span>
+
+                            AB-
+
+                        </span>
+
+                    </label>
+
+
+
+                    <label class="blood-option">
+
+                        <input
+                            type="radio"
+                            name="blood_group"
+                            value="O+"
+                        >
+
+                        <span>
+
+                            O+
+
+                        </span>
+
+                    </label>
+
+
+
+                    <label class="blood-option">
+
+                        <input
+                            type="radio"
+                            name="blood_group"
+                            value="O-"
+                        >
+
+                        <span>
+
+                            O-
+
+                        </span>
+
+                    </label>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- UNITS -->
+
+            <div class="rapid-form-group">
+
+
+                <label for="units">
+
+                    🧪 Required Units
+
+                </label>
+
+
+                <input
+
+                    type="number"
+
+                    id="units"
+
+                    name="units_required"
+
+                    min="1"
+
+                    max="20"
+
+                    value="1"
+
+                    required
+
+                >
+
+
+            </div>
+
+
+
+            <!-- URGENCY -->
+
+            <div class="rapid-form-group">
+
+
+                <label>
+
+                    🚨 Request Priority
+
+                </label>
+
+
+                <div class="priority-options">
+
+
+                    <label class="priority-option">
+
+
+                        <input
+
+                            type="radio"
+
+                            name="urgency"
+
+                            value="Normal"
+
+                            checked
+
+                        >
+
+
+                        <span>
+
+                            <strong>
+
+                                Normal
+
+                            </strong>
+
+
+                            <small>
+
+                                Required within 24 hours
+
+                            </small>
+
+                        </span>
+
+
+                    </label>
+
+
+
+                    <label class="priority-option urgent-priority">
+
+
+                        <input
+
+                            type="radio"
+
+                            name="urgency"
+
+                            value="Urgent"
+
+                        >
+
+
+                        <span>
+
+                            <strong>
+
+                                Urgent
+
+                            </strong>
+
+
+                            <small>
+
+                                Required as soon as possible
+
+                            </small>
+
+                        </span>
+
+
+                    </label>
+
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- PATIENT LOCATION -->
+
+            <div class="rapid-form-group">
+
+
+                <label for="location">
+
+                    📍 Patient Location
+
+                </label>
+
+
+                <input
+
+                    type="text"
+
+                    id="location"
+
+                    name="location"
+
+                    placeholder="Enter hospital area or location"
+
+                    value="{{ hospital['location'] }}"
+
+                    required
+
+                >
+
+
+            </div>
+
+
+
+            <!-- ADDITIONAL DETAILS -->
+
+            <div class="rapid-form-group">
+
+
+                <label for="details">
+
+                    📝 Additional Details
+
+                    <span>
+
+                        Optional
+
+                    </span>
+
+                </label>
+
+
+                <textarea
+
+                    id="reason"
+
+                    name="reason"
+
+                    rows="4"
+
+                    placeholder="Enter patient condition or other important details"
+
+                ></textarea>
+
+
+            </div>
+
+
+
+            <!-- SUBMIT -->
+
+            <button
+
+                type="submit"
+
+                class="submit-emergency-request"
+
+            >
+
+                🚨 Create Request & Find Donors
+
+            </button>
+
+
+        </form>
+
+
+
+        <!-- =================================================
+             INFORMATION PANEL
+        ================================================== -->
+
+        <aside class="emergency-information-panel">
+
+
+            <div class="information-panel-icon">
+
+                🚑
+
+            </div>
+
+
+            <h2>
+
+                How BloodLink Works
+
+            </h2>
+
+
+            <p>
+
+                Your emergency request will follow
+                these simple steps.
+
+            </p>
+
+
+            <div class="request-process">
+
+
+                <div class="process-step">
+
+
+                    <div class="step-number">
+
+                        1
+
+                    </div>
+
+
+                    <div>
+
+
+                        <h3>
+
+                            Create Request
+
+                        </h3>
+
+
+                        <p>
+
+                            Enter the patient's blood
+                            requirement.
+
+                        </p>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <div class="process-step">
+
+
+                    <div class="step-number">
+
+                        2
+
+                    </div>
+
+
+                    <div>
+
+
+                        <h3>
+
+                            Find Donors
+
+                        </h3>
+
+
+                        <p>
+
+                            BloodLink finds eligible
+                            matching donors.
+
+                        </p>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <div class="process-step">
+
+
+                    <div class="step-number">
+
+                        3
+
+                    </div>
+
+
+                    <div>
+
+
+                        <h3>
+
+                            Contact Donors
+
+                        </h3>
+
+
+                        <p>
+
+                            Send the emergency request
+                            through WhatsApp.
+
+                        </p>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <div class="process-step">
+
+
+                    <div class="step-number">
+
+                        4
+
+                    </div>
+
+
+                    <div>
+
+
+                        <h3>
+
+                            Track Response
+
+                        </h3>
+
+
+                        <p>
+
+                            Monitor donor acceptance
+                            and request status.
+
+                        </p>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+            <div class="emergency-help-box">
+
+
+                <strong>
+
+                    ⚠ Emergency Notice
+
+                </strong>
+
+
+                <p>
+
+                    For life-threatening emergencies,
+                    contact local emergency medical
+                    services immediately.
+
+                </p>
+
+
+            </div>
+
+
+        </aside>
+
+
+    </section>
+
+
+</main>
+
+
+
+<!-- FOOTER -->
+
+<footer class="rapid-dashboard-footer">
+
+
+    <p>
+
+        © 2026 BloodLink · Connecting Lives Through Blood Donation
+
+    </p>
+
+
+</footer>
+
+
+</body>
+
+</html>
+
+

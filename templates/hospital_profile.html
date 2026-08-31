@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Hospital Profile - BloodLink
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+
+    <!-- HEADER -->
+
+    <header>
+
+
+        <div class="logo">
+
+            🩸 BloodLink
+
+        </div>
+
+
+        <nav>
+
+
+            <a href="{{ url_for('home') }}">
+
+                Home
+
+            </a>
+
+
+            <a href="{{ url_for(
+                'hospital_profile',
+                hospital_id=hospital['id']
+            ) }}">
+
+                Profile
+
+            </a>
+
+
+        </nav>
+
+
+    </header>
+
+
+    <!-- PROFILE SECTION -->
+
+    <section class="profile-page">
+
+
+        <h1>
+
+            🏥 Hospital Profile
+
+        </h1>
+
+
+        <div class="profile-card">
+
+
+            <h2>
+
+                {{ hospital["hospital_name"] }}
+
+            </h2>
+
+
+            <p>
+
+
+                <strong>
+
+                    Email:
+
+                </strong>
+
+
+                {{ hospital["email"] }}
+
+
+            </p>
+
+
+            <p>
+
+
+                <strong>
+
+                    Phone:
+
+                </strong>
+
+
+                {{ hospital["phone"] }}
+
+
+            </p>
+
+
+            <p>
+
+
+                <strong>
+
+                    Location:
+
+                </strong>
+
+
+                {{ hospital["location"] }}
+
+
+            </p>
+
+
+            <p>
+
+
+                <strong>
+
+                    Verification Status:
+
+                </strong>
+
+
+                {% if hospital["verified"] == 1 %}
+
+
+                    <span class="verified">
+
+                        ✅ Verified
+
+                    </span>
+
+
+                {% else %}
+
+
+                    <span class="not-verified">
+
+                        ⏳ Not Verified
+
+                    </span>
+
+
+                {% endif %}
+
+
+            </p>
+
+
+            <a href="{{ url_for('hospital_login') }}">
+
+                <button type="button">
+
+                    Logout
+
+                </button>
+
+            </a>
+
+
+        </div>
+
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+
+        <p>
+
+            © 2026 BloodLink |
+            Emergency Blood Donor Mobilization System
+
+        </p>
+
+
+    </footer>
+
+
+</body>
+
+</html>

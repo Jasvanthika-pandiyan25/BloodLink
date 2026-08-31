@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Admin Dashboard - BloodLink
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for(
+            'static',
+            filename='style.css'
+        ) }}"
+    >
+
+</head>
+
+
+<body class="admin-dashboard-page">
+
+
+<!-- =====================================================
+     RAPIDO STYLE HEADER
+===================================================== -->
+
+<header class="rapid-dashboard-header">
+
+
+    <a
+        href="{{ url_for('home') }}"
+        class="dashboard-logo"
+    >
+
+        🩸 BloodLink
+
+    </a>
+
+
+    <nav class="dashboard-nav">
+
+
+        <a
+            href="{{ url_for('admin_dashboard') }}"
+        >
+
+            Dashboard
+
+        </a>
+
+
+        <a href="#donors">
+
+            Donors
+
+        </a>
+
+
+        <a href="#hospitals">
+
+            Hospitals
+
+        </a>
+
+
+        <a href="#blood-banks">
+
+            Blood Banks
+
+        </a>
+
+
+        <a
+            href="{{ url_for('home') }}"
+            class="dashboard-logout"
+        >
+
+            Logout
+
+        </a>
+
+
+    </nav>
+
+
+</header>
+
+
+
+<!-- =====================================================
+     MAIN ADMIN DASHBOARD
+===================================================== -->
+
+<main class="admin-dashboard-main">
+
+
+    <!-- =================================================
+         WELCOME SECTION
+    ================================================== -->
+
+    <section class="admin-welcome-section">
+
+
+        <div>
+
+
+            <p class="dashboard-small-title">
+
+                BLOODLINK ADMIN CONTROL CENTER
+
+            </p>
+
+
+            <h1>
+
+                Manage the
+
+                <span>
+
+                    BloodLink Network
+
+                </span>
+
+            </h1>
+
+
+            <p>
+
+                Review registered donors and hospitals,
+                approve blood banks, and manage the
+                BloodLink emergency donation network.
+
+            </p>
+
+
+            <div class="admin-welcome-actions">
+
+
+                <a
+                    href="#blood-banks"
+                    class="admin-primary-button"
+                >
+
+                    🏦 Review Blood Banks
+
+                </a>
+
+
+                <a
+                    href="#donors"
+                    class="admin-secondary-button"
+                >
+
+                    👥 View Registered Donors
+
+                </a>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- ADMIN ICON -->
+
+        <div class="admin-welcome-icon">
+
+
+            <div class="admin-icon-circle">
+
+                🛡️
+
+            </div>
+
+
+            <span>
+
+                Administrator Access
+
+            </span>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =================================================
+         ADMIN STATISTICS
+    ================================================== -->
+
+    <section class="admin-statistics">
+
+
+        <!-- DONORS -->
+
+        <article class="admin-stat-card">
+
+
+            <div class="admin-stat-icon">
+
+                👥
+
+            </div>
+
+
+            <div>
+
+
+                <span>
+
+                    Registered Donors
+
+                </span>
+
+
+                <strong>
+
+                    {{ donors|length }}
+
+                </strong>
+
+
+                <small>
+
+                    Available BloodLink donors
+
+                </small>
+
+
+            </div>
+
+
+        </article>
+
+
+
+        <!-- HOSPITALS -->
+
+        <article class="admin-stat-card">
+
+
+            <div class="admin-stat-icon">
+
+                🏥
+
+            </div>
+
+
+            <div>
+
+
+                <span>
+
+                    Registered Hospitals
+
+                </span>
+
+
+                <strong>
+
+                    {{ hospitals|length }}
+
+                </strong>
+
+
+                <small>
+
+                    Connected hospital accounts
+
+                </small>
+
+
+            </div>
+
+
+        </article>
+
+
+
+        <!-- PENDING BLOOD BANKS -->
+
+        <article class="admin-stat-card admin-pending-stat">
+
+
+            <div class="admin-stat-icon">
+
+                🏦
+
+            </div>
+
+
+            <div>
+
+
+                <span>
+
+                    Pending Blood Banks
+
+                </span>
+
+
+                <strong>
+
+                    {{ pending_blood_banks|length }}
+
+                </strong>
+
+
+                <small>
+
+                    Waiting for verification
+
+                </small>
+
+
+            </div>
+
+
+        </article>
+
+
+    </section>
+
+
+
+    <!-- =================================================
+         REGISTERED DONORS
+    ================================================== -->
+
+    <section
+        id="donors"
+        class="admin-data-section"
+    >
+
+
+        <!-- SECTION HEADING -->
+
+        <div class="admin-data-heading">
+
+
+            <div>
+
+
+                <p class="dashboard-small-title">
+
+                    DONOR MANAGEMENT
+
+                </p>
+
+
+                <h2>
+
+                    Registered
+
+                    <span>
+
+                        Donors
+
+                    </span>
+
+                </h2>
+
+
+                <p>
+
+                    Review all registered blood donors
+                    and their verification status.
+
+                </p>
+
+
+            </div>
+
+
+            <span class="admin-total-badge">
+
+                {{ donors|length }}
+
+                Donors
+
+            </span>
+
+
+        </div>
+
+
+
+        {% if donors %}
+
+
+        <div class="admin-table-wrapper">
+
+
+            <table class="admin-rapido-table">
+
+
+                <thead>
+
+
+                    <tr>
+
+
+                        <th>
+
+                            Donor
+
+                        </th>
+
+
+                        <th>
+
+                            Age
+
+                        </th>
+
+
+                        <th>
+
+                            Blood Group
+
+                        </th>
+
+
+                        <th>
+
+                            Contact
+
+                        </th>
+
+
+                        <th>
+
+                            Location
+
+                        </th>
+
+
+                        <th>
+
+                            Status
+
+                        </th>
+
+
+                        <th>
+
+                            Action
+
+                        </th>
+
+
+                    </tr>
+
+
+                </thead>
+
+
+                <tbody>
+
+
+                    {% for donor in donors %}
+
+
+                    <tr>
+
+
+                        <!-- DONOR NAME -->
+
+                        <td>
+
+
+                            <div class="admin-person-cell">
+
+
+                                <div class="admin-avatar">
+
+                                    {{ donor["name"][0] }}
+
+                                </div>
+
+
+                                <div>
+
+
+                                    <strong>
+
+                                        {{ donor["name"] }}
+
+                                    </strong>
+
+
+                                    <small>
+
+                                        {{ donor["email"] }}
+
+                                    </small>
+
+
+                                </div>
+
+
+                            </div>
+
+
+                        </td>
+
+
+
+                        <!-- AGE -->
+
+                        <td>
+
+                            {{ donor["age"] }}
+
+                            years
+
+                        </td>
+
+
+
+                        <!-- BLOOD GROUP -->
+
+                        <td>
+
+
+                            <span class="admin-blood-badge">
+
+                                {{ donor["blood_group"] }}
+
+                            </span>
+
+
+                        </td>
+
+
+
+                        <!-- PHONE -->
+
+                        <td>
+
+
+                            <strong>
+
+                                📞
+
+                                {{ donor["phone"] }}
+
+                            </strong>
+
+
+                        </td>
+
+
+
+                        <!-- LOCATION -->
+
+                        <td>
+
+                            📍
+
+                            {{ donor["location"] }}
+
+                        </td>
+
+
+
+                        <!-- STATUS -->
+
+                        <td>
+
+
+                            {% if donor["verified"] == 1 %}
+
+
+                                <span class="admin-status-approved">
+
+                                    ✓ Verified
+
+                                </span>
+
+
+                            {% else %}
+
+
+                                <span class="admin-status-pending">
+
+                                    ⏳ Pending
+
+                                </span>
+
+
+                            {% endif %}
+
+
+                        </td>
+
+
+
+                        <!-- ACTION -->
+
+                        <td>
+
+
+                            {% if donor["verified"] == 1 %}
+
+
+                                <span class="admin-action-completed">
+
+                                    ✓ Approved
+
+                                </span>
+
+
+                            {% else %}
+
+
+                                <a
+                                    href="{{ url_for(
+                                        'verify_donor',
+                                        donor_id=donor['id']
+                                    ) }}"
+                                    class="admin-table-approve"
+                                >
+
+                                    ✓ Approve
+
+                                </a>
+
+
+                            {% endif %}
+
+
+                        </td>
+
+
+                    </tr>
+
+
+                    {% endfor %}
+
+
+                </tbody>
+
+
+            </table>
+
+
+        </div>
+
+
+        {% else %}
+
+
+        <div class="admin-empty-state">
+
+
+            <div>
+
+                👥
+
+            </div>
+
+
+            <h3>
+
+                No Donors Registered
+
+            </h3>
+
+
+            <p>
+
+                Registered donor accounts will
+                appear here.
+
+            </p>
+
+
+        </div>
+
+
+        {% endif %}
+
+
+    </section>
+
+
+
+    <!-- =================================================
+         REGISTERED HOSPITALS
+    ================================================== -->
+
+    <section
+        id="hospitals"
+        class="admin-data-section"
+    >
+
+
+        <div class="admin-data-heading">
+
+
+            <div>
+
+
+                <p class="dashboard-small-title">
+
+                    HOSPITAL MANAGEMENT
+
+                </p>
+
+
+                <h2>
+
+                    Registered
+
+                    <span>
+
+                        Hospitals
+
+                    </span>
+
+                </h2>
+
+
+                <p>
+
+                    Review hospital accounts and
+                    approve new hospital registrations.
+
+                </p>
+
+
+            </div>
+
+
+            <span class="admin-total-badge">
+
+                {{ hospitals|length }}
+
+                Hospitals
+
+            </span>
+
+
+        </div>
+
+
+
+        {% if hospitals %}
+
+
+        <div class="admin-table-wrapper">
+
+
+            <table class="admin-rapido-table">
+
+
+                <thead>
+
+
+                    <tr>
+
+
+                        <th>
+
+                            Hospital
+
+                        </th>
+
+
+                        <th>
+
+                            Email
+
+                        </th>
+
+
+                        <th>
+
+                            Phone
+
+                        </th>
+
+
+                        <th>
+
+                            Location
+
+                        </th>
+
+
+                        <th>
+
+                            Status
+
+                        </th>
+
+
+                        <th>
+
+                            Action
+
+                        </th>
+
+
+                    </tr>
+
+
+                </thead>
+
+
+                <tbody>
+
+
+                    {% for hospital in hospitals %}
+
+
+                    <tr>
+
+
+                        <!-- HOSPITAL -->
+
+                        <td>
+
+
+                            <div class="admin-person-cell">
+
+
+                                <div class="admin-avatar">
+
+                                    🏥
+
+                                </div>
+
+
+                                <div>
+
+
+                                    <strong>
+
+                                        {{ hospital["hospital_name"] }}
+
+                                    </strong>
+
+
+                                    <small>
+
+                                        Hospital Account
+
+                                    </small>
+
+
+                                </div>
+
+
+                            </div>
+
+
+                        </td>
+
+
+
+                        <!-- EMAIL -->
+
+                        <td>
+
+                            {{ hospital["email"] }}
+
+                        </td>
+
+
+
+                        <!-- PHONE -->
+
+                        <td>
+
+                            📞
+
+                            {{ hospital["phone"] }}
+
+                        </td>
+
+
+
+                        <!-- LOCATION -->
+
+                        <td>
+
+                            📍
+
+                            {{ hospital["location"] }}
+
+                        </td>
+
+
+
+                        <!-- STATUS -->
+
+                        <td>
+
+
+                            {% if hospital["verified"] == 1 %}
+
+
+                                <span class="admin-status-approved">
+
+                                    ✓ Verified
+
+                                </span>
+
+
+                            {% else %}
+
+
+                                <span class="admin-status-pending">
+
+                                    ⏳ Pending
+
+                                </span>
+
+
+                            {% endif %}
+
+
+                        </td>
+
+
+
+                        <!-- ACTION -->
+
+                        <td>
+
+
+                            {% if hospital["verified"] == 1 %}
+
+
+                                <span class="admin-action-completed">
+
+                                    ✓ Approved
+
+                                </span>
+
+
+                            {% else %}
+
+
+                                <a
+                                    href="{{ url_for(
+                                        'verify_hospital',
+                                        hospital_id=hospital['id']
+                                    ) }}"
+                                    class="admin-table-approve"
+                                >
+
+                                    ✓ Approve
+
+                                </a>
+
+
+                            {% endif %}
+
+
+                        </td>
+
+
+                    </tr>
+
+
+                    {% endfor %}
+
+
+                </tbody>
+
+
+            </table>
+
+
+        </div>
+
+
+        {% else %}
+
+
+        <div class="admin-empty-state">
+
+
+            <div>
+
+                🏥
+
+            </div>
+
+
+            <h3>
+
+                No Hospitals Registered
+
+            </h3>
+
+
+            <p>
+
+                Registered hospital accounts will
+                appear here.
+
+            </p>
+
+
+        </div>
+
+
+        {% endif %}
+
+
+    </section>
+
+
+
+    <!-- =================================================
+         PENDING BLOOD BANK APPROVALS
+    ================================================== -->
+
+    <section
+        id="blood-banks"
+        class="admin-data-section"
+    >
+
+
+        <div class="admin-data-heading">
+
+
+            <div>
+
+
+                <p class="dashboard-small-title">
+
+                    BLOOD BANK VERIFICATION
+
+                </p>
+
+
+                <h2>
+
+                    Pending Blood Bank
+
+                    <span>
+
+                        Approvals
+
+                    </span>
+
+                </h2>
+
+
+                <p>
+
+                    Review newly registered blood banks
+                    before giving them dashboard access.
+
+                </p>
+
+
+            </div>
+
+
+            <span class="admin-pending-badge">
+
+                {{ pending_blood_banks|length }}
+
+                Pending
+
+            </span>
+
+
+        </div>
+
+
+
+        {% if pending_blood_banks %}
+
+
+        <div class="admin-blood-bank-list">
+
+
+            {% for blood_bank in pending_blood_banks %}
+
+
+            <article class="admin-blood-bank-card">
+
+
+                <!-- BLOOD BANK DETAILS -->
+
+                <div class="admin-blood-bank-main">
+
+
+                    <div class="admin-blood-bank-icon">
+
+                        🏦
+
+                    </div>
+
+
+                    <div>
+
+
+                        <span>
+
+                            NEW REGISTRATION
+
+                        </span>
+
+
+                        <h3>
+
+                            {{ blood_bank["blood_bank_name"] }}
+
+                        </h3>
+
+
+                        <p>
+
+                            Waiting for administrator
+                            verification.
+
+                        </p>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- CONTACT INFORMATION -->
+
+                <div class="admin-blood-bank-details">
+
+
+                    <div>
+
+
+                        <span>
+
+                            ✉️ Email
+
+                        </span>
+
+
+                        <strong>
+
+                            {{ blood_bank["email"] }}
+
+                        </strong>
+
+
+                    </div>
+
+
+
+                    <div>
+
+
+                        <span>
+
+                            📞 Phone
+
+                        </span>
+
+
+                        <strong>
+
+                            {{ blood_bank["phone"] }}
+
+                        </strong>
+
+
+                    </div>
+
+
+
+                    <div>
+
+
+                        <span>
+
+                            📍 Location
+
+                        </span>
+
+
+                        <strong>
+
+                            {{ blood_bank["location"] }}
+
+                        </strong>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- ACTION BUTTONS -->
+
+                <div class="admin-blood-bank-actions">
+
+
+                    <a
+                        href="{{ url_for(
+                            'approve_blood_bank',
+                            blood_bank_id=blood_bank['id']
+                        ) }}"
+                        class="admin-blood-bank-approve"
+                    >
+
+                        ✓ Approve
+
+                    </a>
+
+
+                    <a
+                        href="{{ url_for(
+                            'reject_blood_bank',
+                            blood_bank_id=blood_bank['id']
+                        ) }}"
+                        class="admin-blood-bank-reject"
+                    >
+
+                        ✕ Reject
+
+                    </a>
+
+
+                </div>
+
+
+            </article>
+
+
+            {% endfor %}
+
+
+        </div>
+
+
+        {% else %}
+
+
+        <div class="admin-empty-state">
+
+
+            <div>
+
+                🏦
+
+            </div>
+
+
+            <h3>
+
+                No Pending Blood Bank Requests
+
+            </h3>
+
+
+            <p>
+
+                All blood bank registrations have
+                already been reviewed.
+
+            </p>
+
+
+        </div>
+
+
+        {% endif %}
+
+
+    </section>
+
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="rapid-dashboard-footer">
+
+
+    <p>
+
+        © 2026 BloodLink · Admin Network Management
+
+    </p>
+
+
+</footer>
+
+
+</body>
+
+</html>

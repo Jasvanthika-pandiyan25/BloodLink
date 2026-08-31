@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Hospital Login - BloodLink
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for(
+            'static',
+            filename='style.css'
+        ) }}"
+    >
+
+</head>
+
+
+<body class="rapid-hospital-login-body">
+
+
+<!-- =====================================================
+     RAPIDO STYLE HEADER
+===================================================== -->
+
+<header class="rapid-login-header">
+
+
+    <a
+        href="{{ url_for('home') }}"
+        class="rapid-login-logo"
+    >
+
+        <span class="rapid-login-logo-icon">
+
+            🩸
+
+        </span>
+
+
+        <span>
+
+            BloodLink
+
+        </span>
+
+    </a>
+
+
+    <nav class="rapid-login-nav">
+
+
+        <a
+            href="{{ url_for('home') }}"
+        >
+
+            Home
+
+        </a>
+
+
+        <a
+            href="{{ url_for('hospital_register') }}"
+            class="rapid-login-register-link"
+        >
+
+            Register Hospital
+
+        </a>
+
+
+    </nav>
+
+
+</header>
+
+
+
+<!-- =====================================================
+     MAIN LOGIN PAGE
+===================================================== -->
+
+<main class="rapid-hospital-login-main">
+
+
+    <!-- =================================================
+         LEFT INFORMATION SECTION
+    ================================================== -->
+
+    <section class="rapid-hospital-login-info">
+
+
+        <p class="rapid-login-page-label">
+
+            HOSPITAL PORTAL
+
+        </p>
+
+
+        <h1>
+
+            Emergency Blood
+
+            <span>
+
+                Support Starts Here
+
+            </span>
+
+        </h1>
+
+
+        <p class="rapid-login-description">
+
+            Log in to the BloodLink hospital portal
+            and create emergency blood requests,
+            find matching donors, and track donor
+            responses.
+
+        </p>
+
+
+
+        <!-- FEATURES -->
+
+        <div class="rapid-hospital-login-features">
+
+
+            <div class="rapid-login-feature-item">
+
+
+                <div class="rapid-login-feature-icon">
+
+                    🚨
+
+                </div>
+
+
+                <div>
+
+
+                    <h3>
+
+                        Create Emergency Requests
+
+                    </h3>
+
+
+                    <p>
+
+                        Submit urgent blood requirements
+                        for patients quickly.
+
+                    </p>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="rapid-login-feature-item">
+
+
+                <div class="rapid-login-feature-icon">
+
+                    🩸
+
+                </div>
+
+
+                <div>
+
+
+                    <h3>
+
+                        Find Matching Donors
+
+                    </h3>
+
+
+                    <p>
+
+                        Connect with eligible donors
+                        based on blood group and location.
+
+                    </p>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="rapid-login-feature-item">
+
+
+                <div class="rapid-login-feature-icon">
+
+                    📋
+
+                </div>
+
+
+                <div>
+
+
+                    <h3>
+
+                        Track Donor Responses
+
+                    </h3>
+
+
+                    <p>
+
+                        Monitor accepted and pending
+                        emergency blood requests.
+
+                    </p>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- SUPPORT CARD -->
+
+        <div class="rapid-hospital-support-card">
+
+
+            <div class="rapid-hospital-support-icon">
+
+                🏥
+
+            </div>
+
+
+            <div>
+
+
+                <strong>
+
+                    Connected Hospital Network
+
+                </strong>
+
+
+                <p>
+
+                    BloodLink helps hospitals connect
+                    with donors during emergencies.
+
+                </p>
+
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =================================================
+         LOGIN FORM
+    ================================================== -->
+
+    <section class="rapid-hospital-login-form-section">
+
+
+        <div class="rapid-hospital-login-card">
+
+
+            <!-- LOGIN HEADER -->
+
+            <div class="rapid-hospital-form-header">
+
+
+                <div class="rapid-hospital-form-icon">
+
+                    🏥
+
+                </div>
+
+
+                <div>
+
+
+                    <p class="rapid-hospital-form-label">
+
+                        HOSPITAL LOGIN
+
+                    </p>
+
+
+                    <h2>
+
+                        Welcome Back
+
+                    </h2>
+
+
+                    <p>
+
+                        Enter your hospital account
+                        details to continue.
+
+                    </p>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- ERROR MESSAGE -->
+
+            {% if error %}
+
+
+                <div class="rapid-hospital-login-error">
+
+
+                    ⚠️ {{ error }}
+
+
+                </div>
+
+
+            {% endif %}
+
+
+
+            <!-- LOGIN FORM -->
+
+            <form
+                method="POST"
+                class="rapid-hospital-login-form"
+            >
+
+
+                <!-- EMAIL -->
+
+                <div class="rapid-hospital-form-group">
+
+
+                    <label for="email">
+
+                        ✉️ Hospital Email
+
+                    </label>
+
+
+                    <input
+
+                        type="email"
+
+                        id="email"
+
+                        name="email"
+
+                        placeholder="Enter hospital email"
+
+                        required
+
+                    >
+
+
+                </div>
+
+
+
+                <!-- PASSWORD -->
+
+                <div class="rapid-hospital-form-group">
+
+
+                    <label for="password">
+
+                        🔐 Password
+
+                    </label>
+
+
+                    <input
+
+                        type="password"
+
+                        id="password"
+
+                        name="password"
+
+                        placeholder="Enter your password"
+
+                        required
+
+                    >
+
+
+                </div>
+
+
+
+                <!-- LOGIN BUTTON -->
+
+                <button
+
+                    type="submit"
+
+                    class="rapid-hospital-login-button"
+
+                >
+
+                    🏥 Login to Hospital Portal
+
+                    <span>
+
+                        →
+
+                    </span>
+
+                </button>
+
+
+            </form>
+
+
+
+            <!-- REGISTER LINK -->
+
+            <div class="rapid-hospital-login-footer">
+
+
+                <p>
+
+                    New hospital on BloodLink?
+
+                </p>
+
+
+                <a
+                    href="{{ url_for(
+                        'hospital_register'
+                    ) }}"
+                >
+
+                    Register Here →
+
+                </a>
+
+
+            </div>
+
+
+
+            <!-- BACK -->
+
+            <a
+
+                href="{{ url_for('home') }}"
+
+                class="rapid-hospital-back-home"
+
+            >
+
+                ← Back to Home
+
+            </a>
+
+
+        </div>
+
+
+    </section>
+
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="rapid-hospital-login-footer-bar">
+
+
+    <p>
+
+        © 2026 BloodLink · Emergency Blood
+        Donor Mobilization System ❤️
+
+    </p>
+
+
+</footer>
+
+
+</body>
+
+</html>

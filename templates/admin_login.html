@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Admin Login - BloodLink
+    </title>
+
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for(
+            'static',
+            filename='style.css'
+        ) }}"
+    >
+
+</head>
+
+
+<body class="rapid-auth-page">
+
+
+<!-- =====================================================
+     ADMIN LOGIN PAGE
+===================================================== -->
+
+<main class="rapid-auth-layout">
+
+
+    <!-- =================================================
+         LEFT INFORMATION SECTION
+    ================================================== -->
+
+    <section class="rapid-auth-info">
+
+
+        <!-- LOGO -->
+
+        <a
+            href="{{ url_for('home') }}"
+            class="rapid-auth-logo"
+        >
+
+            🩸 BloodLink
+
+        </a>
+
+
+        <!-- MAIN CONTENT -->
+
+        <div class="rapid-auth-info-content">
+
+
+            <p class="rapid-auth-small-title">
+
+                SECURE ADMINISTRATION
+
+            </p>
+
+
+            <h1>
+
+                Manage the
+
+                <span>
+
+                    BloodLink Network
+
+                </span>
+
+            </h1>
+
+
+            <p class="rapid-auth-description">
+
+                Access the administrator portal to
+                verify registrations, manage users,
+                and monitor BloodLink activities.
+
+            </p>
+
+
+            <!-- FEATURES -->
+
+            <div class="rapid-auth-features">
+
+
+                <!-- FEATURE 1 -->
+
+                <div class="rapid-auth-feature">
+
+
+                    <div class="rapid-auth-feature-icon">
+
+                        🛡️
+
+                    </div>
+
+
+                    <div>
+
+
+                        <h3>
+
+                            Secure Administration
+
+                        </h3>
+
+
+                        <p>
+
+                            Manage BloodLink accounts
+                            through a protected portal.
+
+                        </p>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- FEATURE 2 -->
+
+                <div class="rapid-auth-feature">
+
+
+                    <div class="rapid-auth-feature-icon">
+
+                        👥
+
+                    </div>
+
+
+                    <div>
+
+
+                        <h3>
+
+                            Verify Registrations
+
+                        </h3>
+
+
+                        <p>
+
+                            Review and approve hospitals
+                            and blood banks.
+
+                        </p>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- FEATURE 3 -->
+
+                <div class="rapid-auth-feature">
+
+
+                    <div class="rapid-auth-feature-icon">
+
+                        📊
+
+                    </div>
+
+
+                    <div>
+
+
+                        <h3>
+
+                            Monitor Network
+
+                        </h3>
+
+
+                        <p>
+
+                            View BloodLink users,
+                            requests, and activities.
+
+                        </p>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+        <!-- BOTTOM TEXT -->
+
+        <p class="rapid-auth-info-footer">
+
+            Building a trusted blood support
+            network ❤️
+
+        </p>
+
+
+    </section>
+
+
+
+    <!-- =================================================
+         ADMIN LOGIN FORM
+    ================================================== -->
+
+    <section class="rapid-auth-form-section">
+
+
+        <div class="rapid-auth-form-wrapper">
+
+
+            <!-- BACK BUTTON -->
+
+            <a
+                href="{{ url_for('home') }}"
+                class="rapid-auth-back"
+            >
+
+                ← Back to Home
+
+            </a>
+
+
+            <!-- FORM HEADING -->
+
+            <div class="rapid-auth-form-heading">
+
+
+                <div class="rapid-auth-form-icon">
+
+                    🛡️
+
+                </div>
+
+
+                <div>
+
+
+                    <p class="rapid-auth-small-title">
+
+                        ADMIN PORTAL
+
+                    </p>
+
+
+                    <h2>
+
+                        Admin Login
+
+                    </h2>
+
+
+                    <p>
+
+                        Login to manage the
+                        BloodLink system.
+
+                    </p>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                 ERROR MESSAGE
+            ================================================== -->
+
+            {% if error %}
+
+
+                <div class="rapid-login-error">
+
+
+                    ⚠️ {{ error }}
+
+
+                </div>
+
+
+            {% endif %}
+
+
+
+            <!-- =================================================
+                 LOGIN FORM
+            ================================================== -->
+
+            <form
+                method="POST"
+                class="rapid-auth-form"
+            >
+
+
+                <!-- USERNAME -->
+
+                <div class="rapid-auth-form-group">
+
+
+                    <label for="username">
+
+                        👤 Admin Username
+
+                    </label>
+
+
+                    <input
+
+                        type="text"
+
+                        id="username"
+
+                        name="username"
+
+                        placeholder="Enter admin username"
+
+                        required
+
+                        autocomplete="username"
+
+                    >
+
+
+                </div>
+
+
+
+                <!-- PASSWORD -->
+
+                <div class="rapid-auth-form-group">
+
+
+                    <label for="password">
+
+                        🔐 Password
+
+                    </label>
+
+
+                    <div class="rapid-password-wrapper">
+
+
+                        <input
+
+                            type="password"
+
+                            id="password"
+
+                            name="password"
+
+                            placeholder="Enter admin password"
+
+                            required
+
+                            autocomplete="current-password"
+
+                        >
+
+
+                        <button
+
+                            type="button"
+
+                            class="rapid-password-toggle"
+
+                            onclick="togglePassword()"
+
+                            aria-label="Show or hide password"
+
+                        >
+
+                            👁️
+
+                        </button>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- SECURITY NOTICE -->
+
+                <div class="rapid-registration-notice">
+
+
+                    <span>
+
+                        🛡️
+
+                    </span>
+
+
+                    <p>
+
+                        This portal is restricted to
+                        authorized BloodLink administrators.
+
+                    </p>
+
+
+                </div>
+
+
+
+                <!-- LOGIN BUTTON -->
+
+                <button
+
+                    type="submit"
+
+                    class="rapid-auth-submit"
+
+                >
+
+                    🛡️ Login as Admin
+
+                    <span>
+
+                        →
+
+                    </span>
+
+                </button>
+
+
+            </form>
+
+
+        </div>
+
+
+    </section>
+
+
+</main>
+
+
+
+<!-- =====================================================
+     PASSWORD JAVASCRIPT
+===================================================== -->
+
+<script>
+
+
+function togglePassword() {
+
+
+    const password =
+
+        document.getElementById(
+            "password"
+        );
+
+
+    const button =
+
+        document.querySelector(
+            ".rapid-password-toggle"
+        );
+
+
+    if (
+        password.type === "password"
+    ) {
+
+
+        password.type = "text";
+
+
+        button.textContent = "🙈";
+
+
+    }
+
+
+    else {
+
+
+        password.type = "password";
+
+
+        button.textContent = "👁️";
+
+
+    }
+
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>

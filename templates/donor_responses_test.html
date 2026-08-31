@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>My Responses - BloodLink</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+
+<body class="donor-responses-page">
+
+
+<header class="rapid-dashboard-header">
+
+    <a
+        href="{{ url_for('home') }}"
+        class="dashboard-logo"
+    >
+        ?? BloodLink
+    </a>
+
+
+    <nav class="dashboard-nav">
+
+        <a
+            href="{{ url_for(
+                'donor_dashboard',
+                donor_id=donor_id
+            ) }}"
+        >
+            Dashboard
+        </a>
+
+
+        <a
+            href="{{ url_for(
+                'donor_requests',
+                donor_id=donor_id
+            ) }}"
+        >
+            Emergency Requests
+        </a>
+
+
+        <a
+            href="{{ url_for(
+                'donor_notifications',
+                donor_id=donor_id
+            ) }}"
+        >
+            ?? Notifications
+        </a>
+
+
+        <a
+            href="{{ url_for('home') }}"
+            class="dashboard-logout"
+        >
+            Logout
+        </a>
+
+    </nav>
+
+</header>
+
+
+
+<main class="donor-responses-main">
+
+
+    <div class="back-dashboard-container">
+
+        <a
+            href="{{ url_for(
+                'donor_dashboard',
+                donor_id=donor_id
+            ) }}"
+            class="back-dashboard-link"
+        >
+            ? Back to Dashboard
+        </a>
+
+    </div>
+
+
+
+    <section class="donor-responses-header">
+
+        <h1>
+            DONOR ACTIVITY HISTORY
+        </h1>
+
+        <p>
+            View the emergency blood requests you have
+            responded to and track your contribution
+            to saving lives.
+        </p>
+
+    </section>
+
+
+
+    {% if responses %}
+
+
+        <section class="donor-responses-list">
+
+
+            {% for response in responses %}
+
+
+                <article class="donor-response-card">
+
+
+                    <!-- ==============================
+                         RESPONSE HEADER
+                    =============================== -->
+
+                    <div class="donor-response-card-header">
+
+                        <div>
+
+                            <span class="response-request-label">
+                                REQUEST #{{ response["request_id"] }}
+                            </span>
+
+                            <h2>
+                                ?? {{ response["patient_name"] }}
+                            </h2>
+
+                        </div>
+
+
+                        <span
+                            class="
+                            donor-response-status
+
+                            {% if response['response'] == 'Accepted' %}
+                                response-accepted
+                            {% elif response['response'] == 'Rejected' %}
+                                response-rejected
+                            {% endif %}
+                            "
+                        >
+
+                            {% if response["response"] == "Accepted" %}
+
+                                ?? Accepted
+
+                            {% elif response["response"] == "Rejected" %}
+
+                                ? Rejected
+
+                            {% else %}
+
+                                {{ response["response"] }}
+
+                            {% endif %}
+
+                        </span>
+
+                    </div>
+
+
+
+                    <!-- ==============================
+                         REQUEST DETAILS
+                    =============================== -->
+
+                    <div class="donor-response-details-grid">
+
+
+                        <div class="donor-response-detail">
+
+                            <span>
+                                ?? Blood Group
+                            </span>
+
+                            <strong class="response-blood-group">
+
+                                TEST-B+ {{ response["blood_group"] }}
+
+                            </strong>
+
+                        </div>
+
+
+
+                        <div class="donor-response-detail">
+
+                            <span>
+                                ?? Units Required
+                            </span>
+
+                            <strong>
+
+                                {{ response["units_required"] }}
+
+                                Unit{% if response["units_required"] != 1 %}s{% endif %}
+
+                            </strong>
+
+                        </div>
+
+
+
+                        <div class="donor-response-detail">
+
+                            <span>
+                                ?? Priority
+                            </span>
+
+                            <strong>
+
+                                {{ response["urgency"] }}
+
+                            </strong>
+
+                        </div>
+
+
+
+                        <div class="donor-response-detail">
+
+                            <span>
+                                ?? Location
+                            </span>
+
+                            <strong>
+
+                                {{ response["location"] }}
+
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- ==============================
+                         RESPONSE INFORMATION
+                    =============================== -->
+
+                    <div class="donor-response-info">
+
+
+                        <div>
+
+                            <span>
+                                Your Response
+                            </span>
+
+
+                            <strong>
+
+                                {% if response["response"] == "Accepted" %}
+
+                                    ?? You agreed to donate
+
+                                {% elif response["response"] == "Rejected" %}
+
+                                    ? You declined this request
+
+                                {% else %}
+
+                                    Your response has been recorded.
+
+                                {% endif %}
+
+                            </strong>
+
+                        </div>
+
+
+
+                        <div>
+
+                            <span>
+                                Response Time
+                            </span>
+
+                            <strong>
+
+                                ?? {{ response["response_time"] }}
+
+                            </strong>
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- ==============================
+                         ACTIVE DONATION / TRACKING
+                    =============================== -->
+
+                    {% if response["response"] == "Accepted" %}
+
+                        {% if response["donation_id"] %}
+
+                            <div class="active-donation-section">
+
+                                <h3>
+                                    ?? Active Donation
+                                </h3>
+
+                                <p>
+                                    <strong>
+                                        {{ response["donation_status"] }}
+                                    </strong>
+                                </p>
+
+
+                                {% if response["completed"] == 1 %}
+
+                                    <p>
+                                        ? This donation has been completed.
+                                    </p>
+
+
+                                {% elif response["tracking"] == 1 %}
+
+                                    <p>
+                                        ?? Live donation tracking is active.
+                                    </p>
+
+                                    <a
+                                        href="{{ url_for(
+                                            'donor_tracking',
+                                            donor_id=donor_id,
+                                            donation_id=response['donation_id']
+                                        ) }}"
+                                        class="view-more-requests-button"
+                                    >
+                                        ?? Continue Live Tracking ?
+                                    </a>
+
+
+                                {% else %}
+
+                                    <p>
+                                        Your donation has been confirmed.
+                                        Start your journey to share your live location.
+                                    </p>
+
+                                    <a
+                                        href="{{ url_for(
+                                            'start_donation',
+                                            donation_id=response['donation_id'],
+                                            donor_id=donor_id
+                                        ) }}"
+                                        class="view-more-requests-button"
+                                    >
+                                        ?? Start Journey & Share Live Location ?
+                                    </a>
+
+                                {% endif %}
+
+                            </div>
+
+
+                        {% else %}
+
+                            <div class="active-donation-section">
+
+                                <h3>
+                                    ?? Donation Accepted
+                                </h3>
+
+                                <p>
+                                    Your response has been recorded successfully.
+                                </p>
+
+                            </div>
+
+                        {% endif %}
+
+                    {% endif %}
+                    <!-- ==============================
+                         ACTION
+                    =============================== -->
+
+                    <div class="donor-response-actions">
+
+
+                        <a
+                            href="{{ url_for(
+                                'donor_requests',
+                                donor_id=donor_id
+                            ) }}"
+                            class="view-more-requests-button"
+                        >
+                            View Emergency Requests ?
+                        </a>
+
+
+                    </div>
+
+
+                </article>
+
+
+            {% endfor %}
+
+
+        </section>
+
+
+    {% else %}
+
+
+        <!-- ==============================
+             EMPTY STATE
+        =============================== -->
+
+        <section class="no-donor-responses-card">
+
+
+            <div class="no-response-icon">
+                ??
+            </div>
+
+
+            <h2>
+                No Responses Yet
+            </h2>
+
+
+            <p>
+                You have not responded to any emergency
+                blood requests yet. When a matching
+                request is available, you can accept or
+                decline it from your donor dashboard.
+            </p>
+
+
+            <a
+                href="{{ url_for(
+                    'donor_requests',
+                    donor_id=donor_id
+                ) }}"
+                class="view-emergency-requests-button"
+            >
+                ?? View Emergency Requests
+            </a>
+
+
+        </section>
+
+
+    {% endif %}
+
+
+</main>
+
+
+
+<footer class="rapid-dashboard-footer">
+
+    <p>
+        © 2026 BloodLink · Connecting Donors and
+        Patients When Every Second Matters
+    </p>
+
+</footer>
+
+
+</body>
+
+</html>
+
+

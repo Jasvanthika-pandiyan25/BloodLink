@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Emergency Blood Request - BloodLink
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for(
+            'static',
+            filename='style.css'
+        ) }}"
+    >
+
+</head>
+
+
+<body class="donor-response-page">
+
+
+<main class="donor-response-main">
+
+
+    <section class="donor-response-card">
+
+
+        <div class="donor-response-icon">
+
+            🩸
+
+        </div>
+
+
+        <p class="response-small-title">
+
+            EMERGENCY BLOOD REQUEST
+
+        </p>
+
+
+        <h1>
+
+            Blood Donation
+
+            <span>
+
+                Needed
+
+            </span>
+
+        </h1>
+
+
+        <p class="response-introduction">
+
+            A hospital has requested blood.
+            Please review the details and respond
+            based on your availability.
+
+        </p>
+
+
+
+        <!-- REQUEST DETAILS -->
+
+        <div class="donor-request-details">
+
+
+            <div class="response-detail">
+
+
+                <span>
+
+                    🩸 Blood Group
+
+                </span>
+
+
+                <strong class="response-blood-group">
+
+                    {{ blood_request["blood_group"] }}
+
+                </strong>
+
+
+            </div>
+
+
+
+            <div class="response-detail">
+
+
+                <span>
+
+                    🧪 Required Units
+
+                </span>
+
+
+                <strong>
+
+                    {{ blood_request["units_required"] }}
+
+                    Unit{% if blood_request["units_required"] != 1 %}s{% endif %}
+
+                </strong>
+
+
+            </div>
+
+
+
+            <div class="response-detail">
+
+
+                <span>
+
+                    🚨 Priority
+
+                </span>
+
+
+                <strong>
+
+                    {{ blood_request["urgency"] }}
+
+                </strong>
+
+
+            </div>
+
+
+
+            <div class="response-detail">
+
+
+                <span>
+
+                    📍 Location
+
+                </span>
+
+
+                <strong>
+
+                    {{ blood_request["location"] }}
+
+                </strong>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        {% if blood_request["reason"] %}
+
+
+            <div class="response-additional-details">
+
+
+                <strong>
+
+                    📝 Additional Details
+
+                </strong>
+
+
+                <p>
+
+                    {{ blood_request["reason"] }}
+
+                </p>
+
+
+            </div>
+
+
+        {% endif %}
+
+
+
+        <!-- RESPONSE BUTTONS -->
+
+        {% if eligibility == "Eligible" %}
+
+        <form method="POST">
+
+            <button
+                type="submit"
+                name="response"
+                value="Accepted"
+                class="accept-donation-button"
+            >
+                &#10084; Accept and Donate
+            </button>
+
+            <button
+                type="submit"
+                name="response"
+                value="Declined"
+                class="decline-donation-button"
+            >
+                &#10060; Unable to Donate
+            </button>
+
+        </form>
+
+        {% else %}
+
+        <div class="donation-not-eligible">
+
+            <strong>⚠️ You cannot donate yet.</strong>
+
+            <p>{{ eligibility }}</p>
+
+        </div>
+
+        <form method="POST">
+
+            <button
+                type="submit"
+                name="response"
+                value="Declined"
+                class="decline-donation-button"
+            >
+                &#10060; Unable to Donate
+            </button>
+
+        </form>
+
+        {% endif %}
+
+
+    </section>
+
+
+</main>
+
+
+</body>
+
+</html>

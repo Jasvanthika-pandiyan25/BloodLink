@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Donor Registration - BloodLink
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for(
+            'static',
+            filename='style.css'
+        ) }}"
+    >
+
+</head>
+
+
+<body class="rapid-registration-body">
+
+
+<!-- =====================================================
+     RAPIDO STYLE HEADER
+===================================================== -->
+
+<header class="rapid-registration-header">
+
+
+    <a
+        href="{{ url_for('home') }}"
+        class="rapid-registration-logo"
+    >
+
+        <span class="rapid-logo-icon">
+
+            🩸
+
+        </span>
+
+
+        <span>
+
+            BloodLink
+
+        </span>
+
+    </a>
+
+
+    <nav class="rapid-registration-nav">
+
+
+        <a
+            href="{{ url_for('home') }}"
+        >
+
+            Home
+
+        </a>
+
+
+        <a
+            href="{{ url_for('donor_login') }}"
+            class="rapid-login-nav-button"
+        >
+
+            Login
+
+        </a>
+
+
+    </nav>
+
+
+</header>
+
+
+
+<!-- =====================================================
+     MAIN REGISTRATION PAGE
+===================================================== -->
+
+<main class="rapid-registration-main">
+
+
+    <!-- =================================================
+         LEFT INFORMATION SECTION
+    ================================================== -->
+
+    <section class="rapid-registration-info">
+
+
+        <p class="rapid-page-label">
+
+            BECOME A BLOOD DONOR
+
+        </p>
+
+
+        <h1>
+
+            Your Blood Can
+
+            <span>
+
+                Save a Life
+
+            </span>
+
+        </h1>
+
+
+        <p class="rapid-registration-description">
+
+            Join the BloodLink donor community and help
+            hospitals find eligible blood donors during
+            emergency situations.
+
+        </p>
+
+
+
+        <!-- BENEFITS -->
+
+        <div class="rapid-donor-benefits">
+
+
+            <div class="rapid-benefit-item">
+
+
+                <div class="rapid-benefit-icon">
+
+                    ❤️
+
+                </div>
+
+
+                <div>
+
+
+                    <h3>
+
+                        Help Save Lives
+
+                    </h3>
+
+
+                    <p>
+
+                        Your donation can support patients
+                        during critical emergencies.
+
+                    </p>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="rapid-benefit-item">
+
+
+                <div class="rapid-benefit-icon">
+
+                    🔔
+
+                </div>
+
+
+                <div>
+
+
+                    <h3>
+
+                        Receive Emergency Alerts
+
+                    </h3>
+
+
+                    <p>
+
+                        Get notified when a nearby blood
+                        request matches your blood group.
+
+                    </p>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="rapid-benefit-item">
+
+
+                <div class="rapid-benefit-icon">
+
+                    📍
+
+                </div>
+
+
+                <div>
+
+
+                    <h3>
+
+                        Support Nearby Hospitals
+
+                    </h3>
+
+
+                    <p>
+
+                        Help hospitals and patients in
+                        your registered location.
+
+                    </p>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- DONOR MESSAGE -->
+
+        <div class="rapid-donor-message">
+
+
+            <div class="rapid-message-icon">
+
+                🩸
+
+            </div>
+
+
+            <div>
+
+
+                <strong>
+
+                    One Donation Can Make a Difference
+
+                </strong>
+
+
+                <p>
+
+                    Register today and become part of
+                    the BloodLink life-saving network.
+
+                </p>
+
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =================================================
+         REGISTRATION FORM
+    ================================================== -->
+
+    <section class="rapid-registration-form-section">
+
+
+        <div class="rapid-registration-card">
+
+
+            <!-- FORM HEADER -->
+
+            <div class="rapid-form-header">
+
+
+                <div class="rapid-form-icon">
+
+                    🩸
+
+                </div>
+
+
+                <div>
+
+
+                    <p class="rapid-form-small-title">
+
+                        DONOR REGISTRATION
+
+                    </p>
+
+
+                    <h2>
+
+                        Create Your Donor Account
+
+                    </h2>
+
+
+                    <p>
+
+                        Enter your information to join
+                        the BloodLink donor network.
+
+                    </p>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- ERROR MESSAGE -->
+
+            {% if error %}
+
+
+                <div class="rapid-form-error">
+
+
+                    ⚠️ {{ error }}
+
+
+                </div>
+
+
+            {% endif %}
+
+
+
+            <!-- REGISTRATION FORM -->
+
+            <form
+                method="POST"
+                class="rapid-donor-registration-form"
+            >
+
+
+                <!-- FULL NAME -->
+
+                <div class="rapid-form-group">
+
+
+                    <label for="name">
+
+                        👤 Full Name
+
+                    </label>
+
+
+                    <input
+
+                        type="text"
+
+                        id="name"
+
+                        name="name"
+
+                        placeholder="Enter your full name"
+
+                        required
+
+                    >
+
+
+                </div>
+
+
+
+                <!-- AGE AND BLOOD GROUP -->
+
+                <div class="rapid-form-row">
+
+
+                    <div class="rapid-form-group">
+
+
+                        <label for="age">
+
+                            🎂 Age
+
+                        </label>
+
+
+                        <input
+
+                            type="number"
+
+                            id="age"
+
+                            name="age"
+
+                            min="18"
+
+                            max="65"
+
+                            placeholder="18 - 65"
+
+                            required
+
+                        >
+
+
+                    </div>
+
+
+                    <div class="rapid-form-group">
+
+
+                        <label for="weight">
+
+                            ⚖️ Weight (kg)
+
+                        </label>
+
+
+                        <input
+
+                            type="number"
+
+                            id="weight"
+
+                            name="weight"
+
+                            min="45"
+
+                            max="200"
+
+                            step="0.1"
+
+                            placeholder="45 - 200 kg"
+
+                            required
+
+                        >
+
+
+                    </div>
+
+
+
+                    <div class="rapid-form-group">
+
+
+                        <label for="blood_group">
+
+                            🩸 Blood Group
+
+                        </label>
+
+
+                        <select
+
+                            id="blood_group"
+
+                            name="blood_group"
+
+                            required
+
+                        >
+
+
+                            <option value="">
+
+                                Select Group
+
+                            </option>
+
+
+                            <option value="A+">
+
+                                A+
+
+                            </option>
+
+
+                            <option value="A-">
+
+                                A-
+
+                            </option>
+
+
+                            <option value="B+">
+
+                                B+
+
+                            </option>
+
+
+                            <option value="B-">
+
+                                B-
+
+                            </option>
+
+
+                            <option value="AB+">
+
+                                AB+
+
+                            </option>
+
+
+                            <option value="AB-">
+
+                                AB-
+
+                            </option>
+
+
+                            <option value="O+">
+
+                                O+
+
+                            </option>
+
+
+                            <option value="O-">
+
+                                O-
+
+                            </option>
+
+
+                        </select>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- PHONE -->
+
+                <div class="rapid-form-group">
+
+
+                    <label for="phone">
+
+                        📞 Phone Number
+
+                    </label>
+
+
+                    <input
+
+                        type="tel"
+
+                        id="phone"
+
+                        name="phone"
+
+                        placeholder="Enter your 10-digit phone number"
+
+                        pattern="[0-9]{10}"
+
+                        maxlength="10"
+
+                        required
+
+                    >
+
+
+                </div>
+
+
+
+                <!-- EMAIL -->
+
+                <div class="rapid-form-group">
+
+
+                    <label for="email">
+
+                        ✉️ Email Address
+
+                    </label>
+
+
+                    <input
+
+                        type="email"
+
+                        id="email"
+
+                        name="email"
+
+                        placeholder="Enter your email address"
+
+                        required
+
+                    >
+
+
+                </div>
+
+
+
+                <!-- LOCATION -->
+
+                <div class="rapid-form-group">
+
+
+                    <label for="location">
+
+                        📍 Location
+
+                    </label>
+
+
+                    <input
+
+                        type="text"
+
+                        id="location"
+
+                        name="location"
+
+                        placeholder="Enter your city or location"
+
+                        required
+
+                    >
+
+
+                </div>
+
+
+
+                <!-- PREVIOUS DONATION -->
+
+                <div class="rapid-form-group">
+
+                    <label>
+                        Have you donated blood before?
+                    </label>
+
+                    <div style="display:flex; gap:20px; margin:10px 0 15px;">
+
+                        <label style="font-weight:normal;">
+                            <input
+                                type="radio"
+                                name="has_donated_before"
+                                value="yes"
+                                id="donated_yes"
+                            >
+                            Yes
+                        </label>
+
+                        <label style="font-weight:normal;">
+                            <input
+                                type="radio"
+                                name="has_donated_before"
+                                value="no"
+                                id="donated_no"
+                                checked
+                            >
+                            No
+                        </label>
+
+                    </div>
+
+                    <div id="last-donation-section" style="display:none;">
+
+                        <label for="last_donation">
+                            Last Blood Donation Date
+                        </label>
+
+                        <input
+                            type="date"
+                            id="last_donation"
+                            name="last_donation"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="rapid-form-group">
+
+
+                    <label for="password">
+
+                        🔐 Create Password
+
+                    </label>
+
+
+                    <input
+
+                        type="password"
+
+                        id="password"
+
+                        name="password"
+
+                        placeholder="Create a secure password"
+
+                        required
+
+                    >
+
+
+                    <small
+                        id="password-strength"
+                        class="rapid-password-help"
+                    >
+
+                        Use at least 8 characters for
+                        a stronger password.
+
+                    </small>
+
+
+                </div>
+
+
+
+                <!-- HEALTH DECLARATION -->
+
+                <div class="rapid-declaration-box">
+
+
+                    <input
+
+                        type="checkbox"
+
+                        id="health_declaration"
+
+                        name="health_declaration"
+
+                        required
+
+                    >
+
+
+                    <label for="health_declaration">
+
+
+                        <strong>
+
+                            Health and Information Declaration
+
+                        </strong>
+
+
+                        <span>
+
+                            I confirm that the information
+                            provided is correct and I am
+                            willing to donate blood when
+                            eligible.
+
+                        </span>
+
+
+                    </label>
+
+
+                </div>
+
+
+
+                <!-- SUBMIT -->
+
+                <button
+
+                    type="submit"
+
+                    class="rapid-register-button"
+
+                >
+
+                    🩸 Register as a Blood Donor
+
+                    <span>
+
+                        →
+
+                    </span>
+
+                </button>
+
+
+            </form>
+
+
+
+            <!-- LOGIN -->
+
+            <div class="rapid-registration-footer">
+
+
+                <p>
+
+                    Already have a donor account?
+
+                </p>
+
+
+                <a
+                    href="{{ url_for('donor_login') }}"
+                >
+
+                    Login Here →
+
+                </a>
+
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="rapid-registration-footer-bar">
+
+
+    <p>
+
+        © 2026 BloodLink · Connecting Donors
+        with Patients ❤️
+
+    </p>
+
+
+</footer>
+
+
+
+<!-- =====================================================
+     PASSWORD STRENGTH JAVASCRIPT
+===================================================== -->
+
+<script>
+
+
+const password =
+
+    document.getElementById(
+        "password"
+    );
+
+
+const strength =
+
+    document.getElementById(
+        "password-strength"
+    );
+
+
+
+password.addEventListener(
+
+    "input",
+
+    function () {
+
+
+        const value =
+
+            password.value;
+
+
+
+        if (
+
+            value.length === 0
+
+        ) {
+
+
+            strength.textContent =
+
+                "Use at least 8 characters for a stronger password.";
+
+
+            strength.className =
+
+                "rapid-password-help";
+
+
+        }
+
+
+        else if (
+
+            value.length < 6
+
+        ) {
+
+
+            strength.textContent =
+
+                "Weak password";
+
+
+            strength.className =
+
+                "rapid-password-weak";
+
+
+        }
+
+
+        else if (
+
+            value.length >= 8
+
+            &&
+
+            /[A-Z]/.test(
+                value
+            )
+
+            &&
+
+            /[0-9]/.test(
+                value
+            )
+
+            &&
+
+            /[^A-Za-z0-9]/.test(
+                value
+            )
+
+        ) {
+
+
+            strength.textContent =
+
+                "Strong password ✓";
+
+
+            strength.className =
+
+                "rapid-password-strong";
+
+
+        }
+
+
+        else {
+
+
+            strength.textContent =
+
+                "Medium password";
+
+
+            strength.className =
+
+                "rapid-password-medium";
+
+
+        }
+
+
+    }
+
+);
+
+
+</script>
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const yesRadio = document.getElementById("donated_yes");
+    const noRadio = document.getElementById("donated_no");
+    const dateSection = document.getElementById("last-donation-section");
+    const dateInput = document.getElementById("last_donation");
+
+    function updateDonationField() {
+
+        if (yesRadio.checked) {
+
+            dateSection.style.display = "block";
+            dateInput.required = true;
+
+        } else {
+
+            dateSection.style.display = "none";
+            dateInput.required = false;
+            dateInput.value = "";
+
+        }
+    }
+
+    yesRadio.addEventListener("change", updateDonationField);
+    noRadio.addEventListener("change", updateDonationField);
+
+    updateDonationField();
+
+});
+</script>
+\n</body>
+
+</html>

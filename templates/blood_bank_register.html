@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Blood Bank Registration - BloodLink
+    </title>
+
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for(
+            'static',
+            filename='style.css'
+        ) }}"
+    >
+
+</head>
+
+
+<body class="rapid-auth-page">
+
+
+<!-- =====================================================
+     BLOOD BANK REGISTRATION PAGE
+===================================================== -->
+
+<main class="rapid-auth-layout">
+
+
+    <!-- =================================================
+         LEFT INFORMATION SECTION
+    ================================================== -->
+
+    <section class="rapid-auth-info">
+
+
+        <!-- LOGO -->
+
+        <a
+            href="{{ url_for('home') }}"
+            class="rapid-auth-logo"
+        >
+
+            🩸 BloodLink
+
+        </a>
+
+
+        <!-- MAIN CONTENT -->
+
+        <div class="rapid-auth-info-content">
+
+
+            <p class="rapid-auth-small-title">
+
+                BLOOD BANK NETWORK
+
+            </p>
+
+
+            <h1>
+
+                Join the
+
+                <span>
+
+                    BloodLink Network
+
+                </span>
+
+            </h1>
+
+
+            <p class="rapid-auth-description">
+
+                Register your blood bank and help
+                hospitals quickly find available blood
+                during emergency situations.
+
+            </p>
+
+
+            <!-- FEATURES -->
+
+            <div class="rapid-auth-features">
+
+
+                <!-- FEATURE 1 -->
+
+                <div class="rapid-auth-feature">
+
+
+                    <div class="rapid-auth-feature-icon">
+
+                        🩸
+
+                    </div>
+
+
+                    <div>
+
+
+                        <h3>
+
+                            Manage Blood Inventory
+
+                        </h3>
+
+
+                        <p>
+
+                            Update available blood units
+                            for every blood group.
+
+                        </p>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- FEATURE 2 -->
+
+                <div class="rapid-auth-feature">
+
+
+                    <div class="rapid-auth-feature-icon">
+
+                        🚑
+
+                    </div>
+
+
+                    <div>
+
+
+                        <h3>
+
+                            Support Emergencies
+
+                        </h3>
+
+
+                        <p>
+
+                            Help hospitals respond quickly
+                            to urgent blood requirements.
+
+                        </p>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- FEATURE 3 -->
+
+                <div class="rapid-auth-feature">
+
+
+                    <div class="rapid-auth-feature-icon">
+
+                        🛡️
+
+                    </div>
+
+
+                    <div>
+
+
+                        <h3>
+
+                            Verified Network
+
+                        </h3>
+
+
+                        <p>
+
+                            Join a trusted network after
+                            administrator verification.
+
+                        </p>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+        <!-- BOTTOM TEXT -->
+
+        <p class="rapid-auth-info-footer">
+
+            Connecting blood banks and hospitals
+            to save lives ❤️
+
+        </p>
+
+
+    </section>
+
+
+
+    <!-- =================================================
+         REGISTRATION FORM SECTION
+    ================================================== -->
+
+    <section class="rapid-auth-form-section">
+
+
+        <div class="rapid-auth-form-wrapper">
+
+
+            <!-- BACK BUTTON -->
+
+            <a
+                href="{{ url_for('home') }}"
+                class="rapid-auth-back"
+            >
+
+                ← Back to Home
+
+            </a>
+
+
+            <!-- FORM HEADING -->
+
+            <div class="rapid-auth-form-heading">
+
+
+                <div class="rapid-auth-form-icon">
+
+                    🏦
+
+                </div>
+
+
+                <div>
+
+
+                    <p class="rapid-auth-small-title">
+
+                        CREATE ACCOUNT
+
+                    </p>
+
+
+                    <h2>
+
+                        Blood Bank Registration
+
+                    </h2>
+
+
+                    <p>
+
+                        Enter your blood bank details
+                        to create an account.
+
+                    </p>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+                 REGISTRATION FORM
+            ================================================== -->
+
+            <form
+                method="POST"
+                class="rapid-auth-form"
+            >
+
+
+                <!-- BLOOD BANK NAME -->
+
+                <div class="rapid-auth-form-group">
+
+
+                    <label for="blood_bank_name">
+
+                        🏦 Blood Bank Name
+
+                    </label>
+
+
+                    <input
+
+                        type="text"
+
+                        id="blood_bank_name"
+
+                        name="blood_bank_name"
+
+                        placeholder="Enter blood bank name"
+
+                        required
+
+                    >
+
+
+                </div>
+
+
+
+                <!-- EMAIL -->
+
+                <div class="rapid-auth-form-group">
+
+
+                    <label for="email">
+
+                        ✉️ Email Address
+
+                    </label>
+
+
+                    <input
+
+                        type="email"
+
+                        id="email"
+
+                        name="email"
+
+                        placeholder="Enter official email address"
+
+                        required
+
+                    >
+
+
+                </div>
+
+
+
+                <!-- PHONE -->
+
+                <div class="rapid-auth-form-group">
+
+
+                    <label for="phone">
+
+                        📞 Phone Number
+
+                    </label>
+
+
+                    <input
+
+                        type="tel"
+
+                        id="phone"
+
+                        name="phone"
+
+                        placeholder="Enter 10-digit phone number"
+
+                        pattern="[0-9]{10}"
+
+                        maxlength="10"
+
+                        required
+
+                    >
+
+
+                </div>
+
+
+
+                <!-- LOCATION -->
+
+                <div class="rapid-auth-form-group">
+
+
+                    <label for="location">
+
+                        📍 Blood Bank Location
+
+                    </label>
+
+
+                    <input
+
+                        type="text"
+
+                        id="location"
+
+                        name="location"
+
+                        placeholder="Enter city or blood bank location"
+
+                        required
+
+                    >
+
+
+                </div>
+
+
+
+                <!-- PASSWORD -->
+
+                <div class="rapid-auth-form-group">
+
+
+                    <label for="password">
+
+                        🔐 Create Password
+
+                    </label>
+
+
+                    <div class="rapid-password-wrapper">
+
+
+                        <input
+
+                            type="password"
+
+                            id="password"
+
+                            name="password"
+
+                            placeholder="Create a strong password"
+
+                            required
+
+                        >
+
+
+                        <button
+
+                            type="button"
+
+                            class="rapid-password-toggle"
+
+                            onclick="togglePassword()"
+
+                            aria-label="Show or hide password"
+
+                        >
+
+                            👁️
+
+                        </button>
+
+
+                    </div>
+
+
+                    <small id="password-strength">
+
+                        Use at least 8 characters
+                        for a strong password.
+
+                    </small>
+
+
+                </div>
+
+
+
+                <!-- REGISTRATION INFORMATION -->
+
+                <div class="rapid-registration-notice">
+
+
+                    <span>
+
+                        ℹ️
+
+                    </span>
+
+
+                    <p>
+
+                        Your blood bank account will be
+                        sent to the administrator for
+                        verification after registration.
+
+                    </p>
+
+
+                </div>
+
+
+
+                <!-- SUBMIT BUTTON -->
+
+                <button
+
+                    type="submit"
+
+                    class="rapid-auth-submit"
+
+                >
+
+                    🩸 Register Blood Bank
+
+                    <span>
+
+                        →
+
+                    </span>
+
+                </button>
+
+
+            </form>
+
+
+
+            <!-- LOGIN LINK -->
+
+            <div class="rapid-auth-switch">
+
+
+                <p>
+
+                    Already have a blood bank account?
+
+                </p>
+
+
+                <a
+                    href="{{ url_for(
+                        'blood_bank_login'
+                    ) }}"
+                >
+
+                    Login Here →
+
+                </a>
+
+
+            </div>
+
+
+        </div>
+
+
+    </section>
+
+
+</main>
+
+
+
+<!-- =====================================================
+     PASSWORD JAVASCRIPT
+===================================================== -->
+
+<script>
+
+
+function togglePassword() {
+
+
+    const password =
+
+        document.getElementById(
+            "password"
+        );
+
+
+    const button =
+
+        document.querySelector(
+            ".rapid-password-toggle"
+        );
+
+
+    if (
+        password.type === "password"
+    ) {
+
+
+        password.type = "text";
+
+
+        button.textContent = "🙈";
+
+
+    }
+
+
+    else {
+
+
+        password.type = "password";
+
+
+        button.textContent = "👁️";
+
+
+    }
+
+
+}
+
+
+
+const passwordInput =
+
+    document.getElementById(
+        "password"
+    );
+
+
+const strengthText =
+
+    document.getElementById(
+        "password-strength"
+    );
+
+
+
+passwordInput.addEventListener(
+
+    "input",
+
+    function () {
+
+
+        const value =
+
+            passwordInput.value;
+
+
+        if (
+            value.length === 0
+        ) {
+
+
+            strengthText.textContent =
+
+                "Use at least 8 characters for a strong password.";
+
+
+            strengthText.className = "";
+
+
+        }
+
+
+        else if (
+            value.length < 6
+        ) {
+
+
+            strengthText.textContent =
+
+                "Weak password";
+
+
+            strengthText.className =
+
+                "rapid-password-weak";
+
+
+        }
+
+
+        else if (
+
+            value.length >= 8 &&
+
+            /[A-Z]/.test(value) &&
+
+            /[0-9]/.test(value) &&
+
+            /[^A-Za-z0-9]/.test(value)
+
+        ) {
+
+
+            strengthText.textContent =
+
+                "Strong password ✓";
+
+
+            strengthText.className =
+
+                "rapid-password-strong";
+
+
+        }
+
+
+        else {
+
+
+            strengthText.textContent =
+
+                "Medium password";
+
+
+            strengthText.className =
+
+                "rapid-password-medium";
+
+
+        }
+
+
+    }
+
+);
+
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        My Responses - BloodLink
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+
+<body class="donor-responses-page">
+
+
+<!-- =====================================================
+     DASHBOARD HEADER
+===================================================== -->
+
+<header class="rapid-dashboard-header">
+
+
+    <a
+        href="{{ url_for('home') }}"
+        class="dashboard-logo"
+    >
+
+        🩸 BloodLink
+
+    </a>
+
+
+    <nav class="dashboard-nav">
+
+
+        <a
+            href="{{ url_for(
+                'donor_dashboard',
+                donor_id=donor_id
+            ) }}"
+        >
+
+            Dashboard
+
+        </a>
+
+
+        <a
+            href="{{ url_for(
+                'donor_requests',
+                donor_id=donor_id
+            ) }}"
+        >
+
+            Emergency Requests
+
+        </a>
+
+
+        <a
+            href="{{ url_for(
+                'donor_notifications',
+                donor_id=donor_id
+            ) }}"
+        >
+
+            🔔 Notifications
+
+        </a>
+
+
+        <a
+            href="{{ url_for('home') }}"
+            class="dashboard-logout"
+        >
+
+            Logout
+
+        </a>
+
+
+    </nav>
+
+
+</header>
+
+
+
+<!-- =====================================================
+     MAIN CONTENT
+===================================================== -->
+
+<main class="donor-responses-main">
+
+
+    <!-- BACK BUTTON -->
+
+    <a
+        href="{{ url_for(
+            'donor_dashboard',
+            donor_id=donor_id
+        ) }}"
+        class="back-dashboard-link"
+    >
+
+        ← Back to Dashboard
+
+    </a>
+
+
+
+    <!-- =================================================
+         PAGE HEADING
+    ================================================== -->
+
+    <section class="donor-responses-heading">
+
+
+        <div>
+
+
+            <p class="dashboard-small-title">
+
+                DONOR ACTIVITY HISTORY
+
+            </p>
+
+
+            <h1>
+
+                My Donation
+
+                <span>
+
+                    Responses
+
+                </span>
+
+            </h1>
+
+
+            <p>
+
+                View the emergency blood requests you
+                have responded to and track your
+                contribution to saving lives.
+
+            </p>
+
+
+        </div>
+
+
+
+        <!-- RESPONSE COUNT -->
+
+        <div class="response-total-card">
+
+
+            <span>
+
+                Total Responses
+
+            </span>
+
+
+            <strong>
+
+                {{ responses|length }}
+
+            </strong>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =================================================
+         RESPONSE LIST
+    ================================================== -->
+
+    {% if responses %}
+
+
+        <section class="donor-response-list">
+
+
+            {% for response in responses %}
+
+
+                <article class="donor-response-card">
+
+
+                    <!-- =================================
+                         CARD HEADER
+                    ================================== -->
+
+                    <div class="donor-response-card-top">
+
+
+                        <div>
+
+
+                            <span class="response-request-id">
+
+                                REQUEST #{{ response["id"] }}
+
+                            </span>
+
+
+                            <h2>
+
+                                👤 {{ response["patient_name"] }}
+
+                            </h2>
+
+
+                        </div>
+
+
+
+                        <!-- RESPONSE STATUS -->
+
+                        <span
+                            class="
+                            donor-response-status
+
+                            {% if response['response'] == 'Accepted' %}
+
+                                response-accepted
+
+                            {% elif response['response'] == 'Rejected' %}
+
+                                response-rejected
+
+                            {% else %}
+
+                                response-pending
+
+                            {% endif %}
+                            "
+                        >
+
+
+                            {% if response["response"] == "Accepted" %}
+
+                                ❤️ Accepted
+
+                            {% elif response["response"] == "Rejected" %}
+
+                                ❌ Declined
+
+                            {% else %}
+
+                                ⏳ {{ response["response"] }}
+
+                            {% endif %}
+
+
+                        </span>
+
+
+                    </div>
+
+
+
+                    <!-- =================================
+                         REQUEST DETAILS
+                    ================================== -->
+
+                    <div class="donor-response-details-grid">
+
+
+                        <!-- BLOOD GROUP -->
+
+                        <div class="donor-response-detail">
+
+
+                            <span>
+
+                                🩸 Blood Group
+
+                            </span>
+
+
+                            <strong class="response-blood-group">
+
+                                {{ response["blood_group"] }}
+
+                            </strong>
+
+
+                        </div>
+
+
+
+                        <!-- UNITS -->
+
+                        <div class="donor-response-detail">
+
+
+                            <span>
+
+                                🧪 Units Required
+
+                            </span>
+
+
+                            <strong>
+
+                                {{ response["units"] }}
+
+                                Unit{% if response["units"] != 1 %}s{% endif %}
+
+                            </strong>
+
+
+                        </div>
+
+
+
+                        <!-- URGENCY -->
+
+                        <div class="donor-response-detail">
+
+
+                            <span>
+
+                                🚨 Priority
+
+                            </span>
+
+
+                            <strong
+                                class="
+                                {% if response['urgency'] == 'Urgent'
+                                   or response['urgency'] == 'Critical' %}
+
+                                    response-urgent-text
+
+                                {% endif %}
+                                "
+                            >
+
+                                {{ response["urgency"] }}
+
+                            </strong>
+
+
+                        </div>
+
+
+
+                        <!-- REQUIRED DATE -->
+
+                        <div class="donor-response-detail">
+
+
+                            <span>
+
+                                📅 Required Date
+
+                            </span>
+
+
+                            <strong>
+
+                                {{ response["required_date"] }}
+
+                            </strong>
+
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- =================================
+                         RESPONSE INFORMATION
+                    ================================== -->
+
+                    <div class="donor-response-info">
+
+
+                        <div>
+
+
+                            <span>
+
+                                Your Response
+
+                            </span>
+
+
+                            <strong>
+
+
+                                {% if response["response"] == "Accepted" %}
+
+                                    ❤️ You agreed to donate
+
+                                {% elif response["response"] == "Rejected" %}
+
+                                    ❌ You were unavailable
+
+                                {% else %}
+
+                                    {{ response["response"] }}
+
+                                {% endif %}
+
+
+                            </strong>
+
+
+                        </div>
+
+
+
+                        <div>
+
+
+                            <span>
+
+                                Response Time
+
+                            </span>
+
+
+                            <strong>
+
+                                🕒 {{ response["response_time"] }}
+
+                            </strong>
+
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- =================================
+                         CARD FOOTER
+                    ================================== -->
+
+                    <div class="donor-response-card-footer">
+
+
+                        <p>
+
+
+                            {% if response["response"] == "Accepted" %}
+
+                                Thank you for responding.
+                                Your willingness to donate
+                                can help save a life. ❤️
+
+                            {% elif response["response"] == "Rejected" %}
+
+                                Your response has been
+                                recorded successfully.
+
+                            {% else %}
+
+                                Your response is recorded
+                                in BloodLink.
+
+                            {% endif %}
+
+
+                        </p>
+
+
+                        <a
+                            href="{{ url_for(
+                                'donor_requests',
+                                donor_id=donor_id
+                            ) }}"
+                            class="view-more-requests-button"
+                        >
+
+                            View Emergency Requests →
+
+                        </a>
+
+
+                    </div>
+
+
+                </article>
+
+
+            {% endfor %}
+
+
+        </section>
+
+
+
+    {% else %}
+
+
+        <!-- =============================================
+             EMPTY STATE
+        ============================================== -->
+
+        <section class="no-donor-responses-card">
+
+
+            <div class="no-response-icon">
+
+                📋
+
+            </div>
+
+
+            <h2>
+
+                No Responses Yet
+
+            </h2>
+
+
+            <p>
+
+                You have not responded to any emergency
+                blood requests yet. When a matching
+                request is available, you can accept or
+                decline it from your donor dashboard.
+
+            </p>
+
+
+            <a
+                href="{{ url_for(
+                    'donor_requests',
+                    donor_id=donor_id
+                ) }}"
+                class="view-emergency-requests-button"
+            >
+
+                🚨 View Emergency Requests
+
+            </a>
+
+
+        </section>
+
+
+    {% endif %}
+
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="rapid-dashboard-footer">
+
+
+    <p>
+
+        © 2026 BloodLink · Connecting Donors and
+        Patients When Every Second Matters
+
+    </p>
+
+
+</footer>
+
+
+</body>
+
+</html>
