@@ -3895,9 +3895,9 @@ def donor_register():
                 )
             )
 
-        except sqlite3.IntegrityError:
-
+        except sqlite3.IntegrityError as e:
             connection.rollback()
+            flash(f"Registration failed: {e}", "error")
 
             flash(
                 "Email already registered.",
@@ -4492,9 +4492,9 @@ def hospital_register():
                 )
             )
 
-        except sqlite3.IntegrityError:
-
+        except sqlite3.IntegrityError as e:
             connection.rollback()
+            flash(f"Registration failed: {e}", "error")
 
             flash(
                 "This email is already registered.",
@@ -4930,9 +4930,9 @@ def blood_bank_register():
                 )
             )
 
-        except sqlite3.IntegrityError:
-
+        except sqlite3.IntegrityError as e:
             connection.rollback()
+            flash(f"Registration failed: {e}", "error")
 
             flash(
                 "This email is already registered.",
@@ -5906,8 +5906,30 @@ def mark_delivered(
 # INITIALIZE DATABASE
 # ==========================================================
 
-create_database()
 
+# ==========================================================
+# DATABASE MIGRATION
+# ==========================================================
+
+def migrate_database():
+
+    connection = get_db_connection()
+    cursor = connection.cursor()
+
+    cursor.execute("PRAGMA table_info(donors)")
+    columns = [row[1] for row in cursor.fetchall()]
+
+    if "age" not in columns:
+        cursor.execute("ALTER TABLE donors ADD COLUMN age INTEGER")
+
+    if "weight" not in columns:
+        cursor.execute("ALTER TABLE donors ADD COLUMN weight REAL")
+
+    connection.commit()
+    connection.close()
+
+create_database()
+migrate_database()
 # ==========================================================
 # APPROVE BLOOD BANK
 # ==========================================================
@@ -6080,6 +6102,10 @@ if __name__ == "__main__":
         debug=True,
         use_reloader=False
     )
+
+
+
+
 
 
 
